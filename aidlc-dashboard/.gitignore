@@ -1,0 +1,3 @@
+# Kept on each machine, never shared: Python's cache, and the dashboard's own test and line-count history.
+__pycache__/
+.history/

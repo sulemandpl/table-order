@@ -1,0 +1,38 @@
+{
+  "about": "Dashboard settings for this project, shared through git. skippedForProject: AI-DLC stages the team has decided to skip for the whole project (stage slugs or names). They show with a lock as \"skipped for this project\" in every piece of work. Every other stage is enabled by default. teamRemote: the git remote (name or URL) that holds everyone's aidlc-progress/ branches. showPlanSkips: true greys out the stages a piece of work's own plan skips (a bug fix skips Ideation and most of Inception). verifyDelivery: the Delivery self-check that adds up every Bolt, Unit and bug against the boxes and test reports, live and as each one finishes (on unless false). autoCheckNumbers: runs that self-check automatically after every AI-DLC stage and every finished feature or bug fix, and hands anything wrong or missing to the AI to fix before the work goes on; the dashboard and the reporter add its hook to .claude/settings.json when they start, so everyone on the project gets it (on unless false; false takes the hook out).",
+  "skippedForProject": [],
+  "showPlanSkips": true,
+  "verifyDelivery": true,
+  "autoCheckNumbers": true,
+  "teamRemote": "origin",
+  "workshopTargets": {
+    "about": "The workshop's target time for each stage, in minutes: one fixed plan, so every team sees the same target for the same stage, whatever its AI wrote. Functional Design and Code Generation have a target per Bolt instead: functionalDesignPerBolt, and bolts by Bolt number (Bolt 1 builds U1; Bolts built in parallel share the longer target). Remove this block to show elapsed time only.",
+    "stages": {
+      "state-init": 5,
+      "intent-capture": 15,
+      "scope-definition": 10,
+      "requirements-analysis": 15,
+      "user-stories": 10,
+      "refined-mockups": 25,
+      "domain-design": 12,
+      "units-generation": 10,
+      "contract-design": 10,
+      "delivery-planning": 8,
+      "build-and-test": 15
+    },
+    "functionalDesignPerBolt": 8,
+    "bolts": {
+      "1": 45,
+      "2": 30,
+      "3": 30,
+      "4": 25
+    }
+  },
+  "master": {
+    "about": "The facilitator's master dashboard: this dashboard finds it on the local network and sends it this team's figures every 10 seconds (no code or document). send: false turns it off. code: the workshop's code. port: the master's port. address: the master's address, only when the network blocks finding it (/connect-master sets it).",
+    "send": true,
+    "code": "dpl-axian-workshop",
+    "port": 8800,
+    "address": ""
+  }
+}
