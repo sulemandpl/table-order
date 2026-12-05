@@ -3,6 +3,9 @@
 // on both, and the two screenshots are saved side by side in test-results/mockup-match/u2-diner-screens/.
 // The shell parts (header, tab bar, "Table not found", "This table was closed") are U1's and already matched by
 // U1; nothing on these screens belongs to a later Unit.
+// The Cart tab badge once counted a sold-out line (5 where cart.html?state=soldout-line shows 4; R-04 of U2's
+// review). U4 fixed it in the shell, so the badge now matches the mockup; e2e/u4-bill-and-close/cart-badge.spec.ts
+// holds its regression test.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';

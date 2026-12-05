@@ -161,7 +161,7 @@ describe('Platform', () => {
     await expect(loadComponents(dir)).rejects.toThrow(/"d-throws" could not be loaded: cannot load/);
     rmSync(join(dir, 'd-throws'), { recursive: true });
     expect((await loadComponents(dir)).map((c) => c.name)).toEqual(['b-ok']);
-    expect((await loadComponents()).map((c) => c.name)).toEqual(['live-updates', 'menu', 'ordering', 'tables']);
+    expect((await loadComponents()).map((c) => c.name)).toEqual(['billing', 'live-updates', 'menu', 'ordering', 'tables']);
   });
 
   it('logs an unexpected error and answers INTERNAL_ERROR without its details', async () => {

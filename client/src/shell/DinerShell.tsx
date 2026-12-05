@@ -24,6 +24,23 @@ interface TableView {
 
 type TableCheck = { state: 'loading' } | { state: 'ok'; table: TableView } | { state: 'not-found' } | { state: 'error'; message: string };
 
+/** The menu as the badge needs it: each item's id and whether it is sold out (contract C1). */
+interface MenuAvailability {
+  categories: Array<{ items: Array<{ id: string; soldOut: boolean }> }>;
+}
+
+/**
+ * The Cart tab badge (R-04 of U2's review, fixed in U4): the same count as the Cart's "Total · N items", so a
+ * line whose item is sold out, or no longer on the menu, is left out. Until the menu has loaded (orderable is
+ * null) every line counts.
+ */
+export function badgeCount(lines: Array<{ itemId: string; quantity: number }>, orderable: ReadonlyMap<string, boolean> | null): number {
+  return lines.reduce((sum, line) => {
+    if (orderable === null) return sum + line.quantity;
+    return orderable.get(line.itemId) === true ? sum + line.quantity : sum;
+  }, 0);
+}
+
 function Brand() {
   return <div className="brand">Table Order</div>;
 }
@@ -117,6 +134,51 @@ function DinerFrame({ table, screen, Screen }: { table: TableView; screen: Diner
   const mounted = useRef(true);
   useEffect(() => () => void (mounted.current = false), []);
 
+  // R-04: the badge's sold-out set: item id -> orderable (true) or sold out (false); null until the menu loads.
+  const [orderable, setOrderable] = useState<ReadonlyMap<string, boolean> | null>(null);
+  const menuRequest = useRef(0);
+  const menuRetry = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** Availability changes heard while a menu request is out, applied to its answer, which may predate them. */
+  const pendingAvailability = useRef(new Map<string, boolean>());
+  const loadAvailability = useCallback((attempt = 0) => {
+    if (menuRetry.current) clearTimeout(menuRetry.current);
+    menuRetry.current = null;
+    const id = ++menuRequest.current;
+    pendingAvailability.current = new Map();
+    apiGet<MenuAvailability>('/api/menu')
+      .then((menu) => {
+        if (!mounted.current || id !== menuRequest.current) return;
+        const next = new Map<string, boolean>();
+        for (const category of menu.categories) for (const item of category.items) next.set(item.id, !item.soldOut);
+        pendingAvailability.current.forEach((available, itemId) => {
+          if (next.has(itemId)) next.set(itemId, available);
+        });
+        setOrderable(next);
+      })
+      .catch((error: unknown) => {
+        // The badge keeps its last count meanwhile; try again a few times, and the next stream.reload tries afresh.
+        console.warn('The menu for the cart badge could not be loaded:', error);
+        if (!mounted.current || id !== menuRequest.current || attempt >= 2) return;
+        menuRetry.current = setTimeout(() => loadAvailability(attempt + 1), 2000 * (attempt + 1));
+      });
+  }, []);
+  useEffect(() => {
+    loadAvailability();
+    return () => {
+      if (menuRetry.current) clearTimeout(menuRetry.current);
+    };
+  }, [loadAvailability]);
+  const onAvailability = useCallback((itemId: string, soldOut: boolean) => {
+    pendingAvailability.current.set(itemId, !soldOut);
+    setOrderable((current) => {
+      if (current === null || !current.has(itemId) || current.get(itemId) === !soldOut) return current;
+      const next = new Map(current);
+      next.set(itemId, !soldOut);
+      return next;
+    });
+  }, []);
+  const badge = badgeCount(cart.lines, orderable);
+
   // The cart remembers the visit it is built in (entities: Cart.visitId).
   useEffect(() => {
     store.adoptVisit(tableId, table.currentVisitId);
@@ -150,6 +212,10 @@ function DinerFrame({ table, screen, Screen }: { table: TableView; screen: Diner
       setLastEvent({ type: message.type, sequence: 'sequence' in message ? message.sequence : null });
       if (message.type === 'stream.reload') {
         void checkVisit();
+        loadAvailability();
+      } else if (message.type === 'item.availability_changed') {
+        const { itemId, soldOut } = (message as { data: { itemId?: unknown; soldOut?: unknown } }).data;
+        if (typeof itemId === 'string' && typeof soldOut === 'boolean') onAvailability(itemId, soldOut);
       } else if (message.type === 'table.closed') {
         const closedVisit = (message as { data: { visitId?: unknown } }).data.visitId;
         if (typeof closedVisit === 'string' && closedVisit === store.get(tableId).visitId) store.resetForClosedTable(tableId);
@@ -159,7 +225,7 @@ function DinerFrame({ table, screen, Screen }: { table: TableView; screen: Diner
       }
       listeners.emit(message);
     },
-    [checkVisit, listeners, store, tableId],
+    [checkVisit, listeners, loadAvailability, onAvailability, store, tableId],
   );
 
   const live = useLiveEvents({ tableId }, onEvent);
@@ -251,10 +317,10 @@ function DinerFrame({ table, screen, Screen }: { table: TableView; screen: Diner
                   {tab.icon}
                 </span>
                 {tab.label}
-                {tab.name === 'cart' && cart.count > 0 && (
+                {tab.name === 'cart' && badge > 0 && (
                   <span className="badge" data-testid="cart-count">
-                    <span aria-hidden="true">{cart.count}</span>
-                    <span className="sr-only">, {cart.count} items</span>
+                    <span aria-hidden="true">{badge}</span>
+                    <span className="sr-only">, {badge} items</span>
                   </span>
                 )}
               </Link>

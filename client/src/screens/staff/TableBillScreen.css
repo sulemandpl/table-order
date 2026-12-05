@@ -1,2 +1,54 @@
-/* Table bill screen styles. Owned by U4. */
-[data-testid='screen-bill'] h2 { font-size: 18px; color: var(--muted); }
+/* Table bill screen styles. Owned by U4. Built on U1's tokens (styles/tokens.css), which already carry the
+   mockup's bill cards (.bill-wrap, .bill-order, .summary-card, .open-list, .reason) and the dialog (.scrim, .dialog). */
+
+.bill-screen { display: block; }
+
+/* Cards: rounded with soft shadows, a gentle lift on hover, and a soft fade-in on each load. */
+.bill-screen .bill-card { transition: box-shadow .2s var(--ease), transform .2s var(--ease); animation: bill-in .24s var(--ease); }
+.bill-screen .bill-card:hover { box-shadow: var(--shadow-2); }
+.bill-screen .bill-order.open:hover { box-shadow: inset 0 0 0 2px var(--pending-bg), var(--shadow-2); }
+.bill-screen .bill-order td,
+.bill-screen .bill-order th { overflow-wrap: anywhere; }
+.bill-screen .bill-order td.r,
+.bill-screen .bill-order th.r,
+.bill-screen .num { font-variant-numeric: tabular-nums; }
+
+.bill-screen .chip { transition: background .25s var(--ease), color .25s var(--ease); }
+
+.bill-note { color: var(--muted); font-size: 14px; margin: 0; }
+
+/* The total card. */
+.bill-total .big { transition: color .2s var(--ease); }
+.bill-total .rows span:last-child { font-variant-numeric: tabular-nums; }
+.summary-card .notice.bill-finished { box-shadow: none; margin-bottom: var(--space-4); padding: 10px 12px; }
+.summary-card .notice.bill-finished p { color: var(--text); }
+.bill-total .btn { transition: background .2s var(--ease), transform .15s var(--ease), box-shadow .2s var(--ease); }
+
+/* The refused-close alert above the bill. */
+.bill-notice { margin-bottom: 20px; animation: bill-in .24s var(--ease); }
+
+/* Skeleton cards while the bill loads. */
+.bill-skeleton { pointer-events: none; }
+.bill-skeleton .skel-title { height: 22px; width: 40%; margin-bottom: var(--space-4); }
+.bill-skeleton .skel-big { height: 40px; width: 60%; margin-bottom: var(--space-3); }
+.bill-skeleton .skel-line { height: 14px; width: 100%; margin-bottom: var(--space-2); }
+.bill-skeleton .skel-line.short { width: 55%; }
+
+/* The confirmation sits above the shell's sticky header. */
+.bill-scrim { z-index: 80; }
+
+@keyframes bill-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* A narrow window stacks the total card under the orders. */
+@media (max-width: 820px) {
+  .bill-screen .bill-wrap { grid-template-columns: 1fr; }
+  .bill-screen .summary-card { position: static; }
+}
+
+/* All motion off when the device asks for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .bill-screen *,
+  .bill-screen *::before,
+  .bill-screen *::after { animation: none !important; transition: none !important; }
+  .bill-screen .bill-card:hover { transform: none; }
+}

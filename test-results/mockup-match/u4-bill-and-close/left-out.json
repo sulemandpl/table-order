@@ -1,0 +1,10 @@
+{
+  "u1-walking-skeleton (already matched)": [
+    "the staff header frame, brand line, \"← Kitchen board\" and \"● Live\" (compared by U1; checked here as words only)"
+  ],
+  "later Units": [],
+  "not compared": [
+    "exact order numbers (#9, #14, #17, #11, #19): the server numbers orders when the test places them",
+    "the order of the cards: the mockup draws newest first, while BR1.1 lists the bill oldest first"
+  ]
+}

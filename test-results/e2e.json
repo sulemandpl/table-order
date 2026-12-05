@@ -1,0 +1,4327 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\aidlc-workshop\\aidlc-workshop\\table-order\\.aidlc\\worktrees\\bolt-9ae8df96_u4-bill-and-close\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "D:\\aidlc-workshop\\aidlc-workshop\\table-order\\.aidlc\\worktrees\\bolt-9ae8df96_u4-bill-and-close\\playwright.config.ts",
+    "rootDir": "D:/aidlc-workshop/aidlc-workshop/table-order/.aidlc/worktrees/bolt-9ae8df96_u4-bill-and-close/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/aidlc-workshop/aidlc-workshop/table-order/.aidlc/worktrees/bolt-9ae8df96_u4-bill-and-close/test-results/playwright-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/aidlc-workshop/aidlc-workshop/table-order/.aidlc/worktrees/bolt-9ae8df96_u4-bill-and-close/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\aidlc-workshop\\aidlc-workshop\\table-order\\.aidlc\\worktrees\\bolt-9ae8df96_u4-bill-and-close\\test-results\\playwright-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "D:\\aidlc-workshop\\aidlc-workshop\\table-order\\.aidlc\\worktrees\\bolt-9ae8df96_u4-bill-and-close\\e2e",
+        "snapshotDir": "D:\\aidlc-workshop\\aidlc-workshop\\table-order\\.aidlc\\worktrees\\bolt-9ae8df96_u4-bill-and-close\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3100",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/e2e.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "node scripts/e2e-server.mjs",
+      "url": "http://127.0.0.1:3100/api/tables",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "stdout": "pipe",
+      "stderr": "pipe",
+      "env": {
+        "E2E_PORT": "3100",
+        "E2E_DB_FILE": "test-results/e2e-db/table-order.db",
+        "ENABLE_TEST_HOOKS": "1"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "u1-walking-skeleton\\closed-table.spec.ts",
+      "file": "u1-walking-skeleton/closed-table.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "U1 closed-table reset",
+          "file": "u1-walking-skeleton/closed-table.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "an open table page shows \"This table was closed\" with an empty cart within 2 seconds",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3713,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:15:39.583Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1cd5141789acaf8667eb-c969e31418340f8fd80b",
+              "file": "u1-walking-skeleton/closed-table.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "a page opened after the close starts with an empty cart and no closed message",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1435,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:15:44.280Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1cd5141789acaf8667eb-38aa27e4db9791c8c1b9",
+              "file": "u1-walking-skeleton/closed-table.spec.ts",
+              "line": 31,
+              "column": 3
+            },
+            {
+              "title": "a phone that was offline when the table closed shows the closed state when it reconnects",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2463,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:15:45.730Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1cd5141789acaf8667eb-c2ef6f0bc90584fce75a",
+              "file": "u1-walking-skeleton/closed-table.spec.ts",
+              "line": 43,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u1-walking-skeleton\\live.spec.ts",
+      "file": "u1-walking-skeleton/live.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "U1 live updates",
+          "file": "u1-walking-skeleton/live.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "an order placed through the API, then moved to Preparing, reaches the diner page within 2 seconds",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1337,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:15:48.215Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cdb0add08fa007b3659b-10425200e19ff17a2d9d",
+              "file": "u1-walking-skeleton/live.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "the diner reconnecting banner shows while the stream is down and clears on catch-up",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2635,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:15:49.562Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cdb0add08fa007b3659b-fc565fd095a35b5ad2c4",
+              "file": "u1-walking-skeleton/live.spec.ts",
+              "line": 23,
+              "column": 3
+            },
+            {
+              "title": "the staff header shows the reconnecting state while down and Live again after",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2426,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:15:52.217Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cdb0add08fa007b3659b-321a982704365e447294",
+              "file": "u1-walking-skeleton/live.spec.ts",
+              "line": 38,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u1-walking-skeleton\\mockup-match.spec.ts",
+      "file": "u1-walking-skeleton/mockup-match.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "U1 mockup match",
+          "file": "u1-walking-skeleton/mockup-match.spec.ts",
+          "line": 221,
+          "column": 6,
+          "specs": [
+            {
+              "title": "menu-header-and-tab-bar matches menu.html?state=menu",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out (later Units)",
+                      "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2955,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:15:54.671Z",
+                      "annotations": [
+                        {
+                          "type": "left out (later Units)",
+                          "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "486b3614559405e89673-077eedf7be1bd7b0e5a8",
+              "file": "u1-walking-skeleton/mockup-match.spec.ts",
+              "line": 223,
+              "column": 5
+            },
+            {
+              "title": "cart-header matches cart.html?state=cart",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out (later Units)",
+                      "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2812,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:15:57.651Z",
+                      "annotations": [
+                        {
+                          "type": "left out (later Units)",
+                          "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "486b3614559405e89673-958c638255bbefb0df02",
+              "file": "u1-walking-skeleton/mockup-match.spec.ts",
+              "line": 223,
+              "column": 5
+            },
+            {
+              "title": "my-orders-header matches my-orders.html?state=orders",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out (later Units)",
+                      "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3412,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:00.478Z",
+                      "annotations": [
+                        {
+                          "type": "left out (later Units)",
+                          "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "486b3614559405e89673-4e4610c3664b9ac632ca",
+              "file": "u1-walking-skeleton/mockup-match.spec.ts",
+              "line": 223,
+              "column": 5
+            },
+            {
+              "title": "table-not-found matches menu.html?state=not-found",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out (later Units)",
+                      "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3077,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:03.905Z",
+                      "annotations": [
+                        {
+                          "type": "left out (later Units)",
+                          "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "486b3614559405e89673-c0e2db0ea3047181fa20",
+              "file": "u1-walking-skeleton/mockup-match.spec.ts",
+              "line": 223,
+              "column": 5
+            },
+            {
+              "title": "table-closed matches my-orders.html?state=closed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out (later Units)",
+                      "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5111,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:06.995Z",
+                      "annotations": [
+                        {
+                          "type": "left out (later Units)",
+                          "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "486b3614559405e89673-cfe9b24c21c12f2b68e4",
+              "file": "u1-walking-skeleton/mockup-match.spec.ts",
+              "line": 223,
+              "column": 5
+            },
+            {
+              "title": "menu-reconnecting matches menu.html?state=reconnecting",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out (later Units)",
+                      "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3555,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:12.124Z",
+                      "annotations": [
+                        {
+                          "type": "left out (later Units)",
+                          "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "486b3614559405e89673-ce0b2ebc332ab2e26314",
+              "file": "u1-walking-skeleton/mockup-match.spec.ts",
+              "line": 223,
+              "column": 5
+            },
+            {
+              "title": "my-orders-reconnecting matches my-orders.html?state=reconnecting",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out (later Units)",
+                      "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3690,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:15.702Z",
+                      "annotations": [
+                        {
+                          "type": "left out (later Units)",
+                          "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "486b3614559405e89673-1aaedaf7306ad4c964b9",
+              "file": "u1-walking-skeleton/mockup-match.spec.ts",
+              "line": 223,
+              "column": 5
+            },
+            {
+              "title": "kitchen-board-header matches kitchen-board.html?state=board",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out (later Units)",
+                      "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3501,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:19.409Z",
+                      "annotations": [
+                        {
+                          "type": "left out (later Units)",
+                          "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "486b3614559405e89673-c3ce30e7d2a29d51ca6b",
+              "file": "u1-walking-skeleton/mockup-match.spec.ts",
+              "line": 223,
+              "column": 5
+            },
+            {
+              "title": "kitchen-board-reconnecting matches kitchen-board.html?state=reconnecting",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out (later Units)",
+                      "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3575,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:22.927Z",
+                      "annotations": [
+                        {
+                          "type": "left out (later Units)",
+                          "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "486b3614559405e89673-155b75baa75d1adcc2cd",
+              "file": "u1-walking-skeleton/mockup-match.spec.ts",
+              "line": 223,
+              "column": 5
+            },
+            {
+              "title": "table-bill-header matches table-bill.html?state=open",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out (later Units)",
+                      "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3159,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:26.512Z",
+                      "annotations": [
+                        {
+                          "type": "left out (later Units)",
+                          "description": "{\"u2-diner-screens\":[\"menu.html: category pills, item cards, \\\"+ Add\\\", sold-out marks, the \\\"View cart\\\" summary\",\"cart.html: cart lines, stepper, Remove, totals, Place order and its messages\",\"my-orders.html: order cards, statuses, Cancel order, \\\"No orders yet\\\"\"],\"u3-kitchen-board\":[\"kitchen-board.html: order counts, table cards, move buttons, \\\"Menu availability\\\" button and panel\"],\"u4-bill-and-close\":[\"table-bill.html: bill orders, summary card, Close table and its dialog and messages\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "486b3614559405e89673-db9e983699742272cf3f",
+              "file": "u1-walking-skeleton/mockup-match.spec.ts",
+              "line": 223,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u1-walking-skeleton\\shell.spec.ts",
+      "file": "u1-walking-skeleton/shell.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "U1 shells",
+          "file": "u1-walking-skeleton/shell.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "regression: the shells render without a React update loop from the header slot refs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2022,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:29.702Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ba4e7acf431b234fe633-ef93022c75f69a7e7f1c",
+              "file": "u1-walking-skeleton/shell.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "a diner table shows the header, the screen and the bottom tab bar with the cart count",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1850,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:31.735Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ba4e7acf431b234fe633-2efce9a31aff408c39b3",
+              "file": "u1-walking-skeleton/shell.spec.ts",
+              "line": 17,
+              "column": 3
+            },
+            {
+              "title": "/table/99 shows \"Table not found\" with no tab bar and no cart",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1216,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:33.600Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ba4e7acf431b234fe633-13f33cb5d5381bade022",
+              "file": "u1-walking-skeleton/shell.spec.ts",
+              "line": 42,
+              "column": 5
+            },
+            {
+              "title": "/table/abc shows \"Table not found\" with no tab bar and no cart",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1207,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:34.830Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ba4e7acf431b234fe633-150c5772ca9f0d725fc1",
+              "file": "u1-walking-skeleton/shell.spec.ts",
+              "line": 42,
+              "column": 5
+            },
+            {
+              "title": "/table/0 shows \"Table not found\" with no tab bar and no cart",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1328,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:36.058Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ba4e7acf431b234fe633-3ff5f2ad2b1b528ec9c8",
+              "file": "u1-walking-skeleton/shell.spec.ts",
+              "line": 42,
+              "column": 5
+            },
+            {
+              "title": "/staff shows the staff header with Live",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1239,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:37.396Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ba4e7acf431b234fe633-2ec4f7850c1ce6a85f90",
+              "file": "u1-walking-skeleton/shell.spec.ts",
+              "line": 51,
+              "column": 3
+            },
+            {
+              "title": "/staff/tables/3 shows the bill header with the way back to the board",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1611,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:38.645Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ba4e7acf431b234fe633-874cc84488d3211cada3",
+              "file": "u1-walking-skeleton/shell.spec.ts",
+              "line": 60,
+              "column": 3
+            },
+            {
+              "title": "a 360 px wide phone never needs sideways scrolling",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1392,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:40.269Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ba4e7acf431b234fe633-3596c1bdf6d1c22deeba",
+              "file": "u1-walking-skeleton/shell.spec.ts",
+              "line": 69,
+              "column": 3
+            },
+            {
+              "title": "each page shows within 1 second (NFR9)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1634,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:41.675Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ba4e7acf431b234fe633-5f9bce69d624aa5bb74d",
+              "file": "u1-walking-skeleton/shell.spec.ts",
+              "line": 79,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u2-diner-screens\\menu-cart.spec.ts",
+      "file": "u2-diner-screens/menu-cart.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "U2 Menu and Cart",
+          "file": "u2-diner-screens/menu-cart.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the menu shows the 4 categories in order, and a pill scrolls to its category and fills",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2099,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:43.355Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "005fb257fceee2bbbe1c-f102c35c1516c1355760",
+              "file": "u2-diner-screens/menu-cart.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "\"+ Add\" updates the card, the Cart badge and the \"View cart\" bar, and is announced",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1782,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:45.470Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "005fb257fceee2bbbe1c-bf0fdf0cf123beea5594",
+              "file": "u2-diner-screens/menu-cart.spec.ts",
+              "line": 45,
+              "column": 3
+            },
+            {
+              "title": "an item marked sold out by staff shows \"Sold out\" on an open menu within 2 seconds, and comes back",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1626,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:47.267Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "005fb257fceee2bbbe1c-1197bbf6a0439813161b",
+              "file": "u2-diner-screens/menu-cart.spec.ts",
+              "line": 67,
+              "column": 3
+            },
+            {
+              "title": "the stepper changes the line and the total at once, stops at 20 and removes the line at 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2681,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:48.912Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "005fb257fceee2bbbe1c-288f9b9b285e14666e57",
+              "file": "u2-diner-screens/menu-cart.spec.ts",
+              "line": 86,
+              "column": 3
+            },
+            {
+              "title": "the cart is kept across a reload and belongs to its own table only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1788,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:51.610Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "005fb257fceee2bbbe1c-397e46470c2b066c15c6",
+              "file": "u2-diner-screens/menu-cart.spec.ts",
+              "line": 115,
+              "column": 3
+            },
+            {
+              "title": "a restored line whose item has sold out shows \"Sold out\", stays out of the total and can be removed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1884,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:53.412Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "005fb257fceee2bbbe1c-c019ae5bdcb047f63f0a",
+              "file": "u2-diner-screens/menu-cart.spec.ts",
+              "line": 133,
+              "column": 3
+            },
+            {
+              "title": "regression: the \"View cart\" bar and the tab bar stay fixed at the bottom of the screen on a long menu",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1488,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:55.312Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "005fb257fceee2bbbe1c-d6ed7e78ed9522e62f3c",
+              "file": "u2-diner-screens/menu-cart.spec.ts",
+              "line": 156,
+              "column": 3
+            },
+            {
+              "title": "regression: while the menu loads, the skeleton pills are round like the pills they stand for",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1691,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:56.814Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "005fb257fceee2bbbe1c-62a118d15af600dba61a",
+              "file": "u2-diner-screens/menu-cart.spec.ts",
+              "line": 169,
+              "column": 3
+            },
+            {
+              "title": "the diner screens fit a 360 px phone with no sideways scrolling",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2100,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:16:58.520Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "005fb257fceee2bbbe1c-a01fc8c664e3b229c3d1",
+              "file": "u2-diner-screens/menu-cart.spec.ts",
+              "line": 180,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u2-diner-screens\\mockup-match.spec.ts",
+      "file": "u2-diner-screens/mockup-match.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "U2 mockup match",
+          "file": "u2-diner-screens/mockup-match.spec.ts",
+          "line": 353,
+          "column": 6,
+          "specs": [
+            {
+              "title": "menu matches menu.html?state=menu",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3401,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:00.661Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-016b096c06f4e11ef393",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "menu-loading matches menu.html?state=loading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3170,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:04.154Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-25fa3b0670bfb83052f4",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "menu-reconnecting matches menu.html?state=reconnecting",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2942,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:07.341Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-c0b1c006143a81c97c43",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "menu-at-limit matches menu.html?state=at-limit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4040,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:10.298Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-618e28d379665bd7bbe1",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "cart matches cart.html?state=cart",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3098,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:14.372Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-30ca4f879aca6bfdad54",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "cart-empty matches cart.html?state=empty",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2726,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:17.481Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-d46e5273f667439139f6",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "cart-limit matches cart.html?state=limit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2764,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:20.218Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-95885a63b988dcdae2e0",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "cart-soldout-line matches cart.html?state=soldout-line",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2774,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:22.995Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-0ff63ee679afb94cb9ef",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "cart-soldout-on-place matches cart.html?state=soldout-on-place",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2832,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:25.782Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-800a1fb3ba4dd04550f6",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "cart-failed matches cart.html?state=failed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2816,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:28.629Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-97aeae164167d5c56e31",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "cart-placing matches cart.html?state=placing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2729,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:31.457Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-6c928caacc44b6881aba",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "cart-placed matches cart.html?state=placed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2979,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:34.199Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-479ae0a471b715386829",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "my-orders matches my-orders.html?state=orders",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3055,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:37.188Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-5d427e1090fdcc2117c5",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "my-orders-empty matches my-orders.html?state=empty",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2746,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:40.255Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-27fb7650e1dd0fea64fe",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "my-orders-late-cancel matches my-orders.html?state=late-cancel",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3918,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:43.015Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-02f6d0817cb2ad798911",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            },
+            {
+              "title": "my-orders-reconnecting matches my-orders.html?state=reconnecting",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2704,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:46.946Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"menu.html?state=not-found: \\\"Table not found\\\" (the shell)\",\"my-orders.html?state=closed: \\\"This table was closed\\\" (the shell)\",\"the header, table badge, live chip, reconnecting banner and bottom tab bar on every state (the shell)\"],\"later Units\":[],\"not compared\":[\"exact order numbers and \\\"N min ago\\\": the app numbers orders on the server and they are placed seconds before\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a3d5301c568555cb5eb-d59993e37936f8ae042f",
+              "file": "u2-diner-screens/mockup-match.spec.ts",
+              "line": 355,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u2-diner-screens\\my-orders.spec.ts",
+      "file": "u2-diner-screens/my-orders.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "U2 My orders",
+          "file": "u2-diner-screens/my-orders.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "with no orders it says \"No orders yet\" and offers the menu",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1483,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:49.779Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "de2ec58b067dcb08aa73-b271eda10d42f1632f78",
+              "file": "u2-diner-screens/my-orders.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "a placed order shows Pending, then Preparing and Completed live within 2 seconds, newest first",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1490,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:51.276Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "de2ec58b067dcb08aa73-c565fc773b5428c66283",
+              "file": "u2-diner-screens/my-orders.spec.ts",
+              "line": 25,
+              "column": 3
+            },
+            {
+              "title": "\"Cancel order\" cancels a Pending order: \"Cancelling…\", then Cancelled with no bar and no button",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2649,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:52.782Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "de2ec58b067dcb08aa73-355edf341f71cc6836ca",
+              "file": "u2-diner-screens/my-orders.spec.ts",
+              "line": 57,
+              "column": 3
+            },
+            {
+              "title": "a cancel after the kitchen started gives \"Order #<n> can't be cancelled\" and shows Preparing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2428,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:55.450Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "de2ec58b067dcb08aa73-aa55dc2728499352ea2c",
+              "file": "u2-diner-screens/my-orders.spec.ts",
+              "line": 78,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u2-diner-screens\\place-order.spec.ts",
+      "file": "u2-diner-screens/place-order.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "U2 Place order",
+          "file": "u2-diner-screens/place-order.spec.ts",
+          "line": 16,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a double press on \"Place order\" shows \"Placing…\", places one order and shows its number",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2612,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:17:57.933Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c605f320b201f61c1a16-31539041eb6609a670cb",
+              "file": "u2-diner-screens/place-order.spec.ts",
+              "line": 17,
+              "column": 3
+            },
+            {
+              "title": "regression: the Order placed panel draws its icon on the green circle of the mockup",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1857,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:00.557Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c605f320b201f61c1a16-ae0928941f407af54287",
+              "file": "u2-diner-screens/place-order.spec.ts",
+              "line": 54,
+              "column": 3
+            },
+            {
+              "title": "an item sold out after it was added gives \"<Item> just sold out\", takes it out and places nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1984,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:02.430Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c605f320b201f61c1a16-58faa1060790e9fdfe98",
+              "file": "u2-diner-screens/place-order.spec.ts",
+              "line": 65,
+              "column": 3
+            },
+            {
+              "title": "no answer at placing gives \"Your order wasn't placed\"; \"Try again\" resends the same key and places it once",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1675,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:04.432Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c605f320b201f61c1a16-f50e280eee5ab05009c7",
+              "file": "u2-diner-screens/place-order.spec.ts",
+              "line": 88,
+              "column": 3
+            },
+            {
+              "title": "an order being sent can't be changed: while \"Placing…\" and after no answer the cart and \"+ Add\" are locked, and \"Try again\" sends it as it was",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2531,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:06.124Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c605f320b201f61c1a16-2291985095bf2a30f129",
+              "file": "u2-diner-screens/place-order.spec.ts",
+              "line": 118,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u3-kitchen-board\\availability.spec.ts",
+      "file": "u3-kitchen-board/availability.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "U3 menu availability",
+          "file": "u3-kitchen-board/availability.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the panel opens beside the board with all 12 items by category; Escape returns focus to the button",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1927,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:08.715Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76138d342bb38d0a0f3e-7529033cb8e29c1048e0",
+              "file": "u3-kitchen-board/availability.spec.ts",
+              "line": 20,
+              "column": 3
+            },
+            {
+              "title": "marking an item sold out shows \"⊘ Sold out\" and reaches an open diner page within 2 seconds; then available again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3135,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:10.655Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76138d342bb38d0a0f3e-6e2290988b12fcf17038",
+              "file": "u3-kitchen-board/availability.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "\"Saving…\" shows while the save is out; a failed save puts the switch back with the server sentence",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1652,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:13.806Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76138d342bb38d0a0f3e-140065e2517d29a9e10d",
+              "file": "u3-kitchen-board/availability.spec.ts",
+              "line": 78,
+              "column": 3
+            },
+            {
+              "title": "a sold-out change made on another staff screen reaches the open panel within 2 seconds",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1622,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:15.473Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76138d342bb38d0a0f3e-eb3f659f09f949b6c066",
+              "file": "u3-kitchen-board/availability.spec.ts",
+              "line": 99,
+              "column": 3
+            },
+            {
+              "title": "a menu reload that fails keeps the switches and shows \"We couldn't load the menu\" with \"Try again\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2822,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:17.112Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76138d342bb38d0a0f3e-8ac8225375535f341c67",
+              "file": "u3-kitchen-board/availability.spec.ts",
+              "line": 108,
+              "column": 3
+            },
+            {
+              "title": "regression: the panel never covers the board, not even while it opens",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1566,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:19.948Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76138d342bb38d0a0f3e-5c93f829663470bbf572",
+              "file": "u3-kitchen-board/availability.spec.ts",
+              "line": 140,
+              "column": 3
+            },
+            {
+              "title": "the switches work from the keyboard",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1749,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:21.529Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76138d342bb38d0a0f3e-ecbd64ecfdb5fe80d18d",
+              "file": "u3-kitchen-board/availability.spec.ts",
+              "line": 161,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u3-kitchen-board\\board.spec.ts",
+      "file": "u3-kitchen-board/board.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "U3 kitchen board",
+          "file": "u3-kitchen-board/board.spec.ts",
+          "line": 7,
+          "column": 6,
+          "specs": [
+            {
+              "title": "shows 10 table cards in order, every one Free with \"No orders this visit.\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1508,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:23.310Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f6307de554464f822b83-fa768ee92e681e2d6af9",
+              "file": "u3-kitchen-board/board.spec.ts",
+              "line": 12,
+              "column": 3
+            },
+            {
+              "title": "an order placed from a diner table appears highlighted as New within 2 seconds, and is announced",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1436,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:24.836Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f6307de554464f822b83-98039724520e968e49e6",
+              "file": "u3-kitchen-board/board.spec.ts",
+              "line": 27,
+              "column": 3
+            },
+            {
+              "title": "every Pending order stays New after a refresh; tickets are newest first and the counts follow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1348,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:26.284Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f6307de554464f822b83-c71c2e5fc02be52bd128",
+              "file": "u3-kitchen-board/board.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "a closed table empties to Free live",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1366,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:27.645Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f6307de554464f822b83-c34da1e15f07af591f3a",
+              "file": "u3-kitchen-board/board.spec.ts",
+              "line": 73,
+              "column": 3
+            },
+            {
+              "title": "at 1024 px the board shows four cards per row with no sideways scrolling",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1550,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:29.030Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f6307de554464f822b83-89bdda50fa4377335511",
+              "file": "u3-kitchen-board/board.spec.ts",
+              "line": 82,
+              "column": 3
+            },
+            {
+              "title": "a board that cannot load says so, and \"Try again\" loads it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1450,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:30.594Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f6307de554464f822b83-46f4315a9fea22dbe8ca",
+              "file": "u3-kitchen-board/board.spec.ts",
+              "line": 97,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u3-kitchen-board\\mockup-match.spec.ts",
+      "file": "u3-kitchen-board/mockup-match.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "U3 mockup match",
+          "file": "u3-kitchen-board/mockup-match.spec.ts",
+          "line": 209,
+          "column": 6,
+          "specs": [
+            {
+              "title": "board-with-new-orders matches kitchen-board.html?state=board",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out (other Units)",
+                      "description": "{\"u1-walking-skeleton\":[\"kitchen-board.html?state=reconnecting: the banner and the \\\"⟳ Reconnecting\\\" chip (compared by U1)\",\"the staff header frame, brand line and \\\"● Live\\\" (compared by U1)\"],\"u4-bill-and-close\":[\"table-bill.html behind every \\\"Open bill\\\" link (U3 checks only the link and its address)\"],\"not compared\":[\"\\\"N min ago\\\" times and order numbers, which depend on when the test runs\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3939,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:32.078Z",
+                      "annotations": [
+                        {
+                          "type": "left out (other Units)",
+                          "description": "{\"u1-walking-skeleton\":[\"kitchen-board.html?state=reconnecting: the banner and the \\\"⟳ Reconnecting\\\" chip (compared by U1)\",\"the staff header frame, brand line and \\\"● Live\\\" (compared by U1)\"],\"u4-bill-and-close\":[\"table-bill.html behind every \\\"Open bill\\\" link (U3 checks only the link and its address)\"],\"not compared\":[\"\\\"N min ago\\\" times and order numbers, which depend on when the test runs\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97105a9017d3a436eca4-f9e644a8bd1cf7978d40",
+              "file": "u3-kitchen-board/mockup-match.spec.ts",
+              "line": 211,
+              "column": 5
+            },
+            {
+              "title": "menu-availability-open matches kitchen-board.html?state=availability",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out (other Units)",
+                      "description": "{\"u1-walking-skeleton\":[\"kitchen-board.html?state=reconnecting: the banner and the \\\"⟳ Reconnecting\\\" chip (compared by U1)\",\"the staff header frame, brand line and \\\"● Live\\\" (compared by U1)\"],\"u4-bill-and-close\":[\"table-bill.html behind every \\\"Open bill\\\" link (U3 checks only the link and its address)\"],\"not compared\":[\"\\\"N min ago\\\" times and order numbers, which depend on when the test runs\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3578,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:36.038Z",
+                      "annotations": [
+                        {
+                          "type": "left out (other Units)",
+                          "description": "{\"u1-walking-skeleton\":[\"kitchen-board.html?state=reconnecting: the banner and the \\\"⟳ Reconnecting\\\" chip (compared by U1)\",\"the staff header frame, brand line and \\\"● Live\\\" (compared by U1)\"],\"u4-bill-and-close\":[\"table-bill.html behind every \\\"Open bill\\\" link (U3 checks only the link and its address)\"],\"not compared\":[\"\\\"N min ago\\\" times and order numbers, which depend on when the test runs\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97105a9017d3a436eca4-574e897477697a5c9b9f",
+              "file": "u3-kitchen-board/mockup-match.spec.ts",
+              "line": 211,
+              "column": 5
+            },
+            {
+              "title": "moved-on-another-screen matches kitchen-board.html?state=conflict",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out (other Units)",
+                      "description": "{\"u1-walking-skeleton\":[\"kitchen-board.html?state=reconnecting: the banner and the \\\"⟳ Reconnecting\\\" chip (compared by U1)\",\"the staff header frame, brand line and \\\"● Live\\\" (compared by U1)\"],\"u4-bill-and-close\":[\"table-bill.html behind every \\\"Open bill\\\" link (U3 checks only the link and its address)\"],\"not compared\":[\"\\\"N min ago\\\" times and order numbers, which depend on when the test runs\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3232,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:39.628Z",
+                      "annotations": [
+                        {
+                          "type": "left out (other Units)",
+                          "description": "{\"u1-walking-skeleton\":[\"kitchen-board.html?state=reconnecting: the banner and the \\\"⟳ Reconnecting\\\" chip (compared by U1)\",\"the staff header frame, brand line and \\\"● Live\\\" (compared by U1)\"],\"u4-bill-and-close\":[\"table-bill.html behind every \\\"Open bill\\\" link (U3 checks only the link and its address)\"],\"not compared\":[\"\\\"N min ago\\\" times and order numbers, which depend on when the test runs\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97105a9017d3a436eca4-1508d07aca7333d2290e",
+              "file": "u3-kitchen-board/mockup-match.spec.ts",
+              "line": 211,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u3-kitchen-board\\moves.spec.ts",
+      "file": "u3-kitchen-board/moves.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "U3 moving orders",
+          "file": "u3-kitchen-board/moves.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Pending to Preparing to Completed, with only the forward move offered",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1543,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:42.885Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9c2c3321782034b5258a-215692d05f52d532f2f1",
+              "file": "u3-kitchen-board/moves.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "\"Moving…\" shows while the request is out, and a second press sends nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1549,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:44.441Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9c2c3321782034b5258a-98a87a02adbdd1ae3aea",
+              "file": "u3-kitchen-board/moves.spec.ts",
+              "line": 39,
+              "column": 3
+            },
+            {
+              "title": "two boards racing on one order: the loser sees \"Order #n was already moved\" and the real status",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9385,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:46.002Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9c2c3321782034b5258a-85cb8349c5fca87755dc",
+              "file": "u3-kitchen-board/moves.spec.ts",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "a diner's cancel greys the ticket out live; moving it then says the diner cancelled it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1345,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:55.402Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9c2c3321782034b5258a-0446b810e32dc8a119bf",
+              "file": "u3-kitchen-board/moves.spec.ts",
+              "line": 94,
+              "column": 3
+            },
+            {
+              "title": "another refusal shows the server sentence and reloads the board",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1218,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:56.762Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9c2c3321782034b5258a-f9e250f0b4ed016565a6",
+              "file": "u3-kitchen-board/moves.spec.ts",
+              "line": 116,
+              "column": 3
+            },
+            {
+              "title": "regression: a move's late answer never moves the order back behind a later change",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1355,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:57.993Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9c2c3321782034b5258a-956bc88883ac1b96c3d1",
+              "file": "u3-kitchen-board/moves.spec.ts",
+              "line": 130,
+              "column": 3
+            },
+            {
+              "title": "keyboard: after a lost race (STATUS_CONFLICT) focus lands on the ticket, not the page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1388,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:18:59.358Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9c2c3321782034b5258a-f1da227d04e9c8e99013",
+              "file": "u3-kitchen-board/moves.spec.ts",
+              "line": 149,
+              "column": 3
+            },
+            {
+              "title": "regression: keyboard: after a refused move focus lands on the ticket, not the page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1519,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:00.758Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9c2c3321782034b5258a-ce47abf8eac3f424dc1b",
+              "file": "u3-kitchen-board/moves.spec.ts",
+              "line": 164,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u3-kitchen-board\\plain-text-and-motion.spec.ts",
+      "file": "u3-kitchen-board/plain-text-and-motion.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "U3 plain text (BR4.1)",
+          "file": "u3-kitchen-board/plain-text-and-motion.spec.ts",
+          "line": 57,
+          "column": 6,
+          "specs": [
+            {
+              "title": "an order line and a menu item whose names hold markup show the characters as written",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1375,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:02.304Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2223fd55d5753ebcc56f-8f4612aea507a842111e",
+              "file": "u3-kitchen-board/plain-text-and-motion.spec.ts",
+              "line": 58,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "U3 reduced motion (BR4.2)",
+          "file": "u3-kitchen-board/plain-text-and-motion.spec.ts",
+          "line": 77,
+          "column": 6,
+          "specs": [
+            {
+              "title": "with reduced motion the New ticket does not glow and nothing animates or transitions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1644,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:03.690Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2223fd55d5753ebcc56f-339c52094b8a1b82193b",
+              "file": "u3-kitchen-board/plain-text-and-motion.spec.ts",
+              "line": 84,
+              "column": 3
+            }
+          ],
+          "suites": [
+            {
+              "title": "without reduced motion (control)",
+              "file": "u3-kitchen-board/plain-text-and-motion.spec.ts",
+              "line": 115,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "the New ticket glows, so the reduced-motion check above is not empty",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1221,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-05T18:19:05.349Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "2223fd55d5753ebcc56f-7eabc819961d121d00a3",
+                  "file": "u3-kitchen-board/plain-text-and-motion.spec.ts",
+                  "line": 118,
+                  "column": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u3-kitchen-board\\reconnect.spec.ts",
+      "file": "u3-kitchen-board/reconnect.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "U3 reconnect",
+          "file": "u3-kitchen-board/reconnect.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the stream dropped and restored catches up a move and a new order made in between",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2685,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:06.589Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a0c4dd5b916256add83f-6818c41c0e7916f480da",
+              "file": "u3-kitchen-board/reconnect.spec.ts",
+              "line": 11,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u4-bill-and-close\\bill.spec.ts",
+      "file": "u4-bill-and-close/bill.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Table bill",
+          "file": "u4-bill-and-close/bill.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "lists two orders with their lines and subtotals, leaves the cancelled one off, and totals them",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1506,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:09.310Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e4f91522bdfed11b556b-ecc29b61c69ddc068528",
+              "file": "u4-bill-and-close/bill.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "\"Close table\" is disabled with the \"Still open\" box while an order is open, and the bill keeps up live",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1282,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:10.834Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e4f91522bdfed11b556b-886f2c5e7ee25500aedf",
+              "file": "u4-bill-and-close/bill.spec.ts",
+              "line": 41,
+              "column": 3
+            },
+            {
+              "title": "a free table says there is nothing to close",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1654,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:12.128Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e4f91522bdfed11b556b-6897d849abc794e71a33",
+              "file": "u4-bill-and-close/bill.spec.ts",
+              "line": 65,
+              "column": 3
+            },
+            {
+              "title": "the dialog's Cancel and Escape leave the table open, and focus returns to Close table",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1604,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:13.796Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e4f91522bdfed11b556b-64a23c29e1db05c4665d",
+              "file": "u4-bill-and-close/bill.spec.ts",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "an all-cancelled table shows $0.00 and can be closed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1201,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:15.409Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e4f91522bdfed11b556b-964b448d3776ec2aff56",
+              "file": "u4-bill-and-close/bill.spec.ts",
+              "line": 105,
+              "column": 3
+            },
+            {
+              "title": "stops every animation and transition under reduced motion",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1228,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:16.626Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e4f91522bdfed11b556b-368420373734eb38c666",
+              "file": "u4-bill-and-close/bill.spec.ts",
+              "line": 116,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u4-bill-and-close\\cart-badge.spec.ts",
+      "file": "u4-bill-and-close/cart-badge.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Cart tab badge (R-04)",
+          "file": "u4-bill-and-close/cart-badge.spec.ts",
+          "line": 18,
+          "column": 6,
+          "specs": [
+            {
+              "title": "regression: the Cart badge leaves out a sold-out line, as the Cart's total does",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1182,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:17.906Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d3ab5b37c6922ae92bee-0c63f11a523ef2871446",
+              "file": "u4-bill-and-close/cart-badge.spec.ts",
+              "line": 19,
+              "column": 3
+            },
+            {
+              "title": "the badge follows a live sold-out change both ways",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1388,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:19.099Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d3ab5b37c6922ae92bee-38d689a43a2ccf947bf4",
+              "file": "u4-bill-and-close/cart-badge.spec.ts",
+              "line": 34,
+              "column": 3
+            },
+            {
+              "title": "a cart whose only line is sold out shows no badge",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1238,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:20.498Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d3ab5b37c6922ae92bee-4b58c6ead2cbfc3a5d7e",
+              "file": "u4-bill-and-close/cart-badge.spec.ts",
+              "line": 50,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u4-bill-and-close\\close.spec.ts",
+      "file": "u4-bill-and-close/close.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Close table",
+          "file": "u4-bill-and-close/close.spec.ts",
+          "line": 16,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a real close returns to the board, where the table shows Free, and resets an open diner phone within 2 seconds",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4204,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:21.757Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7866a2b8f05369fb4204-37d345ec52cdb9a11f49",
+              "file": "u4-bill-and-close/close.spec.ts",
+              "line": 17,
+              "column": 3
+            },
+            {
+              "title": "a placement that lands while the dialog is open keeps the table open and is named",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1864,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:25.978Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7866a2b8f05369fb4204-523c178c18688dff7876",
+              "file": "u4-bill-and-close/close.spec.ts",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "\"Close table\" reads \"Closing…\" and is disabled while the request is out",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2053,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:27.859Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7866a2b8f05369fb4204-05cf85344326dba6b9a2",
+              "file": "u4-bill-and-close/close.spec.ts",
+              "line": 84,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "u4-bill-and-close\\mockup-match.spec.ts",
+      "file": "u4-bill-and-close/mockup-match.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Mockup match: table-bill.html",
+          "file": "u4-bill-and-close/mockup-match.spec.ts",
+          "line": 228,
+          "column": 6,
+          "specs": [
+            {
+              "title": "open-orders matches table-bill.html?state=open",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"the staff header frame, brand line, \\\"← Kitchen board\\\" and \\\"● Live\\\" (compared by U1; checked here as words only)\"],\"later Units\":[],\"not compared\":[\"exact order numbers (#9, #14, #17, #11, #19): the server numbers orders when the test places them\",\"the order of the cards: the mockup draws newest first, while BR1.1 lists the bill oldest first\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2984,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:29.991Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"the staff header frame, brand line, \\\"← Kitchen board\\\" and \\\"● Live\\\" (compared by U1; checked here as words only)\"],\"later Units\":[],\"not compared\":[\"exact order numbers (#9, #14, #17, #11, #19): the server numbers orders when the test places them\",\"the order of the cards: the mockup draws newest first, while BR1.1 lists the bill oldest first\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b4115a96c37f7e112d52-78ea585cd74e3e2502c1",
+              "file": "u4-bill-and-close/mockup-match.spec.ts",
+              "line": 230,
+              "column": 5
+            },
+            {
+              "title": "all-finished matches table-bill.html?state=finished",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"the staff header frame, brand line, \\\"← Kitchen board\\\" and \\\"● Live\\\" (compared by U1; checked here as words only)\"],\"later Units\":[],\"not compared\":[\"exact order numbers (#9, #14, #17, #11, #19): the server numbers orders when the test places them\",\"the order of the cards: the mockup draws newest first, while BR1.1 lists the bill oldest first\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3342,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:32.997Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"the staff header frame, brand line, \\\"← Kitchen board\\\" and \\\"● Live\\\" (compared by U1; checked here as words only)\"],\"later Units\":[],\"not compared\":[\"exact order numbers (#9, #14, #17, #11, #19): the server numbers orders when the test places them\",\"the order of the cards: the mockup draws newest first, while BR1.1 lists the bill oldest first\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b4115a96c37f7e112d52-1d67105f224a3bbd6cb3",
+              "file": "u4-bill-and-close/mockup-match.spec.ts",
+              "line": 230,
+              "column": 5
+            },
+            {
+              "title": "confirm-close matches table-bill.html?state=confirm",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"the staff header frame, brand line, \\\"← Kitchen board\\\" and \\\"● Live\\\" (compared by U1; checked here as words only)\"],\"later Units\":[],\"not compared\":[\"exact order numbers (#9, #14, #17, #11, #19): the server numbers orders when the test places them\",\"the order of the cards: the mockup draws newest first, while BR1.1 lists the bill oldest first\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4814,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:36.350Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"the staff header frame, brand line, \\\"← Kitchen board\\\" and \\\"● Live\\\" (compared by U1; checked here as words only)\"],\"later Units\":[],\"not compared\":[\"exact order numbers (#9, #14, #17, #11, #19): the server numbers orders when the test places them\",\"the order of the cards: the mockup draws newest first, while BR1.1 lists the bill oldest first\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b4115a96c37f7e112d52-60c627d7d65a4605c27d",
+              "file": "u4-bill-and-close/mockup-match.spec.ts",
+              "line": 230,
+              "column": 5
+            },
+            {
+              "title": "close-refused matches table-bill.html?state=refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"the staff header frame, brand line, \\\"← Kitchen board\\\" and \\\"● Live\\\" (compared by U1; checked here as words only)\"],\"later Units\":[],\"not compared\":[\"exact order numbers (#9, #14, #17, #11, #19): the server numbers orders when the test places them\",\"the order of the cards: the mockup draws newest first, while BR1.1 lists the bill oldest first\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3246,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:41.178Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"the staff header frame, brand line, \\\"← Kitchen board\\\" and \\\"● Live\\\" (compared by U1; checked here as words only)\"],\"later Units\":[],\"not compared\":[\"exact order numbers (#9, #14, #17, #11, #19): the server numbers orders when the test places them\",\"the order of the cards: the mockup draws newest first, while BR1.1 lists the bill oldest first\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b4115a96c37f7e112d52-8f79695989dec1e9b7b2",
+              "file": "u4-bill-and-close/mockup-match.spec.ts",
+              "line": 230,
+              "column": 5
+            },
+            {
+              "title": "no-orders matches table-bill.html?state=no-orders",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "left out",
+                      "description": "{\"u1-walking-skeleton (already matched)\":[\"the staff header frame, brand line, \\\"← Kitchen board\\\" and \\\"● Live\\\" (compared by U1; checked here as words only)\"],\"later Units\":[],\"not compared\":[\"exact order numbers (#9, #14, #17, #11, #19): the server numbers orders when the test places them\",\"the order of the cards: the mockup draws newest first, while BR1.1 lists the bill oldest first\"]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3341,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T18:19:44.435Z",
+                      "annotations": [
+                        {
+                          "type": "left out",
+                          "description": "{\"u1-walking-skeleton (already matched)\":[\"the staff header frame, brand line, \\\"← Kitchen board\\\" and \\\"● Live\\\" (compared by U1; checked here as words only)\"],\"later Units\":[],\"not compared\":[\"exact order numbers (#9, #14, #17, #11, #19): the server numbers orders when the test places them\",\"the order of the cards: the mockup draws newest first, while BR1.1 lists the bill oldest first\"]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b4115a96c37f7e112d52-2f80030f36d419e8dd17",
+              "file": "u4-bill-and-close/mockup-match.spec.ts",
+              "line": 230,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T18:15:37.936Z",
+    "duration": 252205.357,
+    "expected": 104,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
