@@ -1,0 +1,12 @@
+{
+  "u1-walking-skeleton": [
+    "kitchen-board.html?state=reconnecting: the banner and the \"⟳ Reconnecting\" chip (compared by U1)",
+    "the staff header frame, brand line and \"● Live\" (compared by U1)"
+  ],
+  "u4-bill-and-close": [
+    "table-bill.html behind every \"Open bill\" link (U3 checks only the link and its address)"
+  ],
+  "not compared": [
+    "\"N min ago\" times and order numbers, which depend on when the test runs"
+  ]
+}

@@ -1,2 +1,67 @@
-/* Kitchen board screen styles. Owned by U3. */
-[data-testid='screen-board'] h2 { font-size: 18px; color: var(--muted); }
+/* Kitchen board screen styles. Owned by U3. Built on U1's tokens and the mockup's shared components in
+   styles/tokens.css (.board, .tcard, .tick, .move, .bill-link, .toast, .drawer, .avail, .switch); this file
+   adds only what the board itself needs, with U1's tokens only. */
+
+/* The board: four cards per row at 1024 px (BR1.5), more on wider screens, never a sideways scroll. */
+/* The board makes room for the panel at once (no margin transition), so the panel never covers a card. */
+.kb-screen:not(.with-panel) .board {
+  grid-template-columns: repeat(auto-fill, minmax(min(228px, calc((100% - 3 * var(--space-4)) / 4)), 1fr));
+}
+.kb-screen.with-panel .board { margin-right: 412px; }
+.kb-screen .tcard { min-width: 0; overflow-wrap: anywhere; }
+.kb-screen .tcard .total { font-weight: 700; font-variant-numeric: tabular-nums; }
+.kb-screen .tcard .bill-link { margin-top: var(--space-1); }
+
+/* Tickets */
+.kb-screen .tick { transition: background .3s var(--ease), opacity .3s var(--ease); }
+/* The mockup's ticket row overflows its card when "★ New" and "⏳ Pending" meet a narrow card; here the chips
+   wrap to a second line inside the ticket instead. */
+.kb-screen .tick .top { flex-wrap: wrap; row-gap: var(--space-1); }
+.kb-screen .tick .top .no { font-size: 16px; margin-right: auto; }
+.kb-screen .tick .top .no:focus-visible { outline-offset: 1px; }
+.kb-screen .tick.cxl .top .no { color: var(--muted); }
+.kb-screen .tick.done, .kb-screen .tick.cxl { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+.kb-screen .tick.done .top, .kb-screen .tick.cxl .top { margin-bottom: 0; }
+.kb-screen .tick.done ul, .kb-screen .tick.cxl ul { margin: var(--space-2) 0 0; }
+.kb-screen .move[disabled] { cursor: progress; filter: saturate(.6) brightness(1.05); }
+.kb-screen .move:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Skeleton cards while the board loads */
+.kb-screen .skel-card { min-height: 150px; gap: var(--space-3); }
+.kb-screen .skel-title { height: 22px; width: 55%; }
+.kb-screen .skel-line { height: 14px; width: 90%; }
+.kb-screen .skel-line.short { width: 60%; }
+
+/* A reload that failed while the board stays shown */
+.kb-notice { align-items: center; margin-bottom: var(--space-4); }
+.kb-notice > div { flex: 1; }
+.kb-notice .btn { min-height: 44px; }
+
+/* The toast: bottom right, above the board; the tokens give it its position and pop. */
+.kb-screen .toast { box-shadow: var(--shadow-2); }
+.kb-screen .toast strong { color: var(--text); }
+
+/* Menu availability panel: beside the board, the board not dimmed (BR3.1). */
+.avail-panel header h2:focus { outline: none; }
+.avail-panel header h2:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.avail-panel .icon-btn { flex: none; transition: background .2s var(--ease); }
+.avail-panel .icon-btn:hover { background: var(--line); }
+.avail-panel .avail-item { border-bottom: 1px solid #f1ece5; }
+.avail-panel .avail-item .avail { border-bottom: 0; }
+.avail-panel .switch .state { transition: color .2s var(--ease); }
+.avail-panel .switch .state.busy { color: var(--muted); }
+.avail-panel .switch.saving { cursor: progress; }
+.avail-panel .switch.saving .track { opacity: .7; }
+.avail-panel .avail-error { margin: 0 0 var(--space-2); color: var(--danger); font-size: 13px; font-weight: 600; }
+.avail-panel .avail-load-error { margin-top: var(--space-4); }
+.avail-panel .avail-load-error .btn { margin-top: var(--space-3); min-height: 44px; }
+.avail-panel .skel-avail { height: 36px; margin: var(--space-3) 0; }
+
+/* All motion stops when the device asks for reduced motion (BR4.2). */
+@media (prefers-reduced-motion: reduce) {
+  .kb-screen .board, .kb-screen .tick, .kb-screen .tick.new, .kb-screen .tcard, .kb-screen .toast,
+  .avail-panel, .avail-panel .switch .track, .avail-panel .switch .track::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
