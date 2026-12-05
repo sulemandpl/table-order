@@ -1,0 +1,2 @@
+/* Kitchen board screen styles. Owned by U3. */
+[data-testid='screen-board'] h2 { font-size: 18px; color: var(--muted); }

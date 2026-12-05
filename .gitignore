@@ -35,5 +35,8 @@ playwright-report/
 *.sqlite
 *.sqlite-*
 *.db
+*.db-wal
+*.db-shm
+data/
 .aidlc/worktrees/
 .DS_Store

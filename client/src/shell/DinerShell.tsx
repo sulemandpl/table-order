@@ -1,0 +1,267 @@
+// The diner shell (contract C6; W2, W8; BR6.1, BR6.4 to BR6.7): the table check, the header, the bottom
+// tab bar with the cart count, the reconnecting banner and the "This table was closed" reset.
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ApiError, apiGet } from '../api/client.ts';
+import { getCartStore, useCart } from '../cart/cartStore.ts';
+import { useLiveEvents } from '../live/useLiveEvents.ts';
+import type { LiveMessage } from '../live/liveClient.ts';
+import { ShellContext, createListeners, useSlotRefs, type ShellContextValue } from './ShellContext.tsx';
+import './shell.css';
+
+export type DinerScreenName = 'menu' | 'cart' | 'orders';
+export interface ScreenProps {
+  tableId?: number;
+}
+
+const TITLES: Record<DinerScreenName, string> = { menu: 'Menu', cart: 'Your cart', orders: 'My orders' };
+
+interface TableView {
+  id: number;
+  label: string;
+  currentVisitId: string | null;
+}
+
+type TableCheck = { state: 'loading' } | { state: 'ok'; table: TableView } | { state: 'not-found' } | { state: 'error'; message: string };
+
+function Brand() {
+  return <div className="brand">Table Order</div>;
+}
+
+export function TableNotFound() {
+  return (
+    <div className="d-app" data-testid="table-not-found">
+      <header className="d-header">
+        <div className="row">
+          <div>
+            <Brand />
+          </div>
+        </div>
+      </header>
+      <main className="d-main no-summary" id="main">
+        <div className="empty">
+          <div className="art" aria-hidden="true">🔎</div>
+          <h1 className="not-found-title">Table not found</h1>
+          <p>We couldn't find this table. Check the table number on your table card and try again.</p>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export function DinerShell({ screen, Screen }: { screen: DinerScreenName; Screen: ComponentType<ScreenProps> }) {
+  const { tableId: rawTableId = '' } = useParams();
+  const [check, setCheck] = useState<TableCheck>({ state: 'loading' });
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    setCheck({ state: 'loading' });
+    apiGet<TableView>(`/api/tables/${encodeURIComponent(rawTableId)}`)
+      .then((table) => !cancelled && setCheck({ state: 'ok', table }))
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        if (error instanceof ApiError && error.code === 'TABLE_NOT_FOUND') setCheck({ state: 'not-found' });
+        else {
+          console.error('The table check failed:', error);
+          setCheck({ state: 'error', message: error instanceof ApiError ? error.message : 'Something went wrong.' });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [rawTableId, attempt]);
+
+  if (check.state === 'not-found') return <TableNotFound />;
+  if (check.state === 'error') {
+    return (
+      <div className="d-app" data-testid="table-check-failed">
+        <main className="d-main no-summary" id="main">
+          <div className="empty" role="alert">
+            <div className="art" aria-hidden="true">⚠️</div>
+            <h1 className="not-found-title">We couldn't load this table</h1>
+            <p>{check.message}</p>
+            <button type="button" className="btn btn-secondary" data-testid="retry-table-check" onClick={() => setAttempt((n) => n + 1)}>
+              Try again
+            </button>
+          </div>
+        </main>
+      </div>
+    );
+  }
+  if (check.state === 'loading') {
+    return (
+      <div className="d-app" data-testid="diner-loading" aria-busy="true">
+        <header className="d-header">
+          <div className="row">
+            <div>
+              <Brand />
+              <h1>{TITLES[screen]}</h1>
+            </div>
+          </div>
+        </header>
+        <p className="sr-only" role="status">Loading…</p>
+      </div>
+    );
+  }
+  return <DinerFrame key={check.table.id} table={check.table} screen={screen} Screen={Screen} />;
+}
+
+function DinerFrame({ table, screen, Screen }: { table: TableView; screen: DinerScreenName; Screen: ComponentType<ScreenProps> }) {
+  const tableId = table.id;
+  const cart = useCart(tableId);
+  const store = getCartStore();
+  const listeners = useMemo(() => createListeners(), []);
+  const [lastEvent, setLastEvent] = useState<{ type: string; sequence: number | null } | null>(null);
+  const { slots, refs: slotRefs } = useSlotRefs();
+  const mounted = useRef(true);
+  useEffect(() => () => void (mounted.current = false), []);
+
+  // The cart remembers the visit it is built in (entities: Cart.visitId).
+  useEffect(() => {
+    store.adoptVisit(tableId, table.currentVisitId);
+  }, [store, tableId, table.currentVisitId]);
+
+  /** BR6.4: on load, reconnect and reload, a cart whose visit was closed resets the phone. */
+  const checkVisit = useCallback(async () => {
+    const { visitId } = store.get(tableId);
+    if (visitId === null) {
+      try {
+        const fresh = await apiGet<TableView>(`/api/tables/${tableId}`);
+        if (mounted.current) store.adoptVisit(tableId, fresh.currentVisitId);
+      } catch (error) {
+        console.warn('Could not refresh the table:', error);
+      }
+      return;
+    }
+    try {
+      const answer = await apiGet<{ open: boolean; currentVisitId: string | null }>(
+        `/api/tables/${tableId}/visits/${encodeURIComponent(visitId)}`,
+      );
+      if (mounted.current && !answer.open && store.get(tableId).visitId === visitId) store.resetForClosedTable(tableId);
+    } catch (error) {
+      // Not reachable now: the next reconnect checks again.
+      console.warn('The visit check failed:', error);
+    }
+  }, [store, tableId]);
+
+  const onEvent = useCallback(
+    (message: LiveMessage) => {
+      setLastEvent({ type: message.type, sequence: 'sequence' in message ? message.sequence : null });
+      if (message.type === 'stream.reload') {
+        void checkVisit();
+      } else if (message.type === 'table.closed') {
+        const closedVisit = (message as { data: { visitId?: unknown } }).data.visitId;
+        if (typeof closedVisit === 'string' && closedVisit === store.get(tableId).visitId) store.resetForClosedTable(tableId);
+      } else if (message.type === 'order.placed') {
+        const order = (message as { data: { order?: { visitId?: unknown } } }).data.order;
+        if (typeof order?.visitId === 'string') store.adoptVisit(tableId, order.visitId);
+      }
+      listeners.emit(message);
+    },
+    [checkVisit, listeners, store, tableId],
+  );
+
+  const live = useLiveEvents({ tableId }, onEvent);
+
+  // A reconnect re-checks the visit (BR6.4); the first connection does it through its first-connect reload.
+  useEffect(() => {
+    if (live.reconnects > 0) void checkVisit();
+  }, [live.reconnects, checkVisit]);
+
+  const context: ShellContextValue = useMemo(() => ({ slots, live, subscribe: listeners.subscribe }), [slots, live, listeners]);
+  const base = `/table/${tableId}`;
+  const tabs: Array<{ name: DinerScreenName; to: string; icon: string; label: string }> = [
+    { name: 'menu', to: base, icon: '🍽️', label: 'Menu' },
+    { name: 'cart', to: `${base}/cart`, icon: '🛒', label: 'Cart' },
+    { name: 'orders', to: `${base}/orders`, icon: '🧾', label: 'My orders' },
+  ];
+
+  return (
+    <ShellContext.Provider value={context}>
+      <div
+        className="d-app"
+        data-testid="diner-shell"
+        data-live={live.connected ? 'live' : live.reconnecting ? 'reconnecting' : 'connecting'}
+        data-last-event={lastEvent?.type ?? ''}
+        data-last-sequence={lastEvent?.sequence ?? ''}
+      >
+        <a className="skip-link" href="#main">
+          Skip to the content
+        </a>
+        <header className="d-header" data-testid="diner-header">
+          {live.reconnecting && (
+            <div className="banner-offline" role="status" data-testid="reconnecting-banner">
+              <span aria-hidden="true">⟳</span>Reconnecting… live updates will catch up.
+            </div>
+          )}
+          <div className="row">
+            <div>
+              <Brand />
+              <h1 data-testid="screen-title">{TITLES[screen]}</h1>
+            </div>
+            <div className="d-header-right">
+              {screen === 'orders' ? (
+                live.reconnecting ? (
+                  <span className="chip chip-pending" data-testid="live-state">
+                    <span className="ico" aria-hidden="true">⟳</span>Reconnecting
+                  </span>
+                ) : (
+                  <span className="live" data-testid="live-state">
+                    <span className="dot" aria-hidden="true"></span>Live
+                  </span>
+                )
+              ) : (
+                <span className="table-badge" data-testid="table-badge">
+                  <span aria-hidden="true">🪑</span>
+                  {table.label}
+                </span>
+              )}
+              <div className="slot-actions" ref={slotRefs.actions} />
+            </div>
+          </div>
+          <div className="slot-below" ref={slotRefs.below} />
+        </header>
+        <main className="d-main" id="main">
+          {cart.closedNotice ? (
+            <div className="empty" role="alert" data-testid="table-closed">
+              <div className="art" aria-hidden="true">👋</div>
+              <h2>This table was closed</h2>
+              <p>Thanks for visiting! Your cart and orders have been cleared for the next guests.</p>
+              <Link className="btn btn-secondary" to={base} data-testid="start-new-order" onClick={() => cart.dismissClosedNotice()}>
+                Start a new order
+              </Link>
+            </div>
+          ) : (
+            <Screen tableId={tableId} />
+          )}
+        </main>
+        <div className="dock d-dock">
+          <div className="slot-dock" ref={slotRefs.dock} hidden={cart.closedNotice} />
+          <nav className="tabbar" aria-label="Diner" data-testid="tab-bar">
+            {tabs.map((tab) => (
+              <Link
+                key={tab.name}
+                className="tab"
+                to={tab.to}
+                aria-current={tab.name === screen ? 'page' : undefined}
+                data-testid={`tab-${tab.name}`}
+              >
+                <span className="ico" aria-hidden="true">
+                  {tab.icon}
+                </span>
+                {tab.label}
+                {tab.name === 'cart' && cart.count > 0 && (
+                  <span className="badge" data-testid="cart-count">
+                    <span aria-hidden="true">{cart.count}</span>
+                    <span className="sr-only">, {cart.count} items</span>
+                  </span>
+                )}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </ShellContext.Provider>
+  );
+}

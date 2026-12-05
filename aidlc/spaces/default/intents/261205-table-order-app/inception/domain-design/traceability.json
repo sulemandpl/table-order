@@ -1,0 +1,21 @@
+{
+  "stage": "domain-design",
+  "upstream_ids": ["US1.1","US1.2","US1.3","US1.4","US1.5","US1.6","US2.1","US2.2","US3.1","US3.2","US3.3","US4.1","US4.2","US4.3","US5.1"],
+  "coverage": [
+    { "id": "US1.1", "status": "OK", "target": "Menu, Tables, DinerApp" },
+    { "id": "US1.2", "status": "OK", "target": "Menu, LiveUpdates, DinerApp" },
+    { "id": "US1.3", "status": "OK", "target": "Cart, DinerApp" },
+    { "id": "US1.4", "status": "OK", "target": "Cart, DinerApp" },
+    { "id": "US1.5", "status": "OK", "target": "Ordering, DinerApp" },
+    { "id": "US1.6", "status": "OK", "target": "Ordering, Menu, DinerApp" },
+    { "id": "US2.1", "status": "OK", "target": "Ordering, LiveUpdates, DinerApp" },
+    { "id": "US2.2", "status": "OK", "target": "Ordering, DinerApp" },
+    { "id": "US3.1", "status": "OK", "target": "Ordering, Tables, LiveUpdates, StaffApp" },
+    { "id": "US3.2", "status": "OK", "target": "Ordering, StaffApp" },
+    { "id": "US3.3", "status": "OK", "target": "Menu, LiveUpdates, StaffApp" },
+    { "id": "US4.1", "status": "OK", "target": "Billing, StaffApp" },
+    { "id": "US4.2", "status": "OK", "target": "Billing, Tables, StaffApp" },
+    { "id": "US4.3", "status": "OK", "target": "Billing, LiveUpdates, DinerApp" },
+    { "id": "US5.1", "status": "OK", "target": "Platform, Menu, Tables" }
+  ]
+}

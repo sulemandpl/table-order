@@ -1,0 +1,19 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-walking-skeleton",
+  "version": 1,
+  "writes": [
+    { "path": "package.json" },
+    { "path": "tsconfig.json" },
+    { "path": "vite.config.ts" },
+    { "path": "vitest.config.ts" },
+    { "path": "playwright.config.ts" },
+    { "path": ".gitignore" },
+    { "path": "scripts/" },
+    { "path": "server/" },
+    { "path": "client/" },
+    { "path": "test/helpers/" },
+    { "path": "test/u1-walking-skeleton/" },
+    { "path": "e2e/u1-walking-skeleton/" }
+  ]
+}

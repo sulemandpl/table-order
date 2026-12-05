@@ -1,0 +1,2 @@
+/* Menu screen styles. Owned by U2. */
+[data-testid='screen-menu'] h2 { font-size: 18px; color: var(--muted); }

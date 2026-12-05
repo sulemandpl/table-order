@@ -1,0 +1,17 @@
+/* The shells' own layout (U1). Tokens and shared components live in styles/tokens.css. */
+
+/* Diner: a phone-width column; the tab bar stays fixed at the bottom, always in reach of the thumb. */
+.d-app { position: relative; max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; background: var(--bg); overflow-x: clip; }
+.d-app .d-header .row { gap: 12px; }
+.d-header-right { display: flex; align-items: center; gap: 8px; flex: none; }
+.slot-actions:empty, .slot-below:empty, .slot-dock:empty { display: none; }
+.d-dock { position: fixed; left: 0; right: 0; bottom: 0; max-width: 480px; margin: 0 auto; }
+.d-dock .tabbar { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+.not-found-title { font-size: 22px; margin-bottom: 6px; }
+
+/* Staff: the header slot sits beside the title. */
+.s-header .left .slot-below { display: flex; align-items: center; gap: 8px; }
+
+@media (max-width: 1023px) {
+  .s-app { min-width: 0; }
+}

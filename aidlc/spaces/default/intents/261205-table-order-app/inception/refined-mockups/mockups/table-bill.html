@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table bill · Table Order staff (mockup)</title>
+<style data-shared>
+/* Table Order: shared design tokens and components (Refined Mockups).
+   Source of the styles inlined into every mockup page; see design-system-mapping.md. */
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-2: #f4efe8;
+  --line: #e7e0d6;
+  --text: #2b2622;
+  --muted: #6b625a;
+  --accent: #b4532a;
+  --accent-hover: #9c4522;
+  --accent-soft: #f8e9e1;
+  --on-accent: #ffffff;
+  --danger: #a3302a;
+  --danger-soft: #fbe9e7;
+  --pending: #8a5300;    --pending-bg: #fdf1dc;
+  --preparing: #1f5fad;  --preparing-bg: #e3eefb;
+  --completed: #1e7a43;  --completed-bg: #e2f3e8;
+  --cancelled: #5e5953;  --cancelled-bg: #eeecea;
+  --radius-s: 10px; --radius-m: 16px; --radius-l: 22px; --radius-pill: 999px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --shadow-1: 0 1px 2px rgba(43,38,34,.06), 0 2px 8px rgba(43,38,34,.06);
+  --shadow-2: 0 4px 12px rgba(43,38,34,.08), 0 12px 32px rgba(43,38,34,.10);
+  --frost: rgba(250,247,242,.82);
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.2,.7,.3,1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font); color: var(--text); background: var(--bg); font-size: 16px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+button { font: inherit; color: inherit; }
+a { color: var(--accent); }
+.num { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.skip-link { position: absolute; left: 8px; top: -48px; background: var(--text); color: #fff; padding: 10px 14px; border-radius: 8px; z-index: 100; text-decoration: none; }
+.skip-link:focus { top: 8px; }
+
+/* Mockup chrome: state switcher (not part of the app) */
+.mock-bar { position: sticky; top: 0; z-index: 90; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 12px; background: #2b2622; color: #fff; font-size: 13px; }
+.mock-bar a.home { color: #fff; text-decoration: none; font-weight: 600; margin-right: 8px; }
+.mock-bar button { background: rgba(255,255,255,.12); border: 0; color: #fff; padding: 6px 10px; border-radius: 999px; cursor: pointer; }
+.mock-bar button[aria-pressed="true"] { background: #fff; color: #2b2622; font-weight: 600; }
+.mock-state[hidden] { display: none !important; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: var(--radius-pill); border: 0; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .2s var(--ease), transform .15s var(--ease), box-shadow .2s var(--ease); }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 6px 16px rgba(180,83,42,.28); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
+.btn-secondary:hover { background: var(--surface-2); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-block { width: 100%; }
+.btn[disabled], .btn[aria-disabled="true"] { background: #e9e4dd; color: #6b625a; box-shadow: none; cursor: not-allowed; border: 0; }
+
+/* Status chip: colour + icon + word, never colour alone */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; white-space: nowrap; transition: background .25s var(--ease), color .25s var(--ease); }
+.chip .ico { font-size: 13px; line-height: 1; }
+.chip-pending { background: var(--pending-bg); color: var(--pending); }
+.chip-preparing { background: var(--preparing-bg); color: var(--preparing); }
+.chip-completed { background: var(--completed-bg); color: var(--completed); }
+.chip-cancelled { background: var(--cancelled-bg); color: var(--cancelled); }
+.chip-soldout { background: var(--danger-soft); color: var(--danger); }
+.chip-new { background: var(--accent); color: #fff; }
+.chip-free { background: var(--surface-2); color: var(--muted); }
+
+/* Messages */
+.notice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--radius-m); background: var(--surface); box-shadow: var(--shadow-1); border-left: 4px solid var(--accent); }
+.notice .ico { font-size: 20px; line-height: 1.2; }
+.notice strong { display: block; margin-bottom: 2px; }
+.notice p { margin: 0; color: var(--muted); font-size: 14px; }
+.notice-error { border-left-color: var(--danger); }
+.notice-success { border-left-color: var(--completed); }
+.notice-info { border-left-color: var(--preparing); }
+.banner-offline { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 8px 12px; background: var(--pending-bg); color: var(--pending); font-size: 14px; font-weight: 600; }
+
+/* Empty state */
+.empty { text-align: center; padding: 48px 24px; }
+.empty .art { width: 88px; height: 88px; margin: 0 auto 16px; border-radius: 50%; background: var(--accent-soft); display: grid; place-items: center; font-size: 40px; }
+.empty h2 { font-size: 20px; margin-bottom: 6px; }
+.empty p { color: var(--muted); margin: 0 0 20px; }
+
+/* Skeleton loading */
+.skel { background: linear-gradient(90deg, #eee8e0 25%, #f6f1ea 50%, #eee8e0 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: 8px; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* Dialog */
+.scrim { position: fixed; inset: 0; background: rgba(43,38,34,.42); backdrop-filter: blur(2px); display: grid; place-items: center; z-index: 60; padding: 16px; }
+.dialog { background: var(--surface); border-radius: var(--radius-l); box-shadow: var(--shadow-2); padding: 24px; width: min(420px, 100%); animation: pop .2s var(--ease); }
+.dialog h2 { font-size: 20px; margin-bottom: 8px; }
+.dialog p { color: var(--muted); margin: 0 0 20px; }
+.dialog .actions { display: flex; gap: 12px; justify-content: flex-end; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ============ Diner (phone) ============ */
+.phone-stage { display: flex; justify-content: center; padding: 24px 0 48px; }
+.phone { position: relative; width: 390px; max-width: 100%; height: 800px; background: var(--bg); border-radius: 36px; box-shadow: 0 0 0 10px #2b2622, var(--shadow-2); overflow: hidden; display: flex; flex-direction: column; }
+@media (max-width: 480px) { .phone-stage { padding: 0; } .phone { border-radius: 0; box-shadow: none; width: 100%; height: 100vh; height: 100dvh; } }
+.screen { flex: 1; overflow-y: auto; position: relative; scroll-behavior: smooth; overscroll-behavior: contain; }
+.d-header { position: sticky; top: 0; z-index: 20; background: var(--frost); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid rgba(231,224,214,.8); }
+.d-header .row { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; }
+.d-header .brand { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.d-header h1 { font-size: 22px; }
+.table-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-1); font-size: 14px; font-weight: 600; }
+.pills { display: flex; gap: 6px; padding: 0 12px 12px; overflow-x: auto; scrollbar-width: none; }
+.pills::-webkit-scrollbar { display: none; }
+.pill { flex: none; min-height: 44px; padding: 0 12px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none; color: var(--text); display: inline-flex; align-items: center; transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
+.pill:hover { border-color: #d3c8ba; }
+.pill[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.d-main { flex: 1; padding: 16px 16px 172px; }
+.d-main.no-summary { padding-bottom: 104px; }
+.cat { scroll-margin-top: 128px; margin-bottom: 24px; }
+.cat h2 { font-size: 18px; margin: 4px 0 12px; }
+.item { display: flex; gap: 12px; padding: 12px; background: var(--surface); border-radius: var(--radius-m); box-shadow: var(--shadow-1); margin-bottom: 12px; transition: box-shadow .2s var(--ease), transform .2s var(--ease); }
+.item:hover { box-shadow: var(--shadow-2); }
+.thumb { flex: none; width: 72px; height: 72px; border-radius: 14px; background: var(--accent-soft); display: grid; place-items: center; font-size: 36px; }
+.item .body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.item h3 { font-size: 16px; }
+.item .desc { color: var(--muted); font-size: 14px; margin: 2px 0 8px; }
+.item .price-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.price { font-weight: 700; font-variant-numeric: tabular-nums; }
+.item.soldout .thumb { filter: grayscale(1); opacity: .6; }
+.item.soldout h3, .item.soldout .price { color: var(--muted); }
+/* "+ Add": looks ~32px tall, keeps a 44px touch area */
+.add { position: relative; white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 14px; border-radius: var(--radius-pill); border: 0; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; transition: background .2s var(--ease), transform .15s var(--ease); }
+.add::before { content: ""; position: absolute; inset: -6px -4px; }
+.add:hover { background: var(--accent-hover); }
+.add:active { transform: scale(.95); }
+.add[disabled] { background: #e9e4dd; color: #6b625a; cursor: not-allowed; }
+.item.soldout .add[disabled] { background: var(--danger-soft); color: var(--danger); }
+.incart { margin-right: auto; font-size: 13px; font-weight: 700; color: var(--accent-hover); }
+.added { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-hover); font-weight: 700; font-size: 14px; }
+
+/* Cart summary bar + Place order bar: just above the tab bar */
+.dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 30; }
+.summary { margin: 0 12px 10px; }
+.summary .btn { width: 100%; justify-content: space-between; padding: 0 20px; min-height: 52px; }
+.summary .meta { font-weight: 600; opacity: .95; }
+.place-bar { margin: 0 12px 10px; padding: 12px 14px; border-radius: var(--radius-l); background: var(--frost); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow-2); }
+.place-bar .total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.place-bar .total-row strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+.place-bar .hint { font-size: 13px; color: var(--muted); margin: 8px 0 0; text-align: center; }
+.tabbar { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--frost); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-top: 1px solid rgba(231,224,214,.9); padding: 6px 8px 14px; }
+.tab { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; justify-content: center; text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 600; border-radius: 14px; transition: color .2s var(--ease), background .2s var(--ease); }
+.tab .ico { font-size: 22px; line-height: 1; }
+.tab[aria-current="page"] { color: var(--accent-hover); background: var(--accent-soft); }
+.badge { position: absolute; top: 4px; left: calc(50% + 6px); min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg); }
+
+/* Cart lines */
+.line { display: grid; grid-template-columns: 52px 1fr auto; column-gap: 12px; row-gap: 6px; align-items: center; padding: 12px; background: var(--surface); border-radius: var(--radius-m); box-shadow: var(--shadow-1); margin-bottom: 10px; }
+.line .thumb { grid-row: 1 / span 2; align-self: start; width: 52px; height: 52px; font-size: 26px; border-radius: 12px; }
+.line .info { grid-column: 2; grid-row: 1; min-width: 0; }
+.line .stepper, .line .remove { grid-column: 2 / span 2; grid-row: 2; justify-self: start; }
+.line h3 { font-size: 15px; }
+.line .each { font-size: 13px; color: var(--muted); }
+.line .sub { grid-column: 3; grid-row: 1; align-self: start; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 60px; text-align: right; }
+.line.soldout { background: #fdf7f6; }
+.line.soldout .sub { text-decoration: line-through; color: var(--muted); }
+.stepper { display: inline-flex; align-items: center; gap: 2px; background: var(--surface-2); border-radius: var(--radius-pill); padding: 2px; }
+.stepper button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; font-size: 20px; font-weight: 700; cursor: pointer; display: grid; place-items: center; }
+.stepper button:hover { background: #fff; }
+.stepper button[disabled] { color: #b9b0a5; cursor: not-allowed; background: transparent; }
+.stepper output { min-width: 22px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.remove { min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: #fff; font-weight: 600; cursor: pointer; }
+.limit-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.totals { margin-top: 16px; padding: 16px; background: var(--surface); border-radius: var(--radius-m); box-shadow: var(--shadow-1); }
+.totals .r { display: flex; justify-content: space-between; padding: 4px 0; font-variant-numeric: tabular-nums; }
+.totals .r.excl { color: var(--muted); font-size: 14px; }
+.totals .r.grand { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 12px; font-weight: 700; font-size: 18px; }
+
+/* Orders (diner) */
+.order { background: var(--surface); border-radius: var(--radius-m); box-shadow: var(--shadow-1); padding: 14px 16px; margin-bottom: 12px; }
+.order .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.order h3 { font-size: 16px; }
+.order .when { font-size: 13px; color: var(--muted); }
+.order ul { list-style: none; margin: 0; padding: 0; }
+.order li { display: flex; justify-content: space-between; padding: 3px 0; font-size: 15px; }
+.order li .q { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.order .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.order.cancelled h3, .order.cancelled li { color: var(--muted); }
+.progress { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; margin: 6px 0 10px; }
+.progress span { height: 4px; border-radius: 4px; background: var(--line); }
+.progress span.on { background: currentColor; }
+.cancel-btn { min-height: 44px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: #fff; color: var(--danger); font-weight: 600; cursor: pointer; }
+.cancel-btn:hover { background: var(--danger-soft); }
+.live { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--completed); font-weight: 600; }
+.live .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--completed); box-shadow: 0 0 0 0 rgba(30,122,67,.5); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(30,122,67,.45); } 70% { box-shadow: 0 0 0 8px rgba(30,122,67,0); } 100% { box-shadow: 0 0 0 0 rgba(30,122,67,0); } }
+
+/* ============ Staff (tablet / laptop) ============ */
+.s-app { min-width: 1024px; min-height: 100vh; }
+.s-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: var(--frost); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line); }
+.s-header .left { display: flex; align-items: center; gap: 16px; }
+.s-header h1 { font-size: 24px; }
+.s-header .brand { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.s-header .right { display: flex; align-items: center; gap: 12px; }
+.counts { display: flex; gap: 8px; }
+.s-main { padding: 24px 28px 48px; max-width: 1400px; margin: 0 auto; }
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 16px; align-items: start; }
+.tcard { background: var(--surface); border-radius: var(--radius-l); box-shadow: var(--shadow-1); padding: 14px; display: flex; flex-direction: column; gap: 10px; transition: box-shadow .25s var(--ease); }
+.tcard.has-new { box-shadow: 0 0 0 3px var(--accent), var(--shadow-2); }
+.tcard .head { display: flex; justify-content: space-between; align-items: center; }
+.tcard h2 { font-size: 18px; }
+.tcard.free { background: #fcfaf7; box-shadow: inset 0 0 0 1px var(--line); }
+.tcard.free .freetext { color: var(--muted); font-size: 14px; margin: 4px 0; }
+.tick { border-radius: var(--radius-m); background: var(--bg); padding: 10px 12px; }
+.tick.new { background: var(--accent-soft); animation: glow 1.6s var(--ease) 2; }
+@keyframes glow { 50% { box-shadow: 0 0 0 4px rgba(180,83,42,.25); } }
+.tick .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+.tick .no { font-weight: 700; }
+.tick .ago { font-size: 12px; color: var(--muted); }
+.tick ul { list-style: none; margin: 0 0 8px; padding: 0; font-size: 14px; }
+.tick li { padding: 1px 0; }
+.tick li .q { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.tick .act { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tick.done ul, .tick.cxl ul { color: var(--muted); }
+.tick.cxl ul { text-decoration: line-through; }
+.move { white-space: nowrap; min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); border: 0; font-weight: 700; font-size: 14px; cursor: pointer; color: #fff; transition: filter .2s var(--ease), transform .15s var(--ease); }
+.move:active { transform: scale(.97); }
+.move.to-prep { background: var(--preparing); }
+.move.to-done { background: var(--completed); }
+.move:hover { filter: brightness(.92); }
+.bill-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+.bill-link:hover { background: var(--surface-2); }
+.toast { position: fixed; right: 24px; bottom: 24px; z-index: 70; max-width: 380px; animation: pop .2s var(--ease); }
+
+/* Availability panel (drawer) */
+.drawer-scrim { position: fixed; inset: 0; background: rgba(43,38,34,.32); z-index: 50; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 400px; border-left: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-2); z-index: 95; display: flex; flex-direction: column; animation: slide .25s var(--ease); }
+@keyframes slide { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.drawer header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px 12px; border-bottom: 1px solid var(--line); }
+.drawer header h2 { font-size: 20px; }
+.drawer header p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.drawer .list { overflow-y: auto; padding: 8px 24px 24px; }
+.drawer h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 16px 0 6px; }
+.avail { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f1ece5; }
+.avail .nm { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.avail .nm .e { font-size: 22px; }
+.avail .state { font-size: 13px; font-weight: 600; min-width: 64px; text-align: right; }
+.avail .state.off { color: var(--danger); }
+.avail .state.on { color: var(--completed); }
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; min-height: 44px; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch .track { width: 46px; height: 28px; border-radius: 999px; background: #d9d1c6; position: relative; transition: background .2s var(--ease); }
+.switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-1); transition: transform .2s var(--ease); }
+.switch input:checked + .track { background: var(--danger); }
+.switch input:checked + .track::after { transform: translateX(18px); }
+.switch input:focus-visible + .track { outline: 3px solid var(--accent); outline-offset: 2px; }
+.icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface-2); font-size: 20px; cursor: pointer; }
+
+/* Bill */
+.bill-wrap { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); text-decoration: none; color: var(--text); font-weight: 600; background: var(--surface); box-shadow: var(--shadow-1); }
+.bill-order { background: var(--surface); border-radius: var(--radius-l); box-shadow: var(--shadow-1); padding: 18px 20px; margin-bottom: 16px; }
+.bill-order .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.bill-order h2 { font-size: 18px; }
+.bill-order table { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.bill-order th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.bill-order td { padding: 8px 0; border-bottom: 1px solid #f3eee7; }
+.bill-order th.r, .bill-order td.r { text-align: right; }
+.bill-order th:first-child { width: 52%; }
+.bill-order tfoot td { border: 0; font-weight: 700; padding-top: 10px; }
+.bill-order.open { box-shadow: inset 0 0 0 2px var(--pending-bg), var(--shadow-1); }
+.summary-card { position: sticky; top: 92px; background: var(--surface); border-radius: var(--radius-l); box-shadow: var(--shadow-2); padding: 20px; }
+.summary-card h2 { font-size: 16px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.summary-card .big { font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+.summary-card .rows { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+.summary-card .rows div { display: flex; justify-content: space-between; padding: 3px 0; font-variant-numeric: tabular-nums; }
+.open-list { margin: 0 0 16px; padding: 12px 14px; border-radius: var(--radius-m); background: var(--pending-bg); color: var(--pending); font-size: 14px; }
+.open-list strong { display: block; margin-bottom: 4px; }
+.open-list ul { margin: 0; padding-left: 18px; }
+.reason { font-size: 13px; color: var(--muted); margin: 8px 0 0; text-align: center; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#bill-main">Skip to the bill</a>
+<div class="mock-bar" role="toolbar" aria-label="Mockup states (not part of the app)">
+  <a class="home" href="index.html">← All screens</a>
+  <span>Table bill · state:</span>
+  <button type="button" data-show="open">Open orders (Table 3)</button>
+  <button type="button" data-show="finished">All finished (Table 2)</button>
+  <button type="button" data-show="confirm">Confirm close</button>
+  <button type="button" data-show="refused">Close refused</button>
+  <button type="button" data-show="no-orders">No orders (Table 4)</button>
+</div>
+
+<!-- STATE: Table 3, two orders still open, Close table unavailable -->
+<section class="mock-state" id="open" aria-label="Bill with open orders">
+<div class="s-app">
+  <header class="s-header">
+    <div class="left"><a class="back" href="kitchen-board.html"><span aria-hidden="true">←</span>Kitchen board</a><div><div class="brand">Table Order · Staff</div><h1>Table 3 bill</h1></div></div>
+    <div class="right"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+  </header>
+  <main class="s-main" id="bill-main">
+    <div class="bill-wrap">
+      <div>
+        <article class="bill-order open" aria-labelledby="b17">
+          <div class="top"><h2 id="b17" class="num">Order #17</h2><span class="chip chip-pending"><span class="ico" aria-hidden="true">⏳</span>Pending · still open</span></div>
+          <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead>
+            <tbody><tr><td>Lemon Cheesecake</td><td class="r">2</td><td class="r">$6.50</td><td class="r">$13.00</td></tr><tr><td>Iced Coffee</td><td class="r">1</td><td class="r">$4.50</td><td class="r">$4.50</td></tr></tbody>
+            <tfoot><tr><td colspan="3">Subtotal</td><td class="r">$17.50</td></tr></tfoot></table>
+        </article>
+        <article class="bill-order open" aria-labelledby="b14">
+          <div class="top"><h2 id="b14" class="num">Order #14</h2><span class="chip chip-preparing"><span class="ico" aria-hidden="true">🍳</span>Preparing · still open</span></div>
+          <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead>
+            <tbody><tr><td>Chicken Burger</td><td class="r">2</td><td class="r">$13.50</td><td class="r">$27.00</td></tr></tbody>
+            <tfoot><tr><td colspan="3">Subtotal</td><td class="r">$27.00</td></tr></tfoot></table>
+        </article>
+        <article class="bill-order" aria-labelledby="b9">
+          <div class="top"><h2 id="b9" class="num">Order #9</h2><span class="chip chip-completed"><span class="ico" aria-hidden="true">✓</span>Completed</span></div>
+          <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead>
+            <tbody><tr><td>Garden Soup</td><td class="r">1</td><td class="r">$5.50</td><td class="r">$5.50</td></tr></tbody>
+            <tfoot><tr><td colspan="3">Subtotal</td><td class="r">$5.50</td></tr></tfoot></table>
+        </article>
+        <p style="color:var(--muted);font-size:14px;margin:0">Cancelled orders are left off the bill.</p>
+      </div>
+      <aside class="summary-card" aria-labelledby="sum3">
+        <h2 id="sum3">Table total</h2>
+        <div class="big">$50.00</div>
+        <div class="rows"><div><span>Order #17</span><span>$17.50</span></div><div><span>Order #14</span><span>$27.00</span></div><div><span>Order #9</span><span>$5.50</span></div></div>
+        <div class="open-list" role="note"><strong><span aria-hidden="true">⏳</span> Still open</strong><ul><li>Order #17 is Pending</li><li>Order #14 is Preparing</li></ul></div>
+        <button class="btn btn-primary btn-block" type="button" disabled aria-describedby="why3">Close table</button>
+        <p class="reason" id="why3">You can close the table once every order is Completed or Cancelled.</p>
+      </aside>
+    </div>
+  </main>
+</div>
+</section>
+
+<!-- STATE: Table 2, everything finished, Close table available -->
+<section class="mock-state" id="finished" aria-label="Bill ready to close">
+<div class="s-app">
+  <header class="s-header">
+    <div class="left"><a class="back" href="kitchen-board.html"><span aria-hidden="true">←</span>Kitchen board</a><div><div class="brand">Table Order · Staff</div><h1>Table 2 bill</h1></div></div>
+    <div class="right"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+  </header>
+  <main class="s-main">
+    <div class="bill-wrap">
+      <div>
+        <article class="bill-order" aria-labelledby="b11">
+          <div class="top"><h2 id="b11" class="num">Order #11</h2><span class="chip chip-completed"><span class="ico" aria-hidden="true">✓</span>Completed</span></div>
+          <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead>
+            <tbody><tr><td>Chicken Burger</td><td class="r">1</td><td class="r">$13.50</td><td class="r">$13.50</td></tr><tr><td>Sparkling Water</td><td class="r">1</td><td class="r">$3.00</td><td class="r">$3.00</td></tr></tbody>
+            <tfoot><tr><td colspan="3">Subtotal</td><td class="r">$16.50</td></tr></tfoot></table>
+        </article>
+      </div>
+      <aside class="summary-card" aria-labelledby="sum2">
+        <h2 id="sum2">Table total</h2>
+        <div class="big">$16.50</div>
+        <div class="rows"><div><span>Order #11</span><span>$16.50</span></div></div>
+        <div class="notice notice-success" style="box-shadow:none;margin-bottom:16px;padding:10px 12px"><span class="ico" aria-hidden="true">✓</span><div><p style="color:var(--text)">Every order is finished.</p></div></div>
+        <button class="btn btn-primary btn-block" type="button" aria-haspopup="dialog">Close table</button>
+        <p class="reason">Archives this visit and frees the table for the next diner.</p>
+      </aside>
+    </div>
+  </main>
+</div>
+</section>
+
+<!-- STATE: close confirmation dialog -->
+<section class="mock-state" id="confirm" aria-label="Confirm closing the table">
+<div class="s-app">
+  <header class="s-header">
+    <div class="left"><a class="back" href="kitchen-board.html"><span aria-hidden="true">←</span>Kitchen board</a><div><div class="brand">Table Order · Staff</div><h1>Table 2 bill</h1></div></div>
+    <div class="right"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+  </header>
+  <main class="s-main">
+    <div class="bill-wrap" aria-hidden="true">
+      <div><article class="bill-order"><div class="top"><h2>Order #11</h2><span class="chip chip-completed">✓ Completed</span></div><table><tbody><tr><td>Chicken Burger</td><td class="r">1</td><td class="r">$13.50</td></tr><tr><td>Sparkling Water</td><td class="r">1</td><td class="r">$3.00</td></tr></tbody></table></article></div>
+      <aside class="summary-card"><h2>Table total</h2><div class="big">$16.50</div><button class="btn btn-primary btn-block" type="button" tabindex="-1">Close table</button></aside>
+    </div>
+  </main>
+  <div class="scrim">
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-d">
+      <h2 id="dlg-t">Close Table 2?</h2>
+      <p id="dlg-d">The bill of $16.50 is archived and Table 2 is reset for the next diner. Phones open at the table are cleared.</p>
+      <div class="actions"><button class="btn btn-secondary" type="button">Cancel</button><button class="btn btn-primary" type="button">Close table</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- STATE: close refused (a new order arrived at the same moment) -->
+<section class="mock-state" id="refused" aria-label="Close refused">
+<div class="s-app">
+  <header class="s-header">
+    <div class="left"><a class="back" href="kitchen-board.html"><span aria-hidden="true">←</span>Kitchen board</a><div><div class="brand">Table Order · Staff</div><h1>Table 2 bill</h1></div></div>
+    <div class="right"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+  </header>
+  <main class="s-main">
+    <div class="notice notice-error" role="alert" style="margin-bottom:20px"><span class="ico" aria-hidden="true">⚠️</span><div><strong>Table 2 wasn't closed</strong><p>New order #19 arrived just now and is still Pending. The table stays open.</p></div></div>
+    <div class="bill-wrap">
+      <div>
+        <article class="bill-order open" aria-labelledby="r19">
+          <div class="top"><h2 id="r19" class="num">Order #19</h2><span class="chip chip-pending"><span class="ico" aria-hidden="true">⏳</span>Pending · still open</span></div>
+          <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead>
+            <tbody><tr><td>Vanilla Ice Cream</td><td class="r">2</td><td class="r">$4.50</td><td class="r">$9.00</td></tr></tbody>
+            <tfoot><tr><td colspan="3">Subtotal</td><td class="r">$9.00</td></tr></tfoot></table>
+        </article>
+        <article class="bill-order" aria-labelledby="r11">
+          <div class="top"><h2 id="r11" class="num">Order #11</h2><span class="chip chip-completed"><span class="ico" aria-hidden="true">✓</span>Completed</span></div>
+          <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead>
+            <tbody><tr><td>Chicken Burger</td><td class="r">1</td><td class="r">$13.50</td><td class="r">$13.50</td></tr><tr><td>Sparkling Water</td><td class="r">1</td><td class="r">$3.00</td><td class="r">$3.00</td></tr></tbody>
+            <tfoot><tr><td colspan="3">Subtotal</td><td class="r">$16.50</td></tr></tfoot></table>
+        </article>
+      </div>
+      <aside class="summary-card" aria-labelledby="sumr">
+        <h2 id="sumr">Table total</h2>
+        <div class="big">$25.50</div>
+        <div class="rows"><div><span>Order #19</span><span>$9.00</span></div><div><span>Order #11</span><span>$16.50</span></div></div>
+        <div class="open-list" role="note"><strong><span aria-hidden="true">⏳</span> Still open</strong><ul><li>Order #19 is Pending</li></ul></div>
+        <button class="btn btn-primary btn-block" type="button" disabled aria-describedby="whyr">Close table</button>
+        <p class="reason" id="whyr">You can close the table once every order is Completed or Cancelled.</p>
+      </aside>
+    </div>
+  </main>
+</div>
+</section>
+
+<!-- STATE: Table 4, no orders this visit -->
+<section class="mock-state" id="no-orders" aria-label="Bill with no orders">
+<div class="s-app">
+  <header class="s-header">
+    <div class="left"><a class="back" href="kitchen-board.html"><span aria-hidden="true">←</span>Kitchen board</a><div><div class="brand">Table Order · Staff</div><h1>Table 4 bill</h1></div></div>
+    <div class="right"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+  </header>
+  <main class="s-main">
+    <div class="bill-wrap">
+      <div class="bill-order"><div class="empty"><div class="art" aria-hidden="true">🧾</div><h2>No orders this visit</h2><p>Table 4 is free. Its bill fills in as soon as a diner orders.</p><a class="btn btn-secondary" href="kitchen-board.html">Back to the kitchen board</a></div></div>
+      <aside class="summary-card" aria-labelledby="sum4">
+        <h2 id="sum4">Table total</h2>
+        <div class="big">$0.00</div>
+        <button class="btn btn-primary btn-block" type="button" disabled aria-describedby="why4">Close table</button>
+        <p class="reason" id="why4">There is nothing to close: the table has no orders.</p>
+      </aside>
+    </div>
+  </main>
+</div>
+</section>
+
+<script data-switch>
+(function () {
+  var buttons = [].slice.call(document.querySelectorAll('[data-show]'));
+  var states = [].slice.call(document.querySelectorAll('.mock-state'));
+  function show(id) {
+    states.forEach(function (s) { s.hidden = s.id !== id; });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === id)); });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-show');
+      show(id);
+      try { history.replaceState(null, '', '?state=' + id); } catch (e) { /* file:// in some browsers */ }
+    });
+  });
+  var q = new URLSearchParams(location.search).get('state');
+  show(q && document.getElementById(q) ? q : states[0].id);
+})();
+</script>
+</body>
+</html>

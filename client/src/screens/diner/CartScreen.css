@@ -1,0 +1,2 @@
+/* Cart screen styles. Owned by U2. */
+[data-testid='screen-cart'] h2 { font-size: 18px; color: var(--muted); }

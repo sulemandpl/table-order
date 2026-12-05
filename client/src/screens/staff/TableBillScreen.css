@@ -1,0 +1,2 @@
+/* Table bill screen styles. Owned by U4. */
+[data-testid='screen-bill'] h2 { font-size: 18px; color: var(--muted); }
