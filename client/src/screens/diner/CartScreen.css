@@ -1,2 +1,49 @@
-/* Cart screen styles. Owned by U2. */
-[data-testid='screen-cart'] h2 { font-size: 18px; color: var(--muted); }
+/* Cart screen styles (U2). Lines, stepper, place bar and empty state come from U1's tokens.css (the mockups'
+   shared components); these rules add only what the screen itself needs. U1's tokens only. */
+
+.u2-lines { list-style: none; margin: 0; padding: 0; }
+.u2-cart .line h3 { overflow-wrap: anywhere; }
+.u2-cart .line { transition: background .25s var(--ease), box-shadow .2s var(--ease); animation: u2-cart-in .2s var(--ease); }
+.u2-cart .line:hover { box-shadow: var(--shadow-2); }
+.u2-cart .line .chip { margin-top: 4px; }
+.u2-cart .remove:hover { background: var(--surface-2); }
+.u2-cart .stepper button { transition: background .15s var(--ease), transform .15s var(--ease); }
+.u2-cart .stepper button:active:not([disabled]) { transform: scale(.92); }
+.u2-thumb-off { filter: grayscale(1); opacity: .6; }
+
+.u2-add-more { text-align: center; margin: var(--space-4) 0 0; }
+.u2-add-more a { font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); }
+
+/* Notices sit above the lines. */
+.u2-cart .u2-notice { margin-bottom: var(--space-4); }
+
+/* BR2.8: while an order is being sent, the lines are locked; a short hint says why, and "Add more" is off. */
+.u2-locked-hint { margin: 0 0 var(--space-3); color: var(--muted); font-size: 14px; display: flex; gap: 6px; align-items: flex-start; }
+.u2-add-more .u2-add-more-off { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); font-weight: 600; color: var(--muted); opacity: .6; cursor: not-allowed; }
+
+/* Skeletons while the menu (names and prices) loads. */
+.line .skel.u2-skel-stepper { grid-column: 2 / span 2; grid-row: 2; width: 140px; height: 48px; border-radius: var(--radius-pill); }
+.u2-skel-total { display: inline-block; width: 64px; height: 22px; }
+.place-bar .u2-count { color: var(--muted); font-size: 14px; }
+
+/* The Order placed panel. */
+.u2-placed { animation: u2-cart-in .3s var(--ease); }
+/* tokens.css is loaded after these files, so a rule here needs more weight than the token rule it adjusts. */
+.u2-placed.empty .u2-placed-art { background: var(--completed-bg); }
+.u2-placed .u2-placed-kicker { margin: 0 0 var(--space-1); color: var(--muted); font-weight: 600; }
+.u2-placed .u2-placed-number { font-size: 32px; margin-bottom: var(--space-2); }
+.u2-placed .u2-placed-number:focus { outline: none; }
+.u2-placed .u2-placed-number:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.u2-placed-actions { display: flex; flex-direction: column; gap: 10px; max-width: 260px; margin: 0 auto; }
+
+@keyframes u2-cart-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* BR4.2: all motion stops when the device asks for reduced motion (tokens.css also turns it off globally). */
+@media (prefers-reduced-motion: reduce) {
+  .u2-cart .line,
+  .u2-cart .stepper button,
+  .u2-placed { animation: none; transition: none; transform: none; }
+  .u2-cart .stepper button:active:not([disabled]),
+  .u2-cart .btn:active,
+  .slot-dock .place-bar .btn:active { transform: none; }
+}

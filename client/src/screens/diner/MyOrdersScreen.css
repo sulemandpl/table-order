@@ -1,2 +1,25 @@
-/* My orders screen styles. Owned by U2. */
-[data-testid='screen-orders'] h2 { font-size: 18px; color: var(--muted); }
+/* My orders screen styles (U2). Order cards, chips and the progress bar come from U1's tokens.css (the mockups'
+   shared components); these rules add only what the screen itself needs. U1's tokens only. */
+
+.u2-intro { margin: 0 0 var(--space-3); color: var(--muted); font-size: 14px; }
+.u2-orders .u2-notice { margin-bottom: var(--space-4); }
+
+.u2-order { animation: u2-orders-in .25s var(--ease); transition: box-shadow .2s var(--ease), background .25s var(--ease); }
+.u2-order:hover { box-shadow: var(--shadow-2); }
+.u2-order h3:focus { outline: none; }
+.u2-order h3:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.u2-order li > span:first-child { min-width: 0; overflow-wrap: anywhere; padding-right: var(--space-2); }
+.u2-order .progress span { transition: background .3s var(--ease); }
+.u2-order .u2-subtotal { font-weight: 700; }
+.u2-order .u2-foot-note { font-size: 13px; color: var(--muted); }
+.u2-order .cancel-btn { transition: background .2s var(--ease), color .2s var(--ease); }
+.u2-order .cancel-btn[disabled] { color: var(--muted); cursor: progress; background: var(--surface-2); }
+
+@keyframes u2-orders-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* BR4.2: all motion stops when the device asks for reduced motion (tokens.css also turns it off globally). */
+@media (prefers-reduced-motion: reduce) {
+  .u2-order,
+  .u2-order .progress span,
+  .u2-order .cancel-btn { animation: none; transition: none; }
+}

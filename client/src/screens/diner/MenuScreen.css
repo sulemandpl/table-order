@@ -1,2 +1,49 @@
-/* Menu screen styles. Owned by U2. */
-[data-testid='screen-menu'] h2 { font-size: 18px; color: var(--muted); }
+/* Menu screen styles (U2). The card, pill and "+ Add" look comes from U1's tokens.css (the mockups' shared
+   components); these rules add only what the screen itself needs. U1's tokens only. */
+
+/* The dock (the "View cart" / Place order bar and the tab bar) stays fixed at the bottom of the screen on every
+   diner screen. tokens.css is loaded after shell.css, so its mockup rule `.dock { position: absolute }` overrode
+   the shell's `.d-dock { position: fixed }`, and on a page longer than the screen the dock sank to the end of the
+   page. A U1 file may not change in this Bolt, so the fix sits here with a more specific selector; all three diner
+   screens' styles are always loaded. Test: "regression: the "View cart" bar and the tab bar stay fixed ...". */
+.d-app > .dock.d-dock { position: fixed; z-index: 30; }
+
+/* Text wraps at 360 px: no sideways scrolling (BR1.3). */
+.u2-menu .item h3,
+.u2-menu .item .desc { overflow-wrap: anywhere; }
+.u2-menu .item .price-row { flex-wrap: nowrap; }
+.u2-menu .incart { min-width: 0; }
+
+/* The category heading a pill scrolls to: it receives focus without a box around the whole heading row. */
+.u2-menu .cat h2:focus { outline: none; }
+.u2-menu .cat h2:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Gentle changes: the card lifts on hover, the pill presses, a live sold-out change fades. */
+.u2-menu .item { will-change: box-shadow; }
+.u2-menu .item:active { transform: scale(.995); }
+.u2-menu .item .thumb { transition: filter .3s var(--ease), opacity .3s var(--ease); }
+.u2-menu .add:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Skeletons while the menu loads. */
+.pills .skel.u2-skel-pill { display: inline-block; flex: none; height: 44px; border-radius: var(--radius-pill); }
+.u2-skel-heading { width: 110px; height: 20px; margin: 4px 0 14px; }
+
+/* The load-failure notice with its "Try again". */
+.u2-notice { margin-bottom: var(--space-4); animation: u2-menu-in .25s var(--ease); }
+.u2-retry { margin-top: var(--space-3); min-height: 44px; }
+
+/* "View cart" sits just above the tab bar, on a soft frosted strip so it reads over the cards. */
+.slot-dock .summary { animation: u2-menu-in .2s var(--ease); }
+
+@keyframes u2-menu-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* BR4.2: all motion stops when the device asks for reduced motion (tokens.css also turns it off globally). */
+@media (prefers-reduced-motion: reduce) {
+  .u2-menu .item,
+  .u2-menu .item .thumb,
+  .u2-notice,
+  .slot-dock .summary { animation: none; transition: none; transform: none; }
+  .u2-menu .item:active,
+  .u2-menu .add:active,
+  .slot-dock .summary .btn:active { transform: none; }
+}
