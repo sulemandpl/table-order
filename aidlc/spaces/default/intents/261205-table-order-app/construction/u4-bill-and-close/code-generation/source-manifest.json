@@ -1,0 +1,16 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-bill-and-close",
+  "version": 1,
+  "writes": [
+    { "path": "server/components/billing/" },
+    { "path": "client/src/screens/staff/TableBillScreen.tsx" },
+    { "path": "client/src/screens/staff/TableBillScreen.css" },
+    { "path": "client/src/screens/staff/bill/" },
+    { "path": "client/src/shell/DinerShell.tsx" },
+    { "path": "e2e/u2-diner-screens/mockup-match.spec.ts" },
+    { "path": "test/u1-walking-skeleton/platform.test.ts" },
+    { "path": "test/u4-bill-and-close/" },
+    { "path": "e2e/u4-bill-and-close/" }
+  ]
+}

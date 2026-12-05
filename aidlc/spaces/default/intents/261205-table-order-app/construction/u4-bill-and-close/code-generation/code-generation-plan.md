@@ -102,65 +102,65 @@ The methodology is test-after: implement each layer, then write and run its test
 
 ### Step 1: The carried-over Cart badge fix (R-04 from U2's review)
 
-- [ ] `client/src/shell/DinerShell.tsx`: the Cart tab badge counts only the lines whose item is not sold out, so it matches the Cart's "Total · N items" and `cart.html`. The shell reads the sold-out set from `GET /api/menu` on opening and on every `stream.reload`, and updates it on `item.availability_changed`. While the menu is not yet loaded the badge counts every line, as today.
-- [ ] Browser test "regression: the Cart badge leaves out a sold-out line, as the Cart's total does" in `e2e/u4-bill-and-close/cart-badge.spec.ts`, checked to fail before the fix. Update U2's mockup-match note that listed this difference.
+- [x] `client/src/shell/DinerShell.tsx`: the Cart tab badge counts only the lines whose item is not sold out, so it matches the Cart's "Total · N items" and `cart.html`. The shell reads the sold-out set from `GET /api/menu` on opening and on every `stream.reload`, and updates it on `item.availability_changed`. While the menu is not yet loaded the badge counts every line, as today.
+- [x] Browser test "regression: the Cart badge leaves out a sold-out line, as the Cart's total does" in `e2e/u4-bill-and-close/cart-badge.spec.ts`, checked to fail before the fix. Update U2's mockup-match note that listed this difference.
 
 ### Step 2: Structure and test runner (all U4 stories)
 
-- [ ] Create `server/components/billing/`, `client/src/screens/staff/bill/`, `test/u4-bill-and-close/` and `e2e/u4-bill-and-close/`.
-- [ ] The runners are U1's. Confirm `npx vitest run test/u4-bill-and-close` and `npx playwright test e2e/u4-bill-and-close` start with this Bolt's `E2E_PORT` (6100) and its own `DB_FILE`.
+- [x] Create `server/components/billing/`, `client/src/screens/staff/bill/`, `test/u4-bill-and-close/` and `e2e/u4-bill-and-close/`.
+- [x] The runners are U1's. Confirm `npx vitest run test/u4-bill-and-close` and `npx playwright test e2e/u4-bill-and-close` start with this Bolt's `E2E_PORT` (6100) and its own `DB_FILE`.
 
 ### Step 3: Billing logic: implement (US4.1, US4.2; BR1.1 to BR2.5)
 
-- [ ] `server/components/billing/service.ts`:
+- [x] `server/components/billing/service.ts`:
   - `getBill(tx, tableId)`: the open visit's orders from U1's `listVisitOrders`; cancelled orders left off; oldest first; `totalCents`, `openOrders`, `orderCount` and `canClose`; a free table gives `visitId` null and an empty bill (BR1.1 to BR1.4);
   - `closeTable(tx, tableId, visitId)`: in this order, TABLE_CLOSED when `visitId` is not the open visit; ORDERS_STILL_OPEN with `details.openOrders`; NO_ORDERS (defensive); otherwise U1's `closeVisit` and `liveUpdates.publish(tx, { type: 'table.closed', tableId, data: { visitId, closedAt } })`, answering `{ tableId, visitId, closedAt }` (BR2.1, BR2.4).
-- [ ] The new error codes `ORDERS_STILL_OPEN` and `NO_ORDERS` (409) through U1's `AppError`, as contract C7 lists them.
+- [x] The new error codes `ORDERS_STILL_OPEN` and `NO_ORDERS` (409) through U1's `AppError`, as contract C7 lists them.
 
 ### Step 4: Billing logic: write and run its tests
 
-- [ ] `test/u4-bill-and-close/billing.test.ts` (8 tests): the bill per order with subtotals and total; a cancelled order left off but counted; open orders listed and `canClose` false; a free table; every refusal in its order; NO_ORDERS with a visit row set up directly in the test database; an all-cancelled close at $0.00; `table.closed` published in the same transaction, and nothing on a refusal or a rollback.
+- [x] `test/u4-bill-and-close/billing.test.ts` (8 tests): the bill per order with subtotals and total; a cancelled order left off but counted; open orders listed and `canClose` false; a free table; every refusal in its order; NO_ORDERS with a visit row set up directly in the test database; an all-cancelled close at $0.00; `table.closed` published in the same transaction, and nothing on a refusal or a rollback.
 
 ### Step 5: API: implement (contract C7; BR1.4, BR2.3)
 
-- [ ] `server/components/billing/index.ts`: the services and the router, mounted by U1's platform: `GET /api/tables/:tableId/bill` in a read transaction, and `POST /api/tables/:tableId/close` with `{ visitId }` in a write transaction. The table id is checked first (TABLE_NOT_FOUND), then the body (VALIDATION_FAILED), before the write lock.
+- [x] `server/components/billing/index.ts`: the services and the router, mounted by U1's platform: `GET /api/tables/:tableId/bill` in a read transaction, and `POST /api/tables/:tableId/close` with `{ visitId }` in a write transaction. The table id is checked first (TABLE_NOT_FOUND), then the body (VALIDATION_FAILED), before the write lock.
 
 ### Step 6: API: write and run its tests
 
-- [ ] `test/u4-bill-and-close/api.test.ts` (7 tests, Supertest): the bill's success shape; TABLE_NOT_FOUND for 0, 11 and "abc"; VALIDATION_FAILED for a missing or non-string `visitId`; a close's success shape; ORDERS_STILL_OPEN with `details.openOrders`; the close racing a placement in both orders (the placement first gives ORDERS_STILL_OPEN naming it; the close first gives the placement TABLE_CLOSED); `table.closed` reaching a diner stream within 2 seconds.
+- [x] `test/u4-bill-and-close/api.test.ts` (7 tests, Supertest): the bill's success shape; TABLE_NOT_FOUND for 0, 11 and "abc"; VALIDATION_FAILED for a missing or non-string `visitId`; a close's success shape; ORDERS_STILL_OPEN with `details.openOrders`; the close racing a placement in both orders (the placement first gives ORDERS_STILL_OPEN naming it; the close first gives the placement TABLE_CLOSED); `table.closed` reaching a diner stream within 2 seconds.
 
 ### Step 7: Bill screen logic: implement (BR3.1 to BR3.6)
 
-- [ ] `client/src/screens/staff/bill/billView.ts`: from a bill, the screen state (open orders, nothing to close, ready to close, all cancelled at $0.00), the status words ("Pending · still open", "Preparing · still open"), the "Still open" lines ("Order #17 is Pending"), the disabled-close sentences, and the dialog text "Close Table <n>?" and "The bill of $x.xx is archived and Table <n> is reset for the next diner. Phones open at the table are cleared.".
-- [ ] `client/src/screens/staff/bill/closeTable.ts`: every answer of the close turned into the next state: 200 → back to `/staff`; ORDERS_STILL_OPEN → "Table <n> wasn't closed" naming each order with its status from the reloaded bill; TABLE_CLOSED, NO_ORDERS or another failure → the server's sentence; always a reload after a refusal.
+- [x] `client/src/screens/staff/bill/billView.ts`: from a bill, the screen state (open orders, nothing to close, ready to close, all cancelled at $0.00), the status words ("Pending · still open", "Preparing · still open"), the "Still open" lines ("Order #17 is Pending"), the disabled-close sentences, and the dialog text "Close Table <n>?" and "The bill of $x.xx is archived and Table <n> is reset for the next diner. Phones open at the table are cleared.".
+- [x] `client/src/screens/staff/bill/closeTable.ts`: every answer of the close turned into the next state: 200 → back to `/staff`; ORDERS_STILL_OPEN → "Table <n> wasn't closed" naming each order with its status from the reloaded bill; TABLE_CLOSED, NO_ORDERS or another failure → the server's sentence; always a reload after a refusal.
 
 ### Step 8: Bill screen logic: write and run its tests
 
-- [ ] `test/u4-bill-and-close/bill-view.test.ts` (7 tests): each of the four states; money in "$x.xx"; the "Still open" lines; the dialog text; names holding markup stay plain text.
-- [ ] `test/u4-bill-and-close/close-table.test.ts` (6 tests): 200; ORDERS_STILL_OPEN naming a new order with its reloaded status; TABLE_CLOSED; NO_ORDERS; no answer; a second press while "Closing…" is ignored.
+- [x] `test/u4-bill-and-close/bill-view.test.ts` (7 tests): each of the four states; money in "$x.xx"; the "Still open" lines; the dialog text; names holding markup stay plain text.
+- [x] `test/u4-bill-and-close/close-table.test.ts` (6 tests): 200; ORDERS_STILL_OPEN naming a new order with its reloaded status; TABLE_CLOSED; NO_ORDERS; no answer; a second press while "Closing…" is ignored.
 
 ### Step 9: Bill screen: implement (US4.1, US4.2; BR3.1 to BR4.2; contract C6)
 
-- [ ] `client/src/screens/staff/bill/`: `OrderCard` (Item, Qty, Price, Amount, "Subtotal"), `TotalCard` (each order's number and subtotal, "Table total", "Cancelled orders are left off the bill."), `StillOpenBox`, `ConfirmDialog` (focus trap, Escape cancels, focus back to "Close table"), `Notice` (role="alert").
-- [ ] `TableBillScreen.tsx`: loads the bill at once and on every `stream.reload` and every order or `table.closed` event for this table; skeleton cards with `aria-busy` while loading; "We couldn't load the bill" with "Try again"; "No orders this visit", "Table <n> is free. Its bill fills in as soon as a diner orders." and "Back to the kitchen board"; "Every order is finished."; "Close table" with "Closing…" while the request is out.
-- [ ] `TableBillScreen.css`: U1's tokens only; rounded cards with soft shadows; tabular figures for money; gentle transitions, all motion off under reduced motion.
-- [ ] `data-testid` on every interactive element.
+- [x] `client/src/screens/staff/bill/`: `OrderCard` (Item, Qty, Price, Amount, "Subtotal"), `TotalCard` (each order's number and subtotal, "Table total", "Cancelled orders are left off the bill."), `StillOpenBox`, `ConfirmDialog` (focus trap, Escape cancels, focus back to "Close table"), `Notice` (role="alert").
+- [x] `TableBillScreen.tsx`: loads the bill at once and on every `stream.reload` and every order or `table.closed` event for this table; skeleton cards with `aria-busy` while loading; "We couldn't load the bill" with "Try again"; "No orders this visit", "Table <n> is free. Its bill fills in as soon as a diner orders." and "Back to the kitchen board"; "Every order is finished."; "Close table" with "Closing…" while the request is out.
+- [x] `TableBillScreen.css`: U1's tokens only; rounded cards with soft shadows; tabular figures for money; gentle transitions, all motion off under reduced motion.
+- [x] `data-testid` on every interactive element.
 
 ### Step 10: Bill screen: write and run its browser tests
 
-- [ ] `e2e/u4-bill-and-close/bill.spec.ts`: the bill of a table with two orders and one cancelled; "Close table" disabled with the "Still open" box while an order is open; a free table; the dialog's Cancel and Escape leave the table open.
-- [ ] `e2e/u4-bill-and-close/close.spec.ts`: a real close returns to `/staff`, where the card shows Free; an open diner phone at that table resets to "This table was closed" with an empty cart within 2 seconds, and a refresh shows it empty; a placement that lands while the dialog is open gives "Table <n> wasn't closed" naming the new order.
-- [ ] `e2e/u4-bill-and-close/mockup-match.spec.ts`: for each state of `table-bill.html`, set up the same state through the real app, check the mockup's headings, labels, buttons, messages and status words, and save the mockup and app screenshots side by side in `test-results/mockup-match/u4-bill-and-close/`. Nothing on this screen belongs to a later Unit.
-- [ ] Run `npx playwright test e2e/u4-bill-and-close` with this Bolt's `E2E_PORT` and `DB_FILE` until every test passes, and look at every screenshot pair.
+- [x] `e2e/u4-bill-and-close/bill.spec.ts`: the bill of a table with two orders and one cancelled; "Close table" disabled with the "Still open" box while an order is open; a free table; the dialog's Cancel and Escape leave the table open.
+- [x] `e2e/u4-bill-and-close/close.spec.ts`: a real close returns to `/staff`, where the card shows Free; an open diner phone at that table resets to "This table was closed" with an empty cart within 2 seconds, and a refresh shows it empty; a placement that lands while the dialog is open gives "Table <n> wasn't closed" naming the new order.
+- [x] `e2e/u4-bill-and-close/mockup-match.spec.ts`: for each state of `table-bill.html`, set up the same state through the real app, check the mockup's headings, labels, buttons, messages and status words, and save the mockup and app screenshots side by side in `test-results/mockup-match/u4-bill-and-close/`. Nothing on this screen belongs to a later Unit.
+- [x] Run `npx playwright test e2e/u4-bill-and-close` with this Bolt's `E2E_PORT` and `DB_FILE` until every test passes, and look at every screenshot pair.
 
 ### Step 11: Environment and build
 
-- [ ] No configuration changes. Run `npm run build`, then the whole suite `npm test && npm run test:e2e` through the swarm check, so U1, U2 and U3 stay green.
+- [x] No configuration changes. Run `npm run build`, then the whole suite `npm test && npm run test:e2e` through the swarm check, so U1, U2 and U3 stay green.
 
 ### Step 12: Documentation and traceability
 
-- [ ] Write `code-summary.md`: what was built, the test results, the badge fix, and "Bugs found by the tests and fixed" (each with its "regression: …" test).
-- [ ] Write `source-manifest.json` and `traceability.json` for this Unit.
+- [x] Write `code-summary.md`: what was built, the test results, the badge fix, and "Bugs found by the tests and fixed" (each with its "regression: …" test).
+- [x] Write `source-manifest.json` and `traceability.json` for this Unit.
 
 ## Story Traceability
 
