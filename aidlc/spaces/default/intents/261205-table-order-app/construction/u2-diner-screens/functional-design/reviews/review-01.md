@@ -1,0 +1,29 @@
+## Review
+
+**Verdict:** READY
+**Reviewer:** aidlc-architecture-reviewer-agent
+**Iteration:** 1
+**Verdict Dictated:** no
+**Date:** 2026-12-05
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/frontend-components.md > Props and State (`useShellEvents`, `useShellLive`), Hierarchy ("in the shell's dock slot"), Interaction Flows ("each screen subscribes through the shell, so there is one stream per page") | The design relies on shell hooks `useShellEvents` and `useShellLive` and a "dock slot" for CartSummaryBar and PlaceOrderBar. None of these exist in contract C6 or in U1's rules. C6 gives each screen only `{ tableId }`, renders it "inside the header and above the bottom tab bar", and exports `useLiveEvents`, which opens its own stream. A developer cannot tell whether to call `useLiveEvents` (a second stream next to the shell's) or some shell hook that is not specified. The Menu and Cart bars that must sit "just above the tab bar" have no defined mount point either. | Either rebuild on what C6 lists (a screen calls `useLiveEvents({ tableId }, onEvent)` and gets its own first-connect and reload events, and the bars are rendered by the screen itself as a sticky element above the tab bar), or record the needed shell additions as an additive C6 change agreed with U1's owner. Drop the "one stream per page" claim unless a shell hook is defined. State how `connected` from `useLiveEvents` drives BR3.6. | New |
+| R-02 | Major | aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md > BR2.10 and BR2.9 | BR2.10 says to "hand over to the shell's closed-table reset" on TABLE_CLOSED, but U1 BR6.4 and BR6.5 trigger the reset only on load, reconnect, `stream.reload` or a `table.closed` event, and C6 exports no function to call. A refused POST therefore leaves the cart in place with no way to reset. BR2.9 also asks for "a fresh submission key", but the cart store only offers `beginSubmission`, which reuses the key, and `clear`, which empties the cart. No store call discards just the key. | For BR2.10, define the mechanism, for example the Cart calls `clear()` itself and shows the shell's "This table was closed" state, or a small additive C6 export. For BR2.9, drop the fresh key (the server stored nothing under the old key, so reusing it is safe) or name the store call that does it. | New |
+| R-03 | Minor | aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md > BR2.2 and BR2.3 | A cart whose lines are all sold out has a total of $0.00 and is not empty, so "Place order" stays enabled. Pressing it sends only sold-out lines. The spec does not say what to show. | Disable "Place order" when every line is sold out, with a hint such as "Remove the sold-out items to continue", or state that the press yields BR2.9. | New |
+| R-04 | Minor | aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/functional-spec.md > W3 step 1 and rules.md BR2.5 | The Cart loads the menu to get names, prices and sold-out marks, but no rule covers the Cart when that load fails. Without it, lines cannot be shown and Place order cannot be computed. A loading state for the Cart and for My orders is also not stated (only BR1.1 has skeletons). | Add a rule for the Cart's menu load failure (the notice with "Try again", "Place order" disabled) and name the loading state for Cart and My orders. | New |
+| R-05 | Minor | aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md > BR3.4 (other cancel failures) | Contract C6's Contract Ownership Rules say a refused cancel is shown and then "the current state is reloaded". BR3.4 shows an error notice for non-STATUS_CONFLICT failures and brings the button back, with no reload. A timed-out cancel that actually succeeded would still show Cancel on a Cancelled order until an event arrives. | After any non-200 cancel answer other than STATUS_CONFLICT, reload the orders list, or say that the live event corrects it. | New |
+| R-06 | Minor | aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md > BR2.7 and functional-spec.md Cart state machine | "finish the submission with the order's visit" does not match the C6 signature, which lists `finishSubmission` without parameters. The state machine also lets "Placed" go back to "Filled" on an added item, but the PlacedPanel's lifetime is not defined. | Match the call to the real `finishSubmission` signature in U1's code, and say that the PlacedPanel is dismissed when the cart gains a line. | New |
+
+### Validation Tool Results
+
+| Tool | Result | Interpretation |
+|---|---|---|
+| Manual cross-check of traceability.json against AC1.1.1 to AC2.2.4 | All 31 acceptance criteria listed with targets | Coverage is complete on paper. The wording of the "Order placed", "just sold out", "wasn't placed", "can't be cancelled", "Not in your total" and "Showing the last status" strings matches the mockups. |
+| Error codes and events check against C3 and C4 | ITEM_SOLD_OUT, TABLE_CLOSED, STATUS_CONFLICT with `details`, and the order and item events are used as the contract states | No contradiction. The only gaps are the shell integration points in the Major findings. |
+
+### Summary
+
+The screen rules cover every acceptance criterion, match the mockup wording and respect the contract error codes and event names. Two integration gaps (the shell hooks and dock slot that C6 does not define, and the undefined closed-table reset and fresh-key calls) should be settled before Code Generation to avoid rework. The count is within the READY limit, so the design can proceed once the team weighs them.

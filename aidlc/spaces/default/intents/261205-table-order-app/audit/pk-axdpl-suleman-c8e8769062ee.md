@@ -6465,3 +6465,1911 @@
 **Options**: ["Commit it","Not yet"]
 
 ---
+
+## Human Turn
+**Timestamp**: 2026-12-05T11:11:45Z
+**Event**: HUMAN_TURN
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Origin**: person
+**Source**: picker
+**Picked**: ["Review each checkpoint"]
+**Message Id**: b1859faf
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-05T11:11:46Z
+**Event**: QUESTION_REPLIED
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Question**: How should I continue building the remaining work?
+**Reply**: Review each checkpoint
+**Options**: ["Review each checkpoint","Continue automatically"]
+
+---
+
+## Autonomy Mode Set
+**Timestamp**: 2026-12-05T11:11:52Z
+**Event**: AUTONOMY_MODE_SET
+**Mode**: gated
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-05T11:13:28Z
+**Event**: HUMAN_TURN
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Origin**: person
+**Source**: typed
+**Message Id**: 957d61d8
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:15:10Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/functional-design-questions.md
+**Context**: construction > u2-diner-screens > functional-design > functional-design-questions.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:16:07Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md
+**Context**: construction > u2-diner-screens > functional-design > rules.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:17:03Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/functional-spec.md
+**Context**: construction > u2-diner-screens > functional-design > functional-spec.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:17:30Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/frontend-components.md
+**Context**: construction > u2-diner-screens > functional-design > frontend-components.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:18:23Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:18:29Z
+**Event**: SENSOR_FIRED
+**Fire id**: 88d06653
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-diner-screens
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:18:30Z
+**Event**: SENSOR_PASSED
+**Fire id**: 88d06653
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-diner-screens
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md
+**Duration ms**: 708
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:18:31Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9adedf43
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-diner-screens
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:18:32Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9adedf43
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-diner-screens
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/functional-spec.md
+**Duration ms**: 743
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:18:32Z
+**Event**: SENSOR_FIRED
+**Fire id**: f0fc4655
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-diner-screens
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:18:33Z
+**Event**: SENSOR_PASSED
+**Fire id**: f0fc4655
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-diner-screens
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/traceability.json
+**Duration ms**: 746
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:18:34Z
+**Event**: SENSOR_FIRED
+**Fire id**: 51c48abd
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-diner-screens
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/frontend-components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:18:35Z
+**Event**: SENSOR_PASSED
+**Fire id**: 51c48abd
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-diner-screens
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/frontend-components.md
+**Duration ms**: 757
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:18:36Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6499cb08
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Unit**: u2-diner-screens
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:18:37Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6499cb08
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Unit**: u2-diner-screens
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md
+**Duration ms**: 792
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:18:37Z
+**Event**: SENSOR_FIRED
+**Fire id**: 210f5b92
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Unit**: u2-diner-screens
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:18:38Z
+**Event**: SENSOR_PASSED
+**Fire id**: 210f5b92
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Unit**: u2-diner-screens
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/traceability.json
+**Duration ms**: 673
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-05T11:18:38Z
+**Event**: REVIEW_REQUESTED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u2-diner-screens
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:35f94b48f54e0de320571edbbfb4caa2e1f5bf6935ad50440cd1c4a2c16faaae
+**Request Id**: review:fa13b0d55cfa04cf119bf7f235414f29
+**Review File**: .aidlc-engine/reviews/functional-design/units/u2-diner-screens/b7de470e67ac2b23/1.fa13b0d55cfa04cf119bf7f235414f29.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-05T11:18:58Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-05T11:20:56Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: construction/u1-walking-skeleton/functional-design/*.md (unit u2-diner-screens)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:21:27Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/.aidlc-engine/reviews/functional-design/units/u2-diner-screens/b7de470e67ac2b23/1.fa13b0d55cfa04cf119bf7f235414f29.review.md
+**Context**: .aidlc-engine > reviews > functional-design > units > u2-diner-screens > b7de470e67ac2b23 > 1.fa13b0d55cfa04cf119bf7f235414f29.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-05T11:21:33Z
+**Event**: HOST_TURN
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-05T11:21:33Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: abec175c92cd5091b
+**Review File Digest**: .aidlc-engine/reviews/functional-design/units/u2-diner-screens/b7de470e67ac2b23/1.fa13b0d55cfa04cf119bf7f235414f29.review.md=640bf242205fa55e88cdcbe8eb533d87999aeb3fc499d49eabfbca1e94750ad1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:23:10Z
+**Event**: SENSOR_FIRED
+**Fire id**: 846f9cb0
+**Sensor ID**: linter
+**Stage slug**: functional-design
+**Unit**: u2-diner-screens
+**Output path**: C:/Users/MUHAMM~1.SUL/AppData/Local/Temp/claude/s/320954047804/scratchpad/fix-u2.js
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:23:11Z
+**Event**: SENSOR_PASSED
+**Fire id**: 846f9cb0
+**Sensor ID**: linter
+**Stage slug**: functional-design
+**Unit**: u2-diner-screens
+**Output path**: C:/Users/MUHAMM~1.SUL/AppData/Local/Temp/claude/s/320954047804/scratchpad/fix-u2.js
+**Duration ms**: 698
+**Note**: tool-unavailable
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-05T11:23:26Z
+**Event**: REVIEW_COMPLETED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u2-diner-screens
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:35f94b48f54e0de320571edbbfb4caa2e1f5bf6935ad50440cd1c4a2c16faaae
+**Artifact Fingerprint**: sha256:35f94b48f54e0de320571edbbfb4caa2e1f5bf6935ad50440cd1c4a2c16faaae
+**Request Id**: review:fa13b0d55cfa04cf119bf7f235414f29
+**Review Record**: .aidlc-engine/reviews/functional-design/units/u2-diner-screens/b7de470e67ac2b23/1.json
+**Review Record Digest**: sha256:19b35b7176dad2567c3152e35f971002151ce4fca90cca2f9dca4ece1ea7ebdc
+
+---
+
+## Unit Started
+**Timestamp**: 2026-12-05T11:23:48Z
+**Event**: UNIT_STARTED
+**Stage**: functional-design
+**Unit**: u2-diner-screens
+**Run floor**: WORKFLOW_STARTED:2026-12-05T07:01:47Z#1
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-12-05T11:23:49Z
+**Event**: UNIT_COMPLETED
+**Stage**: functional-design
+**Unit**: u2-diner-screens
+**Run floor**: WORKFLOW_STARTED:2026-12-05T07:01:47Z#1
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:24:18Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/functional-design-questions.md
+**Context**: construction > u3-kitchen-board > functional-design > functional-design-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-05T11:24:23Z
+**Event**: DECISION_RECORDED
+**Stage**: functional-design
+**Decision**: Q1: Which orders does the board highlight as "★ New"?
+**Options**: A,B,C,D,X
+**Unit**: u3-kitchen-board
+**Question Id**: fd7c7c3f
+**Question Type**: stage-question
+**Question Chat**: a7939819-6961-4556-a608-c21c8f4d1960
+**Question Shows**: sha256:a1c57d78bdf8de900bb9f87a9d971c25393fa95f74758d2a19c8e260d67f566d
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-05T11:24:50Z
+**Event**: HUMAN_TURN
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Origin**: person
+**Source**: picker
+**Picked**: ["A (Recommended)"]
+**Message Id**: 56f79aeb
+**Open Questions**: fd7c7c3f
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/functional-design-questions.md","entries":{"Q1":"89107eb73b4095db"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-05T11:24:50Z
+**Event**: QUESTION_REPLIED
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Question**: [Product Owner] Which orders does the board highlight as "★ New"? FR6.2 keeps a new order highlighted "until a member of staff moves the order to Preparing". The board mockup, though, highlights #15 and not #14, which is also Pending. (In this project's board mockup the highlighted order is #16, while #17 and #18 are also Pending and not highlighted.)
+**Reply**: A (Recommended)
+**Options**: ["A (Recommended)","B","C","D"]
+**Recommended**: ["A"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-05T11:24:57Z
+**Event**: QUESTION_ANSWERED
+**Stage**: functional-design
+**Details**: Q1: A
+**Unit**: u3-kitchen-board
+**Person Reply**: Commit it\nReview each checkpoint\nshow design of U1 in browser\nA (Recommended)
+**Message Id**: 56f79aeb
+**Message Ids**: fe27264c,b1859faf,957d61d8,56f79aeb
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:26:12Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/rules.md
+**Context**: construction > u3-kitchen-board > functional-design > rules.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:26:38Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/functional-spec.md
+**Context**: construction > u3-kitchen-board > functional-design > functional-spec.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:26:55Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/frontend-components.md
+**Context**: construction > u3-kitchen-board > functional-design > frontend-components.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:27:20Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:27:26Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4c00c822
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u3-kitchen-board
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:27:27Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4c00c822
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u3-kitchen-board
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/rules.md
+**Duration ms**: 663
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:27:27Z
+**Event**: SENSOR_FIRED
+**Fire id**: e4d8dbf8
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u3-kitchen-board
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:27:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: e4d8dbf8
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u3-kitchen-board
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/functional-spec.md
+**Duration ms**: 622
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:27:29Z
+**Event**: SENSOR_FIRED
+**Fire id**: 87e3d652
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u3-kitchen-board
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:27:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: 87e3d652
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u3-kitchen-board
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/traceability.json
+**Duration ms**: 623
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:27:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: af0cadbc
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u3-kitchen-board
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/frontend-components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:27:31Z
+**Event**: SENSOR_PASSED
+**Fire id**: af0cadbc
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u3-kitchen-board
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/frontend-components.md
+**Duration ms**: 668
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:27:31Z
+**Event**: SENSOR_FIRED
+**Fire id**: 329099bd
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Unit**: u3-kitchen-board
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:27:32Z
+**Event**: SENSOR_PASSED
+**Fire id**: 329099bd
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Unit**: u3-kitchen-board
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/rules.md
+**Duration ms**: 706
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:27:33Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7c534383
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Unit**: u3-kitchen-board
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:27:34Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7c534383
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Unit**: u3-kitchen-board
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/traceability.json
+**Duration ms**: 652
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-05T11:27:34Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: functional-design
+**Unit**: u2-diner-screens
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:35f94b48f54e0de320571edbbfb4caa2e1f5bf6935ad50440cd1c4a2c16faaae
+**Current**: sha256:34f8966eb4dd161d3b959c728c4011f4e9472054988b46c27c4a512ce91ada67
+**Details**: The diner screens Unit's Functional Design documents changed after they were reviewed; carrying on.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-05T11:27:34Z
+**Event**: REVIEW_REQUESTED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u3-kitchen-board
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:b11c558f01ec32b4949bb0a0e4266a5d7aa76f2acce7cd5b16fbf85fde4a5b53
+**Request Id**: review:c37ce3d8b6b11b380b92551dd4ff9108
+**Review File**: .aidlc-engine/reviews/functional-design/units/u3-kitchen-board/b7de470e67ac2b23/1.c37ce3d8b6b11b380b92551dd4ff9108.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-05T11:27:51Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:28:40Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/functional-design-questions.md
+**Context**: construction > u4-bill-and-close > functional-design > functional-design-questions.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:28:51Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/entities.md
+**Context**: construction > u4-bill-and-close > functional-design > entities.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:29:06Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/.aidlc-engine/reviews/functional-design/units/u3-kitchen-board/b7de470e67ac2b23/1.c37ce3d8b6b11b380b92551dd4ff9108.review.md
+**Context**: .aidlc-engine > reviews > functional-design > units > u3-kitchen-board > b7de470e67ac2b23 > 1.c37ce3d8b6b11b380b92551dd4ff9108.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-05T11:29:12Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: aebf7f96dd5a0ddc8
+**Review File Digest**: .aidlc-engine/reviews/functional-design/units/u3-kitchen-board/b7de470e67ac2b23/1.c37ce3d8b6b11b380b92551dd4ff9108.review.md=20d7c3c98b6c6a68a01209930eadb118330943d8666cc943a84496367be2a5ef
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:29:39Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/rules.md
+**Context**: construction > u4-bill-and-close > functional-design > rules.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-05T11:29:41Z
+**Event**: HOST_TURN
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:30:08Z
+**Event**: SENSOR_FIRED
+**Fire id**: 3e483c72
+**Sensor ID**: linter
+**Stage slug**: functional-design
+**Unit**: u3-kitchen-board
+**Output path**: C:/Users/MUHAMM~1.SUL/AppData/Local/Temp/claude/s/320954047804/scratchpad/fix-u3.js
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:30:08Z
+**Event**: SENSOR_PASSED
+**Fire id**: 3e483c72
+**Sensor ID**: linter
+**Stage slug**: functional-design
+**Unit**: u3-kitchen-board
+**Output path**: C:/Users/MUHAMM~1.SUL/AppData/Local/Temp/claude/s/320954047804/scratchpad/fix-u3.js
+**Duration ms**: 613
+**Note**: tool-unavailable
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-05T11:30:22Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>\aidlc\spaces\default\intents\261205-table-order-app\construction\u2-diner-screens\functional-design\rules.md
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-05T11:30:39Z
+**Event**: REVIEW_COMPLETED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u3-kitchen-board
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:b11c558f01ec32b4949bb0a0e4266a5d7aa76f2acce7cd5b16fbf85fde4a5b53
+**Artifact Fingerprint**: sha256:b11c558f01ec32b4949bb0a0e4266a5d7aa76f2acce7cd5b16fbf85fde4a5b53
+**Request Id**: review:c37ce3d8b6b11b380b92551dd4ff9108
+**Review Record**: .aidlc-engine/reviews/functional-design/units/u3-kitchen-board/b7de470e67ac2b23/1.json
+**Review Record Digest**: sha256:5506496a367a5d4e95fef16aeee7bba973d173113093c7ba110535d2ae26b038
+
+---
+
+## Unit Started
+**Timestamp**: 2026-12-05T11:30:45Z
+**Event**: UNIT_STARTED
+**Stage**: functional-design
+**Unit**: u3-kitchen-board
+**Run floor**: WORKFLOW_STARTED:2026-12-05T07:01:47Z#1
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-12-05T11:30:47Z
+**Event**: UNIT_COMPLETED
+**Stage**: functional-design
+**Unit**: u3-kitchen-board
+**Run floor**: WORKFLOW_STARTED:2026-12-05T07:01:47Z#1
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:31:27Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/functional-spec.md
+**Context**: construction > u4-bill-and-close > functional-design > functional-spec.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:31:47Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:31:53Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7827bdd7
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u4-bill-and-close
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:31:54Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7827bdd7
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u4-bill-and-close
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/entities.md
+**Duration ms**: 606
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:31:54Z
+**Event**: SENSOR_FIRED
+**Fire id**: 78eedff7
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u4-bill-and-close
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:31:55Z
+**Event**: SENSOR_PASSED
+**Fire id**: 78eedff7
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u4-bill-and-close
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/rules.md
+**Duration ms**: 662
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:31:56Z
+**Event**: SENSOR_FIRED
+**Fire id**: 799c26fb
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u4-bill-and-close
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:31:57Z
+**Event**: SENSOR_PASSED
+**Fire id**: 799c26fb
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u4-bill-and-close
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/functional-spec.md
+**Duration ms**: 776
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:31:58Z
+**Event**: SENSOR_FIRED
+**Fire id**: 51748e91
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u4-bill-and-close
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:31:59Z
+**Event**: SENSOR_PASSED
+**Fire id**: 51748e91
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u4-bill-and-close
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/traceability.json
+**Duration ms**: 812
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:32:00Z
+**Event**: SENSOR_FIRED
+**Fire id**: 1fdc4833
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Unit**: u4-bill-and-close
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:32:00Z
+**Event**: SENSOR_PASSED
+**Fire id**: 1fdc4833
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Unit**: u4-bill-and-close
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/entities.md
+**Duration ms**: 742
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:32:01Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6bc63034
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Unit**: u4-bill-and-close
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:32:02Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6bc63034
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Unit**: u4-bill-and-close
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/traceability.json
+**Duration ms**: 750
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-05T11:32:02Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: functional-design
+**Unit**: u2-diner-screens
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:35f94b48f54e0de320571edbbfb4caa2e1f5bf6935ad50440cd1c4a2c16faaae
+**Current**: sha256:7dee51fb7eca66c9c75ecd590cffbbda1d83da78b6758d42ab571ff1c78a9b0d
+**Details**: The diner screens Unit's Functional Design documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-05T11:32:02Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: functional-design
+**Unit**: u3-kitchen-board
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:b11c558f01ec32b4949bb0a0e4266a5d7aa76f2acce7cd5b16fbf85fde4a5b53
+**Current**: sha256:f7f61d2357828e4f7f27aafaf013aec42e6a0f3b3cef3ea31a946728c80f5a2f
+**Details**: The kitchen board Unit's Functional Design documents changed after they were reviewed; carrying on.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-05T11:32:03Z
+**Event**: REVIEW_REQUESTED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u4-bill-and-close
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:744d20abda02ff076cca284e305bf9d1fba57df91b7c34400fd2bd06a426e09f
+**Request Id**: review:44c519eac9da441b05f58f87d2df8219
+**Review File**: .aidlc-engine/reviews/functional-design/units/u4-bill-and-close/b7de470e67ac2b23/1.44c519eac9da441b05f58f87d2df8219.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-05T11:32:19Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-05T11:32:25Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app (unit u4-bill-and-close)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-05T11:32:32Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app (unit u4-bill-and-close)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-05T11:32:40Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app (unit u4-bill-and-close)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-05T11:32:41Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u4-bill-and-close)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-05T11:32:51Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app (unit u4-bill-and-close)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-05T11:33:04Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app (unit u4-bill-and-close)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-05T11:33:18Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app (unit u4-bill-and-close)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:33:42Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/.aidlc-engine/reviews/functional-design/units/u4-bill-and-close/b7de470e67ac2b23/1.44c519eac9da441b05f58f87d2df8219.review.md
+**Context**: .aidlc-engine > reviews > functional-design > units > u4-bill-and-close > b7de470e67ac2b23 > 1.44c519eac9da441b05f58f87d2df8219.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-05T11:33:49Z
+**Event**: HOST_TURN
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-05T11:33:50Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: ad49f7426cfc0dd38
+**Review File Digest**: .aidlc-engine/reviews/functional-design/units/u4-bill-and-close/b7de470e67ac2b23/1.44c519eac9da441b05f58f87d2df8219.review.md=395c25435aef4eba0db3cf5403d271749439c2ea2dd7ffe5681e066ae4124e7e
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:34:19Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6e875beb
+**Sensor ID**: linter
+**Stage slug**: functional-design
+**Unit**: u4-bill-and-close
+**Output path**: C:/Users/MUHAMM~1.SUL/AppData/Local/Temp/claude/s/320954047804/scratchpad/fix-u4.js
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:34:19Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6e875beb
+**Sensor ID**: linter
+**Stage slug**: functional-design
+**Unit**: u4-bill-and-close
+**Output path**: C:/Users/MUHAMM~1.SUL/AppData/Local/Temp/claude/s/320954047804/scratchpad/fix-u4.js
+**Duration ms**: 610
+**Note**: tool-unavailable
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-05T11:34:25Z
+**Event**: REVIEW_COMPLETED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u4-bill-and-close
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:744d20abda02ff076cca284e305bf9d1fba57df91b7c34400fd2bd06a426e09f
+**Artifact Fingerprint**: sha256:744d20abda02ff076cca284e305bf9d1fba57df91b7c34400fd2bd06a426e09f
+**Request Id**: review:44c519eac9da441b05f58f87d2df8219
+**Review Record**: .aidlc-engine/reviews/functional-design/units/u4-bill-and-close/b7de470e67ac2b23/1.json
+**Review Record Digest**: sha256:3b59d7f73b63ed0e910300d71b2f7076e50fb8617ad318faa92b161a6c9fbe93
+
+---
+
+## Unit Started
+**Timestamp**: 2026-12-05T11:34:33Z
+**Event**: UNIT_STARTED
+**Stage**: functional-design
+**Unit**: u4-bill-and-close
+**Run floor**: WORKFLOW_STARTED:2026-12-05T07:01:47Z#1
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-12-05T11:34:35Z
+**Event**: UNIT_COMPLETED
+**Stage**: functional-design
+**Unit**: u4-bill-and-close
+**Run floor**: WORKFLOW_STARTED:2026-12-05T07:01:47Z#1
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-05T11:35:17Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: functional-design
+**Unit**: u4-bill-and-close
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:744d20abda02ff076cca284e305bf9d1fba57df91b7c34400fd2bd06a426e09f
+**Current**: sha256:8c3f491da7efe7ca7c4ee70f0acd75f71798af9b7bbfbdcd7c9ed0d32f23a369
+**Details**: The bill and close Unit's Functional Design documents changed after they were reviewed; carrying on.
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:27Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4b7788c0
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4b7788c0
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/entities.md
+**Duration ms**: 803
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:29Z
+**Event**: SENSOR_FIRED
+**Fire id**: bf42c399
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: bf42c399
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/rules.md
+**Duration ms**: 690
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0d9674b1
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:31Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0d9674b1
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/functional-spec.md
+**Duration ms**: 633
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:31Z
+**Event**: SENSOR_FIRED
+**Fire id**: 149b6e5f
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:32Z
+**Event**: SENSOR_PASSED
+**Fire id**: 149b6e5f
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/traceability.json
+**Duration ms**: 625
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:33Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4d51b8ab
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:33Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4d51b8ab
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md
+**Duration ms**: 676
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:34Z
+**Event**: SENSOR_FIRED
+**Fire id**: 53738302
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:35Z
+**Event**: SENSOR_PASSED
+**Fire id**: 53738302
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/functional-spec.md
+**Duration ms**: 628
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:36Z
+**Event**: SENSOR_FIRED
+**Fire id**: f2b3cbc2
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:37Z
+**Event**: SENSOR_PASSED
+**Fire id**: f2b3cbc2
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/traceability.json
+**Duration ms**: 722
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:37Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0f616fcd
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/frontend-components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:38Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0f616fcd
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/frontend-components.md
+**Duration ms**: 673
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:39Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6d921bda
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:39Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6d921bda
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/rules.md
+**Duration ms**: 618
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:40Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9a7a4f13
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9a7a4f13
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/functional-spec.md
+**Duration ms**: 628
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: a4eac928
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:42Z
+**Event**: SENSOR_PASSED
+**Fire id**: a4eac928
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/traceability.json
+**Duration ms**: 647
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:43Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6497a27e
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/frontend-components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:44Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6497a27e
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/frontend-components.md
+**Duration ms**: 620
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:44Z
+**Event**: SENSOR_FIRED
+**Fire id**: ceb8c767
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:45Z
+**Event**: SENSOR_PASSED
+**Fire id**: ceb8c767
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/entities.md
+**Duration ms**: 722
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:46Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5b0e39cc
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:47Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5b0e39cc
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/rules.md
+**Duration ms**: 619
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:47Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7855d4da
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:48Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7855d4da
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/functional-spec.md
+**Duration ms**: 632
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:49Z
+**Event**: SENSOR_FIRED
+**Fire id**: 736e6776
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:49Z
+**Event**: SENSOR_PASSED
+**Fire id**: 736e6776
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/traceability.json
+**Duration ms**: 652
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:50Z
+**Event**: SENSOR_FIRED
+**Fire id**: b68d5694
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:51Z
+**Event**: SENSOR_PASSED
+**Fire id**: b68d5694
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/entities.md
+**Duration ms**: 648
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:52Z
+**Event**: SENSOR_FIRED
+**Fire id**: 322eb8cb
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:52Z
+**Event**: SENSOR_PASSED
+**Fire id**: 322eb8cb
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md
+**Duration ms**: 622
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:53Z
+**Event**: SENSOR_FIRED
+**Fire id**: 1766761e
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:54Z
+**Event**: SENSOR_PASSED
+**Fire id**: 1766761e
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/rules.md
+**Duration ms**: 722
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:54Z
+**Event**: SENSOR_FIRED
+**Fire id**: f59c9ec1
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:55Z
+**Event**: SENSOR_PASSED
+**Fire id**: f59c9ec1
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/entities.md
+**Duration ms**: 613
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:56Z
+**Event**: SENSOR_FIRED
+**Fire id**: f66b6d7f
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:57Z
+**Event**: SENSOR_PASSED
+**Fire id**: f66b6d7f
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/traceability.json
+**Duration ms**: 768
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:35:58Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5e1b65af
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:35:59Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5e1b65af
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/traceability.json
+**Duration ms**: 817
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:36:00Z
+**Event**: SENSOR_FIRED
+**Fire id**: 3a63e865
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:36:00Z
+**Event**: SENSOR_PASSED
+**Fire id**: 3a63e865
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/traceability.json
+**Duration ms**: 869
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T11:36:01Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8faccd16
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T11:36:02Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8faccd16
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/traceability.json
+**Duration ms**: 762
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-05T11:36:12Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: functional-design
+**Next Stage**: code-generation
+**Brief Digest**: none
+**Sensor State**: required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/entities.md=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/rules.md=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/functional-spec.md=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/traceability.json=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/functional-spec.md=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/traceability.json=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/frontend-components.md=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/rules.md=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/functional-spec.md=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/traceability.json=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/frontend-components.md=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/entities.md=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/rules.md=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/functional-spec.md=passed; required-sections@aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/traceability.json=passed; upstream-coverage@aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/entities.md=passed; upstream-coverage@aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/rules.md=passed; upstream-coverage@aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/rules.md=passed; upstream-coverage@aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/entities.md=passed; +4 more
+**Open Decisions**: 0
+**Question Id**: 2eb8da4f
+**Question Type**: gate
+**Question Chat**: a7939819-6961-4556-a608-c21c8f4d1960
+**Question Shows**: sha256:a0aa48e6e33bfe0b2580824d8cab9601b5c8c8df7db05e438f09285ab18bb6e1
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-05T11:39:17Z
+**Event**: HUMAN_TURN
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve"]
+**Message Id**: 8ee5ef81
+**Open Questions**: fd7c7c3f, 2eb8da4f
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-05T11:39:17Z
+**Event**: QUESTION_REPLIED
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Question**: Approve the Functional Design for Bolts 2, 3 and 4?\n\nThe bill and close Unit's Functional Design documents changed after they were reviewed; carrying on.
+**Reply**: Approve
+**Options**: ["Approve","Request Changes"]
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-05T11:39:51Z
+**Event**: GATE_APPROVED
+**Stage**: functional-design
+**User Input**: Approve
+**Person Reply**: Approve
+**Message Id**: 8ee5ef81
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/functional-spec.md","id":"R-01","fingerprint":"sha256:c282215af97d3204049b01b08c6b4a7800cc257230aae3631a77e588bcb523f4","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u1-walking-skeleton/b7de470e67ac2b23/1.json","digest":"sha256:a0854015c493d0ac48610a683000309360b0e9bfd79c495e09c2cef17af6a92b"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/functional-spec.md","id":"R-02","fingerprint":"sha256:5467477c81da4a79952b45a58b7db5f19c4ff62081a221eb2f7ab8edc3c36a3c","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u1-walking-skeleton/b7de470e67ac2b23/1.json","digest":"sha256:a0854015c493d0ac48610a683000309360b0e9bfd79c495e09c2cef17af6a92b"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/functional-spec.md","id":"R-03","fingerprint":"sha256:49068ed887d9ca4e4316a396f89a5a71aaba036432226df1e2cb12b92c522c1a","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u1-walking-skeleton/b7de470e67ac2b23/1.json","digest":"sha256:a0854015c493d0ac48610a683000309360b0e9bfd79c495e09c2cef17af6a92b"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/functional-spec.md","id":"R-04","fingerprint":"sha256:28df593e2b235e569941ff6e5dfa1418342997febb7b0a2c384bb455b9b348c6","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u1-walking-skeleton/b7de470e67ac2b23/1.json","digest":"sha256:a0854015c493d0ac48610a683000309360b0e9bfd79c495e09c2cef17af6a92b"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u1-walking-skeleton/functional-design/functional-spec.md","id":"R-05","fingerprint":"sha256:1e8e6e267431b0fa30e3878df7aa6f1313940a0f05639b7c7ee4d249910ae48d","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u1-walking-skeleton/b7de470e67ac2b23/1.json","digest":"sha256:a0854015c493d0ac48610a683000309360b0e9bfd79c495e09c2cef17af6a92b"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/functional-spec.md","id":"R-01","fingerprint":"sha256:bb059b4c7ffe165609362e59bb479dfea7c5747fae86b407479bb2d6c74cca4b","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u2-diner-screens/b7de470e67ac2b23/1.json","digest":"sha256:19b35b7176dad2567c3152e35f971002151ce4fca90cca2f9dca4ece1ea7ebdc"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/functional-spec.md","id":"R-02","fingerprint":"sha256:c1c935ad1d8e8e11d1da511f3b670b727709fc7d175e046dfa7660aca3af5bb1","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u2-diner-screens/b7de470e67ac2b23/1.json","digest":"sha256:19b35b7176dad2567c3152e35f971002151ce4fca90cca2f9dca4ece1ea7ebdc"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/functional-spec.md","id":"R-03","fingerprint":"sha256:17b0c84283209c98bf525c36841deac9c47388869b8700a915aceda0fe6ae2f0","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u2-diner-screens/b7de470e67ac2b23/1.json","digest":"sha256:19b35b7176dad2567c3152e35f971002151ce4fca90cca2f9dca4ece1ea7ebdc"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/functional-spec.md","id":"R-04","fingerprint":"sha256:7a3f4c0e803b805eb51a813a5b9d80bd5873f071c89a0b66ed5628f298dd8b5d","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u2-diner-screens/b7de470e67ac2b23/1.json","digest":"sha256:19b35b7176dad2567c3152e35f971002151ce4fca90cca2f9dca4ece1ea7ebdc"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/functional-spec.md","id":"R-05","fingerprint":"sha256:5c9983ba533327724dcaf7b324e5960c43451422c6ea0b5a78cad1dd40c3f89b","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u2-diner-screens/b7de470e67ac2b23/1.json","digest":"sha256:19b35b7176dad2567c3152e35f971002151ce4fca90cca2f9dca4ece1ea7ebdc"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/functional-design/functional-spec.md","id":"R-06","fingerprint":"sha256:9de8586cc1aa49ee770eeb675aa78534c94a2e6488c503ee7491f3c382274483","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u2-diner-screens/b7de470e67ac2b23/1.json","digest":"sha256:19b35b7176dad2567c3152e35f971002151ce4fca90cca2f9dca4ece1ea7ebdc"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/functional-spec.md","id":"R-01","fingerprint":"sha256:f9949105448033ce4f4e3637b0b27e98355b5cee3e25bcfd0cbae671f2439b23","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u3-kitchen-board/b7de470e67ac2b23/1.json","digest":"sha256:5506496a367a5d4e95fef16aeee7bba973d173113093c7ba110535d2ae26b038"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/functional-spec.md","id":"R-02","fingerprint":"sha256:6af602b7440b5e43c39ea9a51ab26ec93609d7800aa35bc284276de07fa2be06","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u3-kitchen-board/b7de470e67ac2b23/1.json","digest":"sha256:5506496a367a5d4e95fef16aeee7bba973d173113093c7ba110535d2ae26b038"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/functional-spec.md","id":"R-03","fingerprint":"sha256:41be786882235234e8fb4a344ba0d6fff9e6cf1a1ef4ce653f57e17859a9e239","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u3-kitchen-board/b7de470e67ac2b23/1.json","digest":"sha256:5506496a367a5d4e95fef16aeee7bba973d173113093c7ba110535d2ae26b038"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/functional-spec.md","id":"R-04","fingerprint":"sha256:cc8a1e27a9ca075887f1d12cfba0ef9f326e9deeb5bf8f257ea7db5f494f694e","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u3-kitchen-board/b7de470e67ac2b23/1.json","digest":"sha256:5506496a367a5d4e95fef16aeee7bba973d173113093c7ba110535d2ae26b038"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/functional-spec.md","id":"R-05","fingerprint":"sha256:3379cfefe46a19b3a23bdda3905f3c7e79bf4e1c4a8ea4e948f29dfea450633c","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u3-kitchen-board/b7de470e67ac2b23/1.json","digest":"sha256:5506496a367a5d4e95fef16aeee7bba973d173113093c7ba110535d2ae26b038"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/functional-design/functional-spec.md","id":"R-06","fingerprint":"sha256:737e26cf6b73ad3b2980871c5b51df8a133cf04302637664238a87f78517c0da","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u3-kitchen-board/b7de470e67ac2b23/1.json","digest":"sha256:5506496a367a5d4e95fef16aeee7bba973d173113093c7ba110535d2ae26b038"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/functional-spec.md","id":"R-01","fingerprint":"sha256:aeefaff16568b464b79d6140c24dc49d6601f6d5087330e72cf0a4b9a2b92aea","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-bill-and-close/b7de470e67ac2b23/1.json","digest":"sha256:3b59d7f73b63ed0e910300d71b2f7076e50fb8617ad318faa92b161a6c9fbe93"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/functional-spec.md","id":"R-02","fingerprint":"sha256:f75c977546d2dfe7b9b21468776cdd325d7824d421dae36e4d66eb2b74f065f3","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-bill-and-close/b7de470e67ac2b23/1.json","digest":"sha256:3b59d7f73b63ed0e910300d71b2f7076e50fb8617ad318faa92b161a6c9fbe93"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/functional-spec.md","id":"R-03","fingerprint":"sha256:52296caf761be7315170feff901b22f07444e4bf150344176e4a2b7cba185d65","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-bill-and-close/b7de470e67ac2b23/1.json","digest":"sha256:3b59d7f73b63ed0e910300d71b2f7076e50fb8617ad318faa92b161a6c9fbe93"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/functional-spec.md","id":"R-04","fingerprint":"sha256:2b95b0ce329274206f978f415974c05de1b1db5da67c6ccc749243a347c88b44","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-bill-and-close/b7de470e67ac2b23/1.json","digest":"sha256:3b59d7f73b63ed0e910300d71b2f7076e50fb8617ad318faa92b161a6c9fbe93"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/functional-spec.md","id":"R-05","fingerprint":"sha256:babe0617655146de6589b54965294ba88a28565d42dcdf2a2269c049be1fca33","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-bill-and-close/b7de470e67ac2b23/1.json","digest":"sha256:3b59d7f73b63ed0e910300d71b2f7076e50fb8617ad318faa92b161a6c9fbe93"}},{"artifact":"aidlc/spaces/default/intents/261205-table-order-app/construction/u4-bill-and-close/functional-design/functional-spec.md","id":"R-06","fingerprint":"sha256:3e4d85e9b2c3c4b59f314506dd0217c1670575e56f1459414237f291b87c2206","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-bill-and-close/b7de470e67ac2b23/1.json","digest":"sha256:3b59d7f73b63ed0e910300d71b2f7076e50fb8617ad318faa92b161a6c9fbe93"}}]}
+**Brief Digest**: sha256:5faa849b2b0191d1b6a9a423a7696759bd707ffb2530ceff1df89a8223f128b2
+**Git Name**: muhammad-suleman_Yas
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-05T11:39:51Z
+**Event**: STAGE_COMPLETED
+**Stage**: functional-design
+**Validation Basis**: {"graphContract":"sha256:9bcda5bd8a06c0847db3e05cd9c841a992450b498f36fead53d3737b78517a4e","inputs":[{"artifact":"components","contentHash":"sha256:895adf5f8bfe7fa172b78fc9c41f68113bdc1ebcf080174a89ff6f60b387cc14","instanceCount":1,"presentCount":1,"producer":"domain-design","required":true,"structureHash":"sha256:2ae42a7f6b47ffbacf779bc85692b2f15f96e8aaf3f41d18c20955c10747dd93"},{"artifact":"contract-summary","contentHash":"sha256:7335163954541a3bf41cc4f741ac4aaafe82261fc5c98b8e6f36dc997a9dfa77","instanceCount":1,"presentCount":1,"producer":"contract-design","required":false,"structureHash":"sha256:a0e14c3db88f0fda4aad6fa0c457edcb0d4350e0ce0d6bc61188c5956ed5e20b"},{"artifact":"requirements","contentHash":"sha256:da2a065f3c814d3a1548e1bbfef9c912bc6922eb13ddfc66bc7463da80a9d1f9","instanceCount":1,"presentCount":1,"producer":"requirements-analysis","required":true,"structureHash":"sha256:2be2af31e543a92f60ca9842c16b7343ecd2382943be33da4cdba824649e2d82"},{"artifact":"stories","contentHash":"sha256:4f9835f1e140dc5f1f4e9748791f27789a373d479f72c1efc11239b1e3c257bc","instanceCount":1,"presentCount":1,"producer":"user-stories","required":false,"structureHash":"sha256:b5be4512323bdaf41a6233a5589572d4674ee977ff144745eaefb8dc2ea7ce6d"},{"artifact":"unit-of-work-story-map","contentHash":"sha256:8457512083f779f1dad3d76f8ce6632fd903171cd7f8cd4d27cadb5a77a20b6b","instanceCount":1,"presentCount":1,"producer":"units-generation","required":false,"structureHash":"sha256:ac90c858947c31f34eec6cfbcb2fe45bfc39a9965686e2accb199f291015db2a"},{"artifact":"unit-of-work","contentHash":"sha256:5aed93fd1ed7a05ae8db54e648338af32298f4c3a70e66a1a3e5358f5e7b6ed1","instanceCount":1,"presentCount":1,"producer":"units-generation","required":true,"structureHash":"sha256:772882de60aeafee9d7c4f2fa289a2f493fb6e8824a62fb371838bd482dbe942"}],"outputs":[{"artifact":"entities","contentHash":"sha256:6ddcd1cd981c513941cf923e65df57db3ba99e4641798d7ac0c2db3b055e891f","instanceCount":2,"presentCount":2,"producer":"functional-design","required":true,"structureHash":"sha256:9f51532f6d2d95609b31a4f1947e6a5862a939b8b914304332639a667685e178"},{"artifact":"frontend-components","contentHash":"sha256:a4fc594a03fc673335f4fd87760dff5ec516fea49914237672318aa3bb94ea30","instanceCount":2,"presentCount":2,"producer":"functional-design","required":false,"structureHash":"sha256:5994a81d8da6463a61663111edde5f76fff50b913092a99df4b2040e48ec7bc5"},{"artifact":"functional-spec","contentHash":"sha256:24e639b712541542a5c3b3e3dd4ac4ed3c12f3e11789d964a8c1473a27baefc5","instanceCount":4,"presentCount":4,"producer":"functional-design","required":true,"structureHash":"sha256:bf20638c9775af1be99579b3d9e25d4b897cf1271448f15a0758adf3b1ff70c4"},{"artifact":"rules","contentHash":"sha256:01a422b26be9155f719bd7d9aa84a48c2e1af5bf3e82b430b2a346e93fdc6e11","instanceCount":2,"presentCount":2,"producer":"functional-design","required":true,"structureHash":"sha256:be2c216375931d625f9de06cbd12351c153f8e4310e5b8d8e03372e4f9c50ed7"},{"artifact":"traceability","contentHash":"sha256:3472afdb8e26d7871d2db972ab07b3b5f9e45858a04511992d252e96ba7c91c3","instanceCount":4,"presentCount":4,"producer":"functional-design","required":true,"structureHash":"sha256:6289155d9ec0a6f1411794374c66ff349573552f0b6d80a32304a54f0892eea1"}],"projectType":"greenfield","schema":3}
+**Details**: Stage Functional Design approved by gate
+**Tokens In**: 276
+**Tokens Out**: 140553
+**Cache Read**: 28215242
+**Cache Write**: 651732
+**Cost USD**: 11.01
+**By Model**: opus-5-5=9.56; sonnet-5-5=1.45
+**By Agent**: main=9.56; aidlc-architecture-reviewer-agent=1.45
+**Tokens By Model**: opus-5-5=224/116.2k/26.2M/248.9k; sonnet-5-5=52/24.4k/2M/402.8k
+**Tokens By Agent**: main=224/116.2k/26.2M/248.9k; aidlc-architecture-reviewer-agent=52/24.4k/2M/402.8k
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-05T11:39:51Z
+**Event**: STAGE_STARTED
+**Stage**: code-generation
+**Agent**: aidlc-developer-agent
+**Answer Mode**: guide (reused from intent-capture)
+**Source Baseline**: sha256:42da20ada7dbb6469cbeff5760651e4cc888ee6ad80f625fd75b4a9c56523a2a
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-05T11:40:02Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Stage**: code-generation
+**Unit**: (missing marker)
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-05T11:41:08Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: cd "D:/aidlc-workshop/aidlc-workshop/table-order" && node -e "const p=require('./package.json');console.log(JSON.stringify({scripts:p.scripts,dev:p.devDependenc
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Stage**: code-generation
+**Unit**: u2-diner-screens, u3-kitchen-board
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-05T11:41:28Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-05T11:42:29Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: aee7a1aad2b8cd205
+**Message**: <analysis>\nThe session continues the AI-DLC run for the Table Order app.\n\n1. U1 checkpoint:\n   - Screenshots reviewed. All U1-owned parts matched; I listed the parts later Units own.\n   - Ran `next`, 
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:44:00Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/code-generation/code-generation-plan.md
+**Context**: construction > u2-diner-screens > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:44:14Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/code-generation/unit-test-instructions.md
+**Context**: construction > u2-diner-screens > code-generation > unit-test-instructions.md
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-05T11:44:20Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: <project-dir>\aidlc\spaces\default\intents\261205-table-order-app\construction\u3-kitchen-board\code-generation\.contract.tmp
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Stage**: code-generation
+**Unit**: u2-diner-screens, u3-kitchen-board
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:45:15Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/code-generation/code-generation-plan.md
+**Context**: construction > u3-kitchen-board > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T11:45:21Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/code-generation/unit-test-instructions.md
+**Context**: construction > u3-kitchen-board > code-generation > unit-test-instructions.md
+
+---
+
+## Question Asked
+**Timestamp**: 2026-12-05T11:45:32Z
+**Event**: QUESTION_ASKED
+**Question Id**: 0c9bbe41
+**Question Type**: plan-approval
+**Question Chat**: a7939819-6961-4556-a608-c21c8f4d1960
+**Question Shows**: sha256:0dcd6dd035a3ee39faf5371c3aa2b182498fd0072c795ad03629d1d9a526a88c
+**Stage**: code-generation
+**Units**: u2-diner-screens, u3-kitchen-board
+**Ask Id**: 75898aa8c4f02b7e4633910a89b73d91
+**Options**: ["Approve all","Request Changes","I'll edit the files"]
+**Question Text SHA-256**: 9bda8b3cc489d9e33eba10c2f4e1bcedf9ef39397b91ae616992e8d4bf8f8166
+**Questions File**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/code-generation/code-generation-questions.md
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-05T11:47:52Z
+**Event**: HUMAN_TURN
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve all"]
+**Message Id**: 840fbf13
+**Open Questions**: 0c9bbe41
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/code-generation/code-generation-questions.md","entries":{"Plan Approval":"5cf37290c997d85c"}}
+
+---
+
+## Plan Approval Recorded
+**Timestamp**: 2026-12-05T11:47:53Z
+**Event**: PLAN_APPROVAL_RECORDED
+**Stage**: code-generation
+**Details**: Approve Plan
+**Checkpoint**: plan-approval
+**Plan Target**: unit:u2-diner-screens
+**Intent**: 01a24502-492f-7cba-97df-46cb9ae8df96
+**Directive Epoch**: sha256:b66646cad81ff13884221454be77b2a470cd1db110f2e5f90d48bdeebe99e4b0
+**Run floor**: WORKFLOW_STARTED:2026-12-05T07:01:47Z#1
+**Approval Fingerprint**: sha256:v3:59062bda1227865d384a9023cef2d135b214163eb88318f21622bef7c27ced32
+**Questions File**: aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/code-generation/code-generation-questions.md
+**Questions SHA-256**: 9387b574dce4a575658697979039b396111fa1770577a80e88fb7f66123f6aca
+**Prompt SHA-256**: 7f1221eea319f48102c87e72732d9591853fe05fcd1252c1b9737493486b005d
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Asked By**: engine
+**Person Reply**: Approve all
+**Message Id**: 840fbf13
+**Unit**: u2-diner-screens
+**Git Name**: muhammad-suleman_Yas
+
+---
+
+## Plan Approval Recorded
+**Timestamp**: 2026-12-05T11:47:53Z
+**Event**: PLAN_APPROVAL_RECORDED
+**Stage**: code-generation
+**Details**: Approve Plan
+**Checkpoint**: plan-approval
+**Plan Target**: unit:u3-kitchen-board
+**Intent**: 01a24502-492f-7cba-97df-46cb9ae8df96
+**Directive Epoch**: sha256:54971103764a17821bd400d97ee274bed023694c60dac867ca2c49c59c120767
+**Run floor**: WORKFLOW_STARTED:2026-12-05T07:01:47Z#1
+**Approval Fingerprint**: sha256:v3:7d3725e3ad3ffa4434eaf155436c5e843ce2185f39d67378178bc9eb557beceb
+**Questions File**: aidlc/spaces/default/intents/261205-table-order-app/construction/u3-kitchen-board/code-generation/code-generation-questions.md
+**Questions SHA-256**: 44fcfbe84b3b4fe8075135f78615a6b4012b29a814464fe38db9efd231566c10
+**Prompt SHA-256**: 58efb4b00310c53dc4eb225e73e61af07665632d2cbfdc71f0f504ab39c75531
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Asked By**: engine
+**Person Reply**: Approve all
+**Message Id**: 840fbf13
+**Unit**: u3-kitchen-board
+**Git Name**: muhammad-suleman_Yas
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-05T11:47:54Z
+**Event**: QUESTION_REPLIED
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Question**: Approve these 2 code plans? U2 (diner screens): Menu, Cart and My orders, with about 30 logic tests and Playwright browser tests including the mockup match. U3 (kitchen board): the board, moves and the Menu availability panel, with about 25 logic tests and Playwright tests. Neither plan changes any U1 file or package.json, so the two can be built side by side. The plans are in construction/u2-diner-screens/code-generation/ and construction/u3-kitchen-board/code-generation/. Already changed before you approved (2 files): aidlc-dashboard/.history/D-aidlc-workshop-aidlc-workshop-table-order.last-page.json, aidlc-dashboard/stage-times/muhammad-suleman-yas.json.
+**Reply**: Approve all
+**Options**: ["Approve all","Request Changes","I'll edit the files"]
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-05T11:49:18Z
+**Event**: HUMAN_TURN
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Origin**: person
+**Source**: picker
+**Picked**: ["Commit it (Recommended)"]
+**Message Id**: 161a9430
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261205-table-order-app/construction/u2-diner-screens/code-generation/code-generation-questions.md","entries":{"Plan Approval":"277ccc8c82fe5c27"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-05T11:49:18Z
+**Event**: QUESTION_REPLIED
+**Session**: a7939819-6961-4556-a608-c21c8f4d1960
+**Question**: May I commit the approved documents in the main folder now, so Bolts 2 and 3 start building from them? The commit holds the approved Functional Design for U2, U3 and U4, the two code plans, the updated kitchen-board mockup and AI-DLC's own records. It leaves out your .claude/settings.json and the aidlc-dashboard files.
+**Reply**: Commit it (Recommended)
+**Options**: ["Commit it (Recommended)","Not yet"]
+**Recommended**: ["Commit it"]
+
+---

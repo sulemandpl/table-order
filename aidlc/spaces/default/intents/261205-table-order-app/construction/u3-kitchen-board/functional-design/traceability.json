@@ -1,0 +1,102 @@
+{
+  "stage": "functional-design",
+  "unit": "u3-kitchen-board",
+  "upstream_ids": [
+    "AC3.1.1",
+    "AC3.1.2",
+    "AC3.1.3",
+    "AC3.1.4",
+    "AC3.1.5",
+    "AC3.2.1",
+    "AC3.2.2",
+    "AC3.2.3",
+    "AC3.3.1",
+    "AC3.3.2",
+    "AC3.3.3",
+    "AC3.3.4"
+  ],
+  "coverage": [
+    {
+      "id": "AC3.1.1",
+      "status": "OK",
+      "target": "BR1.1"
+    },
+    {
+      "id": "AC3.1.2",
+      "status": "OK",
+      "target": "BR1.2, BR1.3"
+    },
+    {
+      "id": "AC3.1.3",
+      "status": "OK",
+      "target": "BR1.2, BR1.3"
+    },
+    {
+      "id": "AC3.1.4",
+      "status": "OK",
+      "target": "BR1.6"
+    },
+    {
+      "id": "AC3.1.5",
+      "status": "OK",
+      "target": "BR1.5"
+    },
+    {
+      "id": "AC3.2.1",
+      "status": "OK",
+      "target": "BR2.1, BR2.2"
+    },
+    {
+      "id": "AC3.2.2",
+      "status": "OK",
+      "target": "BR2.1, BR2.4"
+    },
+    {
+      "id": "AC3.2.3",
+      "status": "OK",
+      "target": "BR2.3, BR1.3"
+    },
+    {
+      "id": "AC3.3.1",
+      "status": "OK",
+      "target": "BR3.1, BR3.2"
+    },
+    {
+      "id": "AC3.3.2",
+      "status": "OK",
+      "target": "BR3.2"
+    },
+    {
+      "id": "AC3.3.3",
+      "status": "OK",
+      "target": "BR3.3"
+    },
+    {
+      "id": "AC3.3.4",
+      "status": "N/A",
+      "target": "delivered by u1-walking-skeleton: sold-out marks are stored and kept across restarts (U1 platform test)"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR1.4",
+      "status": "N/A",
+      "target": "implements FR6.1 (the board overview): the header counts drawn in kitchen-board.html; no acceptance criterion names them"
+    },
+    {
+      "id": "BR4.1",
+      "status": "N/A",
+      "target": "implements NFR5 (plain text) across the screen; no acceptance criterion of US3.x names it"
+    },
+    {
+      "id": "BR4.2",
+      "status": "N/A",
+      "target": "implements NFR6 (reduced motion) from the project screen design rules"
+    },
+    {
+      "id": "BR4.3",
+      "status": "N/A",
+      "target": "implements NFR6 (keyboard use and announcements) across the screen"
+    }
+  ]
+}
