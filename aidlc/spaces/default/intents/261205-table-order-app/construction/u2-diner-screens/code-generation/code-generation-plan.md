@@ -100,54 +100,54 @@ The methodology is test-after: implement each layer, then write and run its test
 
 ### Step 1: Structure (all U2 stories)
 
-- [ ] Create `client/src/screens/diner/parts/` and the test folders `test/u2-diner-screens/` and `e2e/u2-diner-screens/`.
-- [ ] Read U1's shell exports (`ShellContext.tsx`), the cart store (`cartStore.ts`), the API client and the design tokens, and use them as they are.
+- [x] Create `client/src/screens/diner/parts/` and the test folders `test/u2-diner-screens/` and `e2e/u2-diner-screens/`.
+- [x] Read U1's shell exports (`ShellContext.tsx`), the cart store (`cartStore.ts`), the API client and the design tokens, and use them as they are.
 
 ### Step 2: Test runner (all U2 stories)
 
-- [ ] The runners are U1's (`vitest.config.ts`, `playwright.config.ts`). Confirm `npx vitest run test/u2-diner-screens` and `npx playwright test e2e/u2-diner-screens` start with `E2E_PORT=4100` and this worktree's own `DB_FILE`.
+- [x] The runners are U1's (`vitest.config.ts`, `playwright.config.ts`). Confirm `npx vitest run test/u2-diner-screens` and `npx playwright test e2e/u2-diner-screens` start with `E2E_PORT=4100` and this worktree's own `DB_FILE`.
 
 ### Step 3: Screen logic: implement (US1.1 to US2.2; BR1.x, BR2.x, BR3.x)
 
-- [ ] `parts/format.ts`: money as "$x.xx", "N item(s)", time ago ("just now", "N min ago").
-- [ ] `parts/menuView.ts`: group items by category in menu order; "+ Add" off for a sold-out item or a line at 20; "✓ N in cart"; apply `item.availability_changed` to one item (BR1.1 to BR1.7).
-- [ ] `parts/cartView.ts`: join cart lines to menu items; mark sold-out lines; count and total without sold-out lines; whether "Place order" is enabled and its hint "Remove the sold-out items to place your order." (BR2.1 to BR2.7).
-- [ ] `parts/placeOrder.ts`: turn every answer of `POST /api/tables/:id/orders` into the next screen state: placed (201/200), ITEM_SOLD_OUT ("<Item> just sold out" and "We took it out of your cart. Nothing was placed yet: check your cart and press Place order again."), TABLE_CLOSED (`resetForClosedTable`), no answer or 500 ("Your order wasn't placed", "We couldn't reach the kitchen. Your cart is kept: check your connection and try again." and "Try again" with the same key), other (the server's sentence) (BR2.8 to BR2.12).
-- [ ] `parts/ordersView.ts`: newest first; add or replace one order from a live event; progress step per status; cancel allowed only while Pending; STATUS_CONFLICT gives "Order #<n> can't be cancelled" with "The kitchen has already started preparing it." (BR3.1 to BR3.5).
+- [x] `parts/format.ts`: money as "$x.xx", "N item(s)", time ago ("just now", "N min ago").
+- [x] `parts/menuView.ts`: group items by category in menu order; "+ Add" off for a sold-out item or a line at 20; "✓ N in cart"; apply `item.availability_changed` to one item (BR1.1 to BR1.7).
+- [x] `parts/cartView.ts`: join cart lines to menu items; mark sold-out lines; count and total without sold-out lines; whether "Place order" is enabled and its hint "Remove the sold-out items to place your order." (BR2.1 to BR2.7).
+- [x] `parts/placeOrder.ts`: turn every answer of `POST /api/tables/:id/orders` into the next screen state: placed (201/200), ITEM_SOLD_OUT ("<Item> just sold out" and "We took it out of your cart. Nothing was placed yet: check your cart and press Place order again."), TABLE_CLOSED (`resetForClosedTable`), no answer or 500 ("Your order wasn't placed", "We couldn't reach the kitchen. Your cart is kept: check your connection and try again." and "Try again" with the same key), other (the server's sentence) (BR2.8 to BR2.12).
+- [x] `parts/ordersView.ts`: newest first; add or replace one order from a live event; progress step per status; cancel allowed only while Pending; STATUS_CONFLICT gives "Order #<n> can't be cancelled" with "The kitchen has already started preparing it." (BR3.1 to BR3.5).
 
 ### Step 4: Screen logic: write and run its tests
 
-- [ ] `test/u2-diner-screens/menu-view.test.ts` (6 tests): grouping and order, sold-out disables "+ Add", the 20 limit, "✓ N in cart", a live availability change, a name holding markup stays plain text.
-- [ ] `test/u2-diner-screens/cart-view.test.ts` (7 tests): count and total, sold-out lines left out of the total, all lines sold out disables "Place order" with its hint, an empty cart, a restored cart with an item now sold out, stepper limits 1 and 20, removing the last line.
-- [ ] `test/u2-diner-screens/place-order.test.ts` (8 tests): 201, a 200 replay, ITEM_SOLD_OUT naming the item and keeping the rest, TABLE_CLOSED, no answer, 500, another refusal with the server's sentence, the key kept for "Try again" and cleared after success.
-- [ ] `test/u2-diner-screens/orders-view.test.ts` (7 tests): newest first, a live status change replaces one order, an unknown order is added, Cancelled has no button, cancel only while Pending, STATUS_CONFLICT wording, time ago.
-- [ ] Run `npx vitest run test/u2-diner-screens` until every test passes.
+- [x] `test/u2-diner-screens/menu-view.test.ts` (6 tests): grouping and order, sold-out disables "+ Add", the 20 limit, "✓ N in cart", a live availability change, a name holding markup stays plain text.
+- [x] `test/u2-diner-screens/cart-view.test.ts` (7 tests): count and total, sold-out lines left out of the total, all lines sold out disables "Place order" with its hint, an empty cart, a restored cart with an item now sold out, stepper limits 1 and 20, removing the last line.
+- [x] `test/u2-diner-screens/place-order.test.ts` (8 tests): 201, a 200 replay, ITEM_SOLD_OUT naming the item and keeping the rest, TABLE_CLOSED, no answer, 500, another refusal with the server's sentence, the key kept for "Try again" and cleared after success.
+- [x] `test/u2-diner-screens/orders-view.test.ts` (7 tests): newest first, a live status change replaces one order, an unknown order is added, Cancelled has no button, cancel only while Pending, STATUS_CONFLICT wording, time ago.
+- [x] Run `npx vitest run test/u2-diner-screens` until every test passes.
 
 ### Step 5: Screens: implement (US1.1 to US2.2; BR1.x to BR4.x; contract C6)
 
-- [ ] `parts/`: `CategoryPills`, `MenuItemCard` (image left, name, description, price row with the "+ Add" pill at the far right: 32 px look, 44 px touch area), `CartSummaryBar`, `CartLine`, `QuantityStepper`, `PlaceOrderBar`, `OrderCard`, `StatusChip`, `Notice`, `EmptyState`, `PlacedPanel`.
-- [ ] `MenuScreen.tsx`: loads the menu at once and on every `stream.reload`; sticky frosted category pills that scroll smoothly to their heading and fill for the category on screen; the summary bar "View cart · N items · $x.xx" in the dock slot; the polite "<Item> added. N items in cart." announcement; "We couldn't load the menu" with "Try again".
-- [ ] `CartScreen.tsx`: the lines with steppers or "Remove", the sold-out lines, "Your cart is empty" with "Browse the menu", the Place order bar in the dock slot with "Placing…" and "Try again", the Order placed panel ("The kitchen has your order. Follow its status under My orders."), and the notices from Step 3.
-- [ ] `MyOrdersScreen.tsx`: the intro "Everything ordered at Table <n> this visit, newest first." or the reconnecting note "Showing the last status we received. It updates as soon as you're back online."; order cards with status chip, progress bar, lines and subtotal; "Cancel order" with "Cancelling…"; "No orders yet" with "Orders placed at Table <n> show up here, with their status."; a failed cancel reloads the list.
-- [ ] The three `.css` files: U1's tokens only; rounded cards with soft shadows, tabular prices, frosted bars, gentle transitions, all motion off under reduced motion; at most 480 px wide, no sideways scroll at 360 px.
-- [ ] `data-testid` on every interactive element.
+- [x] `parts/`: `CategoryPills`, `MenuItemCard` (image left, name, description, price row with the "+ Add" pill at the far right: 32 px look, 44 px touch area), `CartSummaryBar`, `CartLine`, `QuantityStepper`, `PlaceOrderBar`, `OrderCard`, `StatusChip`, `Notice`, `EmptyState`, `PlacedPanel`.
+- [x] `MenuScreen.tsx`: loads the menu at once and on every `stream.reload`; sticky frosted category pills that scroll smoothly to their heading and fill for the category on screen; the summary bar "View cart · N items · $x.xx" in the dock slot; the polite "<Item> added. N items in cart." announcement; "We couldn't load the menu" with "Try again".
+- [x] `CartScreen.tsx`: the lines with steppers or "Remove", the sold-out lines, "Your cart is empty" with "Browse the menu", the Place order bar in the dock slot with "Placing…" and "Try again", the Order placed panel ("The kitchen has your order. Follow its status under My orders."), and the notices from Step 3.
+- [x] `MyOrdersScreen.tsx`: the intro "Everything ordered at Table <n> this visit, newest first." or the reconnecting note "Showing the last status we received. It updates as soon as you're back online."; order cards with status chip, progress bar, lines and subtotal; "Cancel order" with "Cancelling…"; "No orders yet" with "Orders placed at Table <n> show up here, with their status."; a failed cancel reloads the list.
+- [x] The three `.css` files: U1's tokens only; rounded cards with soft shadows, tabular prices, frosted bars, gentle transitions, all motion off under reduced motion; at most 480 px wide, no sideways scroll at 360 px.
+- [x] `data-testid` on every interactive element.
 
 ### Step 6: Screens: write and run their browser tests
 
-- [ ] `e2e/u2-diner-screens/menu-cart.spec.ts`: the menu groups and pills; "+ Add" updates the card, the badge and the summary bar; a sold-out item (set through the staff API) shows "Sold out" live within 2 seconds; the stepper and the 20 limit; the cart kept across a reload; 360 px with no sideways scroll.
-- [ ] `e2e/u2-diner-screens/place-order.spec.ts`: placing shows "Order placed" with its number; an item sold out after it was added gives the "just sold out" notice and nothing placed; the stream down at placing (route aborted) gives "Your order wasn't placed" and "Try again" places it once.
-- [ ] `e2e/u2-diner-screens/my-orders.spec.ts`: a placed order shows Pending and moves to Preparing live within 2 seconds when staff move it; "Cancel order" cancels a Pending order; a cancel after the kitchen started gives "Order #<n> can't be cancelled".
-- [ ] `e2e/u2-diner-screens/mockup-match.spec.ts`: for each state of `menu.html`, `cart.html` and `my-orders.html`, set up the same state, check the mockup's headings, labels, buttons, messages and status words, and save the mockup and app screenshots side by side in `test-results/mockup-match/u2-diner-screens/`. The shell parts are U1's and are already matched; nothing on these screens belongs to a later Unit.
-- [ ] Run `npx playwright test e2e/u2-diner-screens` with `E2E_PORT=4100` and this worktree's `DB_FILE` until every test passes, and look at every screenshot pair.
+- [x] `e2e/u2-diner-screens/menu-cart.spec.ts`: the menu groups and pills; "+ Add" updates the card, the badge and the summary bar; a sold-out item (set through the staff API) shows "Sold out" live within 2 seconds; the stepper and the 20 limit; the cart kept across a reload; 360 px with no sideways scroll.
+- [x] `e2e/u2-diner-screens/place-order.spec.ts`: placing shows "Order placed" with its number; an item sold out after it was added gives the "just sold out" notice and nothing placed; the stream down at placing (route aborted) gives "Your order wasn't placed" and "Try again" places it once.
+- [x] `e2e/u2-diner-screens/my-orders.spec.ts`: a placed order shows Pending and moves to Preparing live within 2 seconds when staff move it; "Cancel order" cancels a Pending order; a cancel after the kitchen started gives "Order #<n> can't be cancelled".
+- [x] `e2e/u2-diner-screens/mockup-match.spec.ts`: for each state of `menu.html`, `cart.html` and `my-orders.html`, set up the same state, check the mockup's headings, labels, buttons, messages and status words, and save the mockup and app screenshots side by side in `test-results/mockup-match/u2-diner-screens/`. The shell parts are U1's and are already matched; nothing on these screens belongs to a later Unit.
+- [x] Run `npx playwright test e2e/u2-diner-screens` with `E2E_PORT=4100` and this worktree's `DB_FILE` until every test passes, and look at every screenshot pair.
 
 ### Step 7: Environment and build
 
-- [ ] No configuration changes. Run `npm run build` to confirm the screens compile, then `npx vitest run test/u2-diner-screens` and `npx playwright test e2e/u2-diner-screens` once more.
+- [x] No configuration changes. Run `npm run build` to confirm the screens compile, then `npx vitest run test/u2-diner-screens` and `npx playwright test e2e/u2-diner-screens` once more.
 
 ### Step 8: Documentation and traceability
 
-- [ ] Write `code-summary.md`: what was built, the test results, and "Bugs found by the tests and fixed" (each with its "regression: …" test).
-- [ ] Write `source-manifest.json` and `traceability.json` for this Unit.
+- [x] Write `code-summary.md`: what was built, the test results, and "Bugs found by the tests and fixed" (each with its "regression: …" test).
+- [x] Write `source-manifest.json` and `traceability.json` for this Unit.
 
 ## Story Traceability
 

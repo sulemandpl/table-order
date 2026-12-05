@@ -1,0 +1,16 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-diner-screens",
+  "version": 1,
+  "writes": [
+    { "path": "client/src/screens/diner/MenuScreen.tsx" },
+    { "path": "client/src/screens/diner/MenuScreen.css" },
+    { "path": "client/src/screens/diner/CartScreen.tsx" },
+    { "path": "client/src/screens/diner/CartScreen.css" },
+    { "path": "client/src/screens/diner/MyOrdersScreen.tsx" },
+    { "path": "client/src/screens/diner/MyOrdersScreen.css" },
+    { "path": "client/src/screens/diner/parts/" },
+    { "path": "test/u2-diner-screens/" },
+    { "path": "e2e/u2-diner-screens/" }
+  ]
+}

@@ -11,7 +11,7 @@
 - **State Version**: 8
 - **Active Agent**: aidlc-developer-agent
 - **Worktree Path**:
-- **Bolt Refs**:
+- **Bolt Refs**: [empty list]
 - **Practices Affirmed Timestamp**:
 
 ## Scope Configuration

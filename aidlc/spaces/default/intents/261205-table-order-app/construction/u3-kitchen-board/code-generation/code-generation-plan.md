@@ -101,52 +101,52 @@ The methodology is test-after: implement each layer, then write and run its test
 
 ### Step 1: Structure (all U3 stories)
 
-- [ ] Create `client/src/screens/staff/board/` and the test folders `test/u3-kitchen-board/` and `e2e/u3-kitchen-board/`.
-- [ ] Read U1's shell exports (`ShellContext.tsx`), the API client and the design tokens, and use them as they are.
+- [x] Create `client/src/screens/staff/board/` and the test folders `test/u3-kitchen-board/` and `e2e/u3-kitchen-board/`.
+- [x] Read U1's shell exports (`ShellContext.tsx`), the API client and the design tokens, and use them as they are.
 
 ### Step 2: Test runner (all U3 stories)
 
-- [ ] The runners are U1's (`vitest.config.ts`, `playwright.config.ts`). Confirm `npx vitest run test/u3-kitchen-board` and `npx playwright test e2e/u3-kitchen-board` start with `E2E_PORT=5100` and this worktree's own `DB_FILE`.
+- [x] The runners are U1's (`vitest.config.ts`, `playwright.config.ts`). Confirm `npx vitest run test/u3-kitchen-board` and `npx playwright test e2e/u3-kitchen-board` start with `E2E_PORT=5100` and this worktree's own `DB_FILE`.
 
 ### Step 3: Board logic: implement (US3.1 to US3.3; BR1.x, BR2.x, BR3.x)
 
-- [ ] `board/format.ts`: money as "$x.xx", time ago.
-- [ ] `board/boardState.ts`: build the 10 cards in table order from `GET /api/board`, tickets newest first by number; "★ New" and the card ring for every Pending order; each card's total and the "⏳ N Pending" / "🍳 N Preparing" counts; apply `order.placed`, `order.status_changed` and `order.cancelled` to exactly one ticket; `table.closed` empties the event's table to Free; an event naming an unknown order asks for a reload (BR1.1 to BR1.6).
-- [ ] `board/moves.ts`: the one forward move per status ("Start preparing →", "Mark completed ✓", none for Completed and Cancelled); turn every answer of `POST /api/orders/:number/status` into the next state: 200 → new status; STATUS_CONFLICT → `details.currentStatus` and the toast "Order #<n> was already moved", or "Order #<n> was cancelled by the diner" when it is Cancelled; anything else → the server's sentence and a reload (BR2.1 to BR2.4).
-- [ ] `board/availability.ts`: group the 12 items by category; a toggle's "Saving…" state; success sets "Available" or "⊘ Sold out"; failure puts the switch back with the server's sentence under the item; `item.availability_changed` sets one item (BR3.1 to BR3.3).
+- [x] `board/format.ts`: money as "$x.xx", time ago.
+- [x] `board/boardState.ts`: build the 10 cards in table order from `GET /api/board`, tickets newest first by number; "★ New" and the card ring for every Pending order; each card's total and the "⏳ N Pending" / "🍳 N Preparing" counts; apply `order.placed`, `order.status_changed` and `order.cancelled` to exactly one ticket; `table.closed` empties the event's table to Free; an event naming an unknown order asks for a reload (BR1.1 to BR1.6).
+- [x] `board/moves.ts`: the one forward move per status ("Start preparing →", "Mark completed ✓", none for Completed and Cancelled); turn every answer of `POST /api/orders/:number/status` into the next state: 200 → new status; STATUS_CONFLICT → `details.currentStatus` and the toast "Order #<n> was already moved", or "Order #<n> was cancelled by the diner" when it is Cancelled; anything else → the server's sentence and a reload (BR2.1 to BR2.4).
+- [x] `board/availability.ts`: group the 12 items by category; a toggle's "Saving…" state; success sets "Available" or "⊘ Sold out"; failure puts the switch back with the server's sentence under the item; `item.availability_changed` sets one item (BR3.1 to BR3.3).
 
 ### Step 4: Board logic: write and run its tests
 
-- [ ] `test/u3-kitchen-board/board-state.test.ts` (8 tests): 10 cards in order, Free tables, newest first, every Pending order New, counts, a live placement on a Free table, a live move removes New, `table.closed` by `tableId`, an unknown order asks for a reload.
-- [ ] `test/u3-kitchen-board/moves.test.ts` (7 tests): the forward move per status, 200, STATUS_CONFLICT "already moved", STATUS_CONFLICT on a cancelled order, another refusal reloads, no answer reloads, a name holding markup stays plain text.
-- [ ] `test/u3-kitchen-board/availability.test.ts` (6 tests): grouping, Saving…, success both ways, failure puts the switch back with the error, a live change, a second toggle while saving is ignored.
-- [ ] Run `npx vitest run test/u3-kitchen-board` until every test passes.
+- [x] `test/u3-kitchen-board/board-state.test.ts` (8 tests): 10 cards in order, Free tables, newest first, every Pending order New, counts, a live placement on a Free table, a live move removes New, `table.closed` by `tableId`, an unknown order asks for a reload.
+- [x] `test/u3-kitchen-board/moves.test.ts` (7 tests): the forward move per status, 200, STATUS_CONFLICT "already moved", STATUS_CONFLICT on a cancelled order, another refusal reloads, no answer reloads, a name holding markup stays plain text.
+- [x] `test/u3-kitchen-board/availability.test.ts` (6 tests): grouping, Saving…, success both ways, failure puts the switch back with the error, a live change, a second toggle while saving is ignored.
+- [x] Run `npx vitest run test/u3-kitchen-board` until every test passes.
 
 ### Step 5: Board: implement (US3.1 to US3.3; BR1.x to BR4.x; contract C6)
 
-- [ ] `board/`: `CountChips`, `TableCard`, `OrderTicket`, `AvailabilityPanel`, `AvailabilityRow`, `Toast`.
-- [ ] `KitchenBoardScreen.tsx`: loads the board at once and on every `stream.reload`; skeleton cards while loading; "We couldn't load the board" with "Try again"; the count chips and the "Menu availability" button in the header's actions slot; "Moving…" on a ticket while its request is out; the 6-second toast at the bottom right; the polite announcement "New order #<n> at Table <t>"; "Open bill" links to `/staff/tables/:id` (U4 builds that screen).
-- [ ] The 400 px panel beside the board, not dimming it; focus to its heading on open; Escape or ✕ closes it and returns focus to "Menu availability"; "We couldn't load the menu" with "Try again".
-- [ ] The `.css` file: U1's tokens only; rounded cards with soft shadows; the New ticket's soft terracotta glow (twice) and the card's 3 px ring; Cancelled grey and struck through; four cards per row at 1024 px with no sideways scroll; all motion off under reduced motion.
-- [ ] `data-testid` on every interactive element.
+- [x] `board/`: `CountChips`, `TableCard`, `OrderTicket`, `AvailabilityPanel`, `AvailabilityRow`, `Toast`.
+- [x] `KitchenBoardScreen.tsx`: loads the board at once and on every `stream.reload`; skeleton cards while loading; "We couldn't load the board" with "Try again"; the count chips and the "Menu availability" button in the header's actions slot; "Moving…" on a ticket while its request is out; the 6-second toast at the bottom right; the polite announcement "New order #<n> at Table <t>"; "Open bill" links to `/staff/tables/:id` (U4 builds that screen).
+- [x] The 400 px panel beside the board, not dimming it; focus to its heading on open; Escape or ✕ closes it and returns focus to "Menu availability"; "We couldn't load the menu" with "Try again".
+- [x] The `.css` file: U1's tokens only; rounded cards with soft shadows; the New ticket's soft terracotta glow (twice) and the card's 3 px ring; Cancelled grey and struck through; four cards per row at 1024 px with no sideways scroll; all motion off under reduced motion.
+- [x] `data-testid` on every interactive element.
 
 ### Step 6: Board: write and run its browser tests
 
-- [ ] `e2e/u3-kitchen-board/board.spec.ts`: 10 cards with Free tables; an order placed from a diner page appears highlighted within 2 seconds; the counts; 1024 px with four cards per row and no sideways scroll.
-- [ ] `e2e/u3-kitchen-board/moves.spec.ts`: Pending to Preparing to Completed; two boards racing on one order, the loser sees "Order #<n> was already moved"; a diner's cancel shows on the board live.
-- [ ] `e2e/u3-kitchen-board/availability.spec.ts`: marking an item sold out shows "⊘ Sold out" and reaches an open diner menu within 2 seconds; marking it available again.
-- [ ] `e2e/u3-kitchen-board/reconnect.spec.ts`: the stream dropped and restored catches up a move made in between.
-- [ ] `e2e/u3-kitchen-board/mockup-match.spec.ts`: for each state of `kitchen-board.html` (the board with New, Preparing, Completed and Cancelled tickets, the panel, the toast), set up the same state, check the mockup's headings, labels, buttons, messages and status words, and save the mockup and app screenshots side by side in `test-results/mockup-match/u3-kitchen-board/`. The Table bill behind "Open bill" is U4's and is left out.
-- [ ] Run `npx playwright test e2e/u3-kitchen-board` with `E2E_PORT=5100` and this worktree's `DB_FILE` until every test passes, and look at every screenshot pair.
+- [x] `e2e/u3-kitchen-board/board.spec.ts`: 10 cards with Free tables; an order placed from a diner page appears highlighted within 2 seconds; the counts; 1024 px with four cards per row and no sideways scroll.
+- [x] `e2e/u3-kitchen-board/moves.spec.ts`: Pending to Preparing to Completed; two boards racing on one order, the loser sees "Order #<n> was already moved"; a diner's cancel shows on the board live.
+- [x] `e2e/u3-kitchen-board/availability.spec.ts`: marking an item sold out shows "⊘ Sold out" and reaches an open diner menu within 2 seconds; marking it available again.
+- [x] `e2e/u3-kitchen-board/reconnect.spec.ts`: the stream dropped and restored catches up a move made in between.
+- [x] `e2e/u3-kitchen-board/mockup-match.spec.ts`: for each state of `kitchen-board.html` (the board with New, Preparing, Completed and Cancelled tickets, the panel, the toast), set up the same state, check the mockup's headings, labels, buttons, messages and status words, and save the mockup and app screenshots side by side in `test-results/mockup-match/u3-kitchen-board/`. The Table bill behind "Open bill" is U4's and is left out.
+- [x] Run `npx playwright test e2e/u3-kitchen-board` with `E2E_PORT=5100` and this worktree's `DB_FILE` until every test passes, and look at every screenshot pair.
 
 ### Step 7: Environment and build
 
-- [ ] No configuration changes. Run `npm run build` to confirm the board compiles, then `npx vitest run test/u3-kitchen-board` and `npx playwright test e2e/u3-kitchen-board` once more.
+- [x] No configuration changes. Run `npm run build` to confirm the board compiles, then `npx vitest run test/u3-kitchen-board` and `npx playwright test e2e/u3-kitchen-board` once more.
 
 ### Step 8: Documentation and traceability
 
-- [ ] Write `code-summary.md`: what was built, the test results, and "Bugs found by the tests and fixed" (each with its "regression: …" test).
-- [ ] Write `source-manifest.json` and `traceability.json` for this Unit.
+- [x] Write `code-summary.md`: what was built, the test results, and "Bugs found by the tests and fixed" (each with its "regression: …" test).
+- [x] Write `source-manifest.json` and `traceability.json` for this Unit.
 
 ## Story Traceability
 

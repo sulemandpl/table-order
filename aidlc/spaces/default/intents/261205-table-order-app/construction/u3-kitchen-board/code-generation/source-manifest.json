@@ -1,0 +1,12 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-kitchen-board",
+  "version": 1,
+  "writes": [
+    { "path": "client/src/screens/staff/KitchenBoardScreen.tsx" },
+    { "path": "client/src/screens/staff/KitchenBoardScreen.css" },
+    { "path": "client/src/screens/staff/board/" },
+    { "path": "test/u3-kitchen-board/" },
+    { "path": "e2e/u3-kitchen-board/" }
+  ]
+}
