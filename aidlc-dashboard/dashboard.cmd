@@ -4,7 +4,6 @@ rem It lives in the project's aidlc-dashboard\ folder; the project is the folder
 rem Usage: aidlc-dashboard\dashboard.cmd [--port 8787]
 rem        aidlc-dashboard\dashboard.cmd --check   (the Delivery self-check: prints it and exits 0 or 1)
 rem        aidlc-dashboard\dashboard.cmd --profile (why the dashboard is slow: prints the slowest steps)
-rem        aidlc-dashboard\dashboard.cmd --find-master (workshop: can this laptop reach the master dashboard?)
 setlocal
 set "HERE=%~dp0"
 set "PY="
@@ -14,7 +13,7 @@ if not defined PY (
   echo Python 3 is needed: install it from https://www.python.org/downloads/
   exit /b 1
 )
-echo %* | findstr /c:"--check" /c:"--profile" /c:"--find-master" >nul && (
+echo %* | findstr /c:"--check" /c:"--profile" >nul && (
   %PY% -I "%HERE%server.py" "%HERE%.." %*
   exit /b %errorlevel%
 )

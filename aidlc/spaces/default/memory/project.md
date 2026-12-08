@@ -15,31 +15,43 @@
 <!-- This monorepo requires package-scoped branch names and a package owner -->
 <!-- review in addition to the team's normal merge policy. -->
 
-These rules were set by the workshop team during the 2026-10-30 dry run, and tightened on 2026-11-02 so the whole run fits in 5 hours. On 2026-11-24 the facilitator added manual test cases for the second workshop (see Testing Posture).
+These rules were set by the workshop team during the 2026-10-30 dry run, and tightened on 2026-11-02 so the whole run fits in 5 hours. On 2026-11-05 the facilitator added the rules for the follow-up exercise, and on 2026-11-24 manual test cases (see Testing Posture).
+
+**Which rules apply to which piece of work**
+
+This project holds two pieces of work:
+- **v1, the workshop run:** the piece of work built from `ideas/table-order/IDEA.md`.
+- **v2, the follow-up exercise:** the piece of work built from `ideas/table-order-v2/IDEA.md`.
+
+A rule marked **(v1 only)** applies only to v1, and a rule marked **(v2 only)** only to v2. Every other rule applies to both.
 
 **Questions to the team**
-- **Every team gets the same questions.** (Added by the workshop team on 2026-11-04.)
+- **Every team gets the same questions (v1 only).** (Added by the workshop team on 2026-11-04.)
   - At each stage the AI asks exactly the questions in `ideas/table-order/QUESTIONS.md` for that stage, in that order, with the same wording and the same lettered options, the recommended one first.
   - It writes them into the stage's question file as they are, and asks no questions of its own. The one exception is a single follow-up when an answer is unclear or contradicts an earlier one.
   - Where a stage lists no questions, it asks none.
   - Where a scripted question assumes something a team's earlier answers changed, the AI still asks it as written and adds one sentence saying what it assumes.
   - At each decision point it expects the reply the script names.
+- **Each team chooses its own work (v2 only).**
+  - There is no question script. `ideas/table-order/QUESTIONS.md` belongs to v1 and is never used in v2.
+  - The AI writes its own questions from the v2 brief and the team's earlier answers, within the v2 limits below.
+  - Intent Capture opens with which features and which X-factor the team picks. Scope Definition confirms that list, and asks whether the team wants to change any v1 screen or behaviour (see "Protecting v1").
 - Every question offers lettered options.
 - The recommended option comes first and is marked "(Recommended)".
 - Each Code Generation plan-approval question is asked on its own, never bundled with another question, because AI-DLC only records a plan approval given as a reply to that question alone.
 - The run stays at Standard depth (full documents and tests), but asks only the questions whose answer changes what gets built. Most per stage:
 
-  | Stage | Most questions |
-  |---|---|
-  | 1.1 Intent Capture | 6 |
-  | 1.4 Scope Definition | 5 |
-  | 2.3 Requirements Analysis | 5: the brief's open questions come first |
-  | 2.4 User Stories | 2 |
-  | 2.5 Refined Mockups | 3 |
-  | 2.6 Domain Design | 2 |
-  | 2.7 Units Generation, 2.8 Contract Design, 2.9 Delivery Planning | 1 each |
-  | 3.1 Functional Design | 1 per Unit, only for a gap the earlier answers leave open |
-  | 3.5 Code Generation, 3.6 Build and Test | none besides the plan approval and the sign-off |
+  | Stage | Most questions, v1 | Most questions, v2 |
+  |---|---|---|
+  | 1.1 Intent Capture | 6 | 6 |
+  | 1.4 Scope Definition | 5 | 5 |
+  | 2.3 Requirements Analysis | 5: the brief's open questions come first | 6: the brief's open questions come first |
+  | 2.4 User Stories | 2 | 3 |
+  | 2.5 Refined Mockups | 3 | 4 |
+  | 2.6 Domain Design | 2 | 2 |
+  | 2.7 Units Generation, 2.8 Contract Design, 2.9 Delivery Planning | 1 each | 2 each |
+  | 3.1 Functional Design | 1 per Unit, only for a gap the earlier answers leave open | 2 per Unit, only for a gap the earlier answers leave open |
+  | 3.5 Code Generation, 3.6 Build and Test | none besides the plan approval and the sign-off | none besides the plan approval and the sign-off |
 
 - Anything the brief or an earlier answer already settles is never asked.
 - For every other open point, the AI chooses the recommended option itself and lists it under Assumptions & Open Questions, so the team accepts the list in one reply or turns an item back into a question.
@@ -59,7 +71,15 @@ These rules were set by the workshop team during the 2026-10-30 dry run, and tig
   - Each bug gets its own regression test named "regression: …". The test is checked to fail without the fix.
   - The Unit's `code-summary.md` lists them under "Bugs found by the tests and fixed".
 
-**Construction: Bolt 1 alone, then Bolts 2 and 3 in parallel, then Bolt 4 alone**
+**Protecting v1 (v2 only)**
+- v1 stays exactly as it was signed off until the team chooses to change it. A v1 screen, behaviour, API, data field or test changes only when the team picked that change in a Scope Definition question.
+- The scope document lists every chosen change under "Changes to v1": the screen or behaviour, what changes, and why. Anything not on that list is left alone.
+- v1's records (its own folder under `aidlc/spaces/default/intents/`, with its documents, mockups and question files) are never edited. v2 writes everything into its own record. Where v2 changes a v1 screen, it makes a new mockup in its own record, and the v1 mockup stays as it was.
+- v1's tests stay in the suite and keep passing. A v1 test is changed only when a chosen change makes it out of date. The change is listed in that Unit's `code-summary.md` under "v1 tests changed", with the reason.
+- Database changes only add: new tables or new columns with defaults. v1 data is migrated, never wiped, and v1's seed data still loads.
+- Reverse Engineering reads the v1 code before Requirements Analysis, so the plans build on what is there.
+
+**Construction: Bolt 1 alone, then Bolts 2 and 3 in parallel, then Bolt 4 alone (v1 only)**
 
 Updated by the workshop team on 2026-11-03.
 - The app is split into exactly **4 Units**, built as exactly **4 Bolts**, one Bolt per Unit. Units Generation and Delivery Planning keep to this split, never more and never fewer:
@@ -78,6 +98,15 @@ Updated by the workshop team on 2026-11-03.
   - When AI-DLC asks how to continue after Bolt 1, the team's choice is "Review each checkpoint", so the team signs off the parallel Bolts together.
 - If the parallel build fails, the team says "build them one at a time instead"; the approved plans are kept.
 
+**Construction: the team plans the Units and Bolts (v2 only)**
+- v1's Units (U1 to U4) and Bolts (1 to 4) are done and are never planned again. v2's Units are numbered from U5, with one Bolt per Unit and the same number: Bolt 5 builds U5, and so on.
+- How many Units v2 has, and which Bolts are built in sequence and which in parallel, is the team's decision. Units Generation proposes a split with its dependency edges, and Delivery Planning proposes a build order. Each offers the team the options with the recommended one first, and the team chooses.
+- The recommended plan uses AI-DLC efficiently: a Unit that others need (for example, shared database changes, API routes, live events or a design system) is built first and on its own; Units that don't depend on each other are built in parallel, each in its own git worktree; a Unit that needs several others waits for them to merge.
+- Units built in parallel use only v1 and Units already built, never each other.
+- At the Delivery Planning gate the team states the build order in its own words. When any Bolts run in parallel, the AI runs `aidlc engine state set-construction-iteration stage-major` and `aidlc engine state set-construction-execution swarm`; when every Bolt runs in sequence, it leaves Construction one Unit at a time.
+- `bolt-plan.md` opens with the same table as v1, one row per Bolt: `| <Bolt number> | <name> | U<n> \`<unit-directory>\` | … |`. v2's Bolts have no Code Generation timebox (removed by the team on 2026-11-05), so the rows carry no "<N> min" and the dashboard shows no Bolt timer.
+- Everything else works as in v1: a commit before parallel Bolts start, Functional Design for every Unit of a parallel batch before one grouped code-plan approval, the checkpoint routine in the main folder after the merge, "Review each checkpoint" after the first Bolt, and "build them one at a time instead" if the parallel build fails.
+
 **Screen design (Refined Mockups and every Unit that builds a screen)**
 
 Added by the workshop team on 2026-11-03.
@@ -94,6 +123,10 @@ Added by the workshop team on 2026-11-03.
   - All motion stops when the device asks for reduced motion.
   - The mockups are never plain wireframes.
 - **The built app** matches these mockups, bottom tab bar and category pills included.
+- **In v2:**
+  - New screens follow these rules and v1's look, unless the team chose a design change.
+  - A design change is made once, as a design system in the first v2 Unit that builds screens (colours, type scale, spacing, radius, shadows, components), and every changed screen uses it. Screens the team did not choose to change keep v1's look.
+  - The bottom tab bar, the sticky category pills, the 44 px touch areas, reduced motion and keyboard access stay, whatever the design change.
 
 ## Walking Skeleton
 
@@ -104,6 +137,7 @@ Added by the workshop team on 2026-11-03.
 - The walking skeleton (Unit 1) carries everything the other Units share: the data model, the order API, the live event stream, and the app shell with its navigation.
 - Every other Unit's code depends only on the walking skeleton, never on another Unit, so each can be built in parallel after it. The order the team chose for building them (Bolts 2 and 3 together, then Bolt 4) is written as build-order edges in the edge block.
 - Where two Units would need each other, Units Generation moves the shared part into the skeleton or pins it down in Contract Design.
+- In v2, the finished v1 app is the base every Unit builds on. When the team plans a shared foundation Unit first, it is v2's walking skeleton, and the Units after it depend only on v1 and that foundation.
 - The skeleton's server must work from any folder, because parallel Bolts are built in worktrees under `.aidlc/worktrees/`, a dot-folder. Express refuses `res.sendFile` with an absolute path that passes through a dot-folder, so the screen routes serve the page with `res.sendFile('index.html', { root: distDir })`, never `res.sendFile(<absolute path>)`. (Added by the workshop team on 2026-11-03, after every page route failed in the parallel Bolts' worktrees.)
 
 ## Testing Posture
@@ -129,6 +163,7 @@ These notes add to the methodology the framework sets; they don't change it.
   - `E2E_PORT`, default 3100: the browser tests. Specs that need their own server use `E2E_PORT` + 100 and + 200 (3200 and 3300 by default).
   - `DB_FILE`: the database file.
   - Each parallel Bolt runs its tests with its own `E2E_PORT`: 4100, 5100, 6100 and 7100, in batch order. It also uses its own `DB_FILE` inside its worktree.
+- **In v2,** the verification command runs v1's tests and v2's together, so every Bolt also proves v1 still works.
 - **A flaky test** is fixed in the test code; a threshold is never lowered.
 - **Manual test cases (written at User Stories, run at each Unit's sign-off).** (Added by the facilitator on 2026-11-24.)
   - **How many:** every story gets 1 manual test case, and a second one only for an error or edge case that matters to the user. Never more than 2 per story.
