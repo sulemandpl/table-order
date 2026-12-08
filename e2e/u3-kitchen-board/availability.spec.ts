@@ -163,6 +163,9 @@ test.describe('U3 menu availability', () => {
     await page.getByTestId('menu-availability-button').focus();
     await page.keyboard.press('Enter');
     await expect(page.getByTestId('availability-heading')).toBeFocused();
+    // Wait for the menu to land, so the switches exist before tabbing to them
+    // (in the full run the Tab could come before the panel's menu load finished).
+    await expect(page.getByTestId('avail-switch-tomato-bruschetta')).toBeVisible();
     await page.keyboard.press('Tab'); // ✕
     await expect(page.getByTestId('availability-close')).toBeFocused();
     await page.keyboard.press('Tab'); // first switch

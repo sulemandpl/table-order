@@ -5,6 +5,25 @@ import { defineConfig, devices } from '@playwright/test';
 const e2ePort = Number(process.env.E2E_PORT ?? '3100');
 const e2eDbFile = process.env.E2E_DB_FILE ?? 'test-results/e2e-db/table-order.db';
 
+const BROWSERS = {
+  chromium: { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+  chrome: { name: 'chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
+  webkit: { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+} as const;
+
+/** The browser projects named in a comma-separated list; an unknown name fails at once rather than being skipped. */
+function browserProjects(list: string) {
+  return list
+    .split(',')
+    .map((name) => name.trim())
+    .filter(Boolean)
+    .map((name) => {
+      const project = BROWSERS[name as keyof typeof BROWSERS];
+      if (!project) throw new Error(`E2E_BROWSERS: unknown browser "${name}" (use chromium, chrome or webkit)`);
+      return project;
+    });
+}
+
 export default defineConfig({
   testDir: 'e2e',
   outputDir: 'test-results/playwright-artifacts',
@@ -17,10 +36,10 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${e2ePort}`,
     trace: 'retain-on-failure',
   },
-  projects: [
-    // Chromium only in U1. Chrome and WebKit are added at Build and Test; Firefox is never installed.
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-  ],
+  // Chromium runs by default (`npm run test:e2e`). Build and Test also checks the installed Google Chrome and
+  // WebKit (Safari's engine): set E2E_BROWSERS, for example E2E_BROWSERS=chromium,chrome,webkit.
+  // Firefox is never installed or tested (project rules).
+  projects: browserProjects(process.env.E2E_BROWSERS ?? 'chromium'),
   webServer: {
     command: 'node scripts/e2e-server.mjs',
     url: `http://127.0.0.1:${e2ePort}/api/tables`,

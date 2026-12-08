@@ -45,7 +45,10 @@ test.describe('U2 Menu and Cart', () => {
   test('"+ Add" updates the card, the Cart badge and the "View cart" bar, and is announced', async ({ page }) => {
     await page.goto('/table/1');
     await expect(page.getByTestId('cart-summary')).toHaveCount(0);
-    await page.getByTestId('add-crispy-calamari').click();
+    // The first add is a key press, so the focus check below means the same in every browser:
+    // WebKit (Safari) never focuses a button on a mouse click, while Chromium does.
+    await page.getByTestId('add-crispy-calamari').focus();
+    await page.keyboard.press('Enter');
     await expect(page.getByTestId('in-cart-crispy-calamari')).toHaveText('✓ 1 in cart');
     await expect(page.getByTestId('cart-count')).toContainText('1');
     await expect(page.getByTestId('cart-summary-meta')).toHaveText('1 item · $8.00');
