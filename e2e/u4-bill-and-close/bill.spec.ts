@@ -28,7 +28,8 @@ test.describe('Table bill', () => {
 
     const firstCard = page.getByTestId(`bill-order-${first.number}`);
     await expect(firstCard.getByRole('heading')).toHaveText(`Order #${first.number}`);
-    await expect(firstCard.getByRole('row')).toHaveText([/Item\s*Qty\s*Price\s*Amount/, /Chicken Burger\s*1\s*\$13\.50\s*\$13\.50/, /Sparkling Water\s*1\s*\$3\.00\s*\$3\.00/, /Subtotal\s*\$16\.50/]);
+    // v2 (U5, BR3.2, F4): lines placed without choices get each dish's default options, shown under the name
+    await expect(firstCard.getByRole('row')).toHaveText([/Item\s*Qty\s*Price\s*Amount/, /Chicken Burger\s*Mild\s*1\s*\$13\.50\s*\$13\.50/, /Sparkling Water\s*Small\s*1\s*\$3\.00\s*\$3\.00/, /Subtotal\s*\$16\.50/]);
     await expect(page.getByTestId(`bill-order-subtotal-${second.number}`)).toHaveText('$11.00');
     await expect(page.getByTestId(`bill-order-${dropped.number}`)).toHaveCount(0);
     await expect(page.getByTestId('bill-total')).toHaveText('$27.50');

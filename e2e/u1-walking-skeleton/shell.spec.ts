@@ -17,7 +17,8 @@ test.describe('U1 shells', () => {
   test('a diner table shows the header, the screen and the bottom tab bar with the cart count', async ({ page }) => {
     await page.goto('/table/5');
     await expect(page.getByTestId('screen-title')).toHaveText('Menu');
-    await expect(page.getByTestId('table-badge')).toHaveText('🪑Table 5');
+    // v2 (U5, C1): the restyled diner header shows 🍽 beside the table name
+    await expect(page.getByTestId('table-badge')).toHaveText('🍽Table 5');
     await expect(page.getByTestId('screen-menu')).toBeVisible();
     await expect(page.getByTestId('tab-menu')).toHaveAttribute('aria-current', 'page');
     await expect(page.getByTestId('cart-count')).toHaveCount(0);

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Lemon Cheesecake">
+  <ellipse cx="60" cy="94" rx="46" ry="8" fill="#e9cdb8"/>
+  <path d="M22 82L60 40l40 42z" fill="#fff4d6"/>
+  <path d="M22 82l38-42 8 8-30 34z" fill="#fbe6a9" opacity=".7"/>
+  <path d="M60 40l40 42h-6L60 46z" fill="#f2d474"/>
+  <path d="M20 82h82v8c0 2-2 4-4 4H24c-2 0-4-2-4-4z" fill="#c98f45"/>
+  <path d="M24 80l36-40 40 40" fill="none" stroke="#f1cf3e" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="64" cy="52" r="7" fill="#f6dc4e"/><circle cx="64" cy="52" r="4.5" fill="#fbe98a"/>
+  <path d="M64 47.5v9M59.5 52h9" stroke="#f1cf3e" stroke-width="1"/>
+</svg>

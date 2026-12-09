@@ -1,4 +1,5 @@
 // LiveEvent storage: written in the change's transaction, kept for one hour (BR4.1, BR4.4, BR4.5).
+// v2 (U5): a staff-only flag (data step live-updates:1), left out of diner catch-up (C13; BR9.1).
 import type { Database, Tx } from '../../db.ts';
 import type { LiveEvent, LiveEventType } from '../../context.ts';
 
@@ -39,19 +40,28 @@ function toEvent(row: EventRow): LiveEvent {
   };
 }
 
+/** live-updates:1 (BR9.1): the staff-only flag, default 0, so every v1 event stays visible to diners. */
+export function liveUpdatesStep1(tx: Tx): void {
+  const columns = tx.all<{ name: string }>("SELECT name FROM pragma_table_info('events')");
+  if (!columns.some((column) => column.name === 'staff_only')) {
+    tx.run('ALTER TABLE events ADD COLUMN staff_only INTEGER NOT NULL DEFAULT 0 CHECK (staff_only IN (0, 1))');
+  }
+}
+
 export function insertEvent(
   tx: Tx,
   streamId: string,
-  event: { type: LiveEventType; tableId: number | null; data: Record<string, unknown> },
+  event: { type: LiveEventType; tableId: number | null; data: Record<string, unknown>; staffOnly?: boolean },
 ): LiveEvent {
   const at = new Date().toISOString();
   const { lastInsertRowid } = tx.run(
-    'INSERT INTO events (stream_id, type, table_id, payload, created_at) VALUES (?, ?, ?, ?, ?)',
+    'INSERT INTO events (stream_id, type, table_id, payload, created_at, staff_only) VALUES (?, ?, ?, ?, ?, ?)',
     streamId,
     event.type,
     event.tableId,
     JSON.stringify(event.data),
     at,
+    event.staffOnly ? 1 : 0,
   );
   return { sequence: lastInsertRowid, streamId, type: event.type, tableId: event.tableId, at, data: event.data };
 }
@@ -67,12 +77,14 @@ export function oldestKeptSequence(tx: Tx): number | null {
   return row?.oldest ?? null;
 }
 
+/** Catch-up (BR9.1): a staff stream (tableId null) gets every event; a diner stream its table's and the no-table ones, never staff-only. */
 export function eventsAfter(tx: Tx, after: number, tableId: number | null): LiveEvent[] {
+  const columns = 'sequence, stream_id, type, table_id, payload, created_at';
   const rows =
     tableId === null
-      ? tx.all<EventRow>('SELECT * FROM events WHERE sequence > ? ORDER BY sequence', after)
+      ? tx.all<EventRow>(`SELECT ${columns} FROM events WHERE sequence > ? ORDER BY sequence`, after)
       : tx.all<EventRow>(
-          'SELECT * FROM events WHERE sequence > ? AND (table_id = ? OR table_id IS NULL) ORDER BY sequence',
+          `SELECT ${columns} FROM events WHERE sequence > ? AND (table_id = ? OR table_id IS NULL) AND staff_only = 0 ORDER BY sequence`,
           after,
           tableId,
         );

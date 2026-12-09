@@ -7,7 +7,21 @@ export const LIVE_EVENT_TYPES = [
   'order.cancelled',
   'item.availability_changed',
   'table.closed',
+  // v2 (C13): every name registered here by U5, so a screen built before its publisher drops nothing.
+  'special.launched',
+  'special.portions_changed',
+  'special.ended',
+  'order.line_swapped',
+  'order.line_removed',
+  'call.opened',
+  'call.done',
+  'recovery.offered',
+  'recovery.settled',
+  'ratings.saved',
 ] as const;
+
+/** C13: sent only on a staff stream the server is closing because its sign-in ended; not stored, no sequence. */
+export const SIGNED_OUT_EVENT = 'staff.signed_out';
 
 export const RETRY_MS = 1000;
 
@@ -27,7 +41,11 @@ export interface StreamReload {
   reason: 'first-connect' | 'too-old' | 'stream-changed' | string;
 }
 
-export type LiveMessage = LiveEnvelope | StreamReload;
+export interface StaffSignedOut {
+  type: 'staff.signed_out';
+}
+
+export type LiveMessage = LiveEnvelope | StreamReload | StaffSignedOut;
 
 export interface LiveStatus {
   /** The stream is open and stream.hello arrived. */
@@ -53,6 +71,8 @@ export interface LiveClientOptions {
   createEventSource?: (url: string) => EventSourceLike;
   retryMs?: number;
   baseUrl?: string;
+  /** v2 (BR1.8): told each time the stream fails, before the retry; the staff shell asks whether it is signed in. */
+  onFailure?: () => void;
 }
 
 export function streamUrl(target: LiveTarget, after: number | null, streamId: string | null, baseUrl = ''): string {
@@ -115,11 +135,20 @@ export class LiveClient {
     for (const type of LIVE_EVENT_TYPES) {
       source.addEventListener(type, (event) => this.onLiveEvent(source, event.data));
     }
+    source.addEventListener(SIGNED_OUT_EVENT, () => {
+      if (source !== this.source) return;
+      this.options.onEvent({ type: SIGNED_OUT_EVENT });
+    });
     source.onerror = () => {
       if (source !== this.source) return;
       source.close();
       this.source = null;
       this.setStatus({ connected: false, reconnecting: true });
+      try {
+        this.options.onFailure?.();
+      } catch (error) {
+        console.error('A stream failure listener failed:', error);
+      }
       this.scheduleRetry();
     };
   }

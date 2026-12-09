@@ -1,0 +1,51 @@
+/* Table Order v2 (U5): staff additions from the approved mockup's staff-additions.css (BR5.1). Uses only v1's staff
+   tokens (tokens.css): the staff tab bar and Sign out, the PIN screen, and ticket lines with options and removed
+   lines. Later Units add their own parts (timers, calls, specials, sales, ratings) in their own files. */
+
+/* Staff navigation: a second row of the v1 sticky header */
+.s-header.with-nav { flex-wrap: wrap; row-gap: 10px; padding-bottom: 10px; }
+.s-header.with-nav .nav-row { flex-basis: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.s-nav { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface-2); }
+.s-nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; transition: background .2s var(--ease), color .2s var(--ease); }
+.s-nav a:hover { color: var(--text); }
+.s-nav a[aria-current="page"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1); }
+.s-nav a:focus-visible, .signout:focus-visible, .key:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.signout { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.signout:hover { background: var(--surface-2); }
+
+/* Ticket lines with options (BR3.8) and removed lines (BR3.11) */
+.tick .top { flex-wrap: wrap; row-gap: 4px; }
+.tick li.l2 { display: flex; flex-direction: column; padding: 6px 0; border-top: 1px dashed #ece5db; }
+.tick li.l2:first-child { border-top: 0; }
+.tick li .opts { font-size: 12px; color: var(--muted); padding-left: 20px; }
+.tick li .marks { order: 3; display: flex; gap: 8px; margin: 8px 0 2px 20px; }
+.tick li.removed, .bill-order tr.removed td { text-decoration: line-through; color: var(--muted); }
+.bill-order td .opts { font-size: 12px; color: var(--muted); }
+
+/* PIN screen (BR1.5, BR1.8) */
+.pin-page { min-height: 100vh; display: grid; place-items: center; padding: 32px; background: radial-gradient(1200px 600px at 50% -10%, #f8e9e1 0%, var(--bg) 60%); }
+.pin-card { width: 380px; max-width: 100%; background: var(--surface); border-radius: 28px; box-shadow: var(--shadow-2); padding: 32px 32px 28px; text-align: center; }
+.pin-card .lock { width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 50%; background: var(--accent-soft); display: grid; place-items: center; font-size: 28px; }
+.pin-card h1 { font-size: 24px; margin: 0 0 6px; }
+.pin-card p.lead { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+.dots { display: flex; justify-content: center; gap: 12px; margin: 0 0 8px; }
+.dots span { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #cfc5b8; }
+.dots span.on { background: var(--text); border-color: var(--text); }
+.dots.shake { animation: pin-shake .35s var(--ease); }
+@keyframes pin-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.pin-msg { min-height: 22px; font-size: 14px; font-weight: 600; margin: 0 0 12px; }
+.pin-msg.err { color: var(--danger); }
+.pin-msg.wait { color: var(--pending); }
+.keypad { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px; justify-content: center; margin-bottom: 16px; }
+.key { width: 72px; height: 56px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 22px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; transition: background .15s var(--ease), transform .1s var(--ease); }
+.key:hover { background: var(--surface-2); }
+.key:active { transform: scale(.96); }
+.key.ghost { border: 0; background: transparent; font-size: 14px; color: var(--muted); }
+.key[disabled] { color: #c2b8ab; background: var(--surface-2); cursor: not-allowed; }
+.pin-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+/* The PIN field itself is hidden; keyboard focus on it shows on the dots. */
+.pin-card:has(.pin-input:focus-visible) .dots { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .s-nav a, .key, .dots.shake { transition: none !important; animation: none !important; }
+}

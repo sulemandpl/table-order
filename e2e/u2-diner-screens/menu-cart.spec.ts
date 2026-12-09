@@ -56,15 +56,16 @@ test.describe('U2 Menu and Cart', () => {
     await expect(page.getByTestId('add-crispy-calamari')).toBeFocused();
 
     await page.getByTestId('add-crispy-calamari').click();
-    await page.getByTestId('add-fresh-lemonade').click();
+    // v2 (U5, BR3.4): Fresh Lemonade now has options and opens the options sheet, so a dish without options is used
+    await page.getByTestId('add-vanilla-ice-cream').click();
     await expect(page.getByTestId('in-cart-crispy-calamari')).toHaveText('✓ 2 in cart');
-    await expect(page.getByTestId('cart-summary-meta')).toHaveText('3 items · $20.00');
+    await expect(page.getByTestId('cart-summary-meta')).toHaveText('3 items · $20.50');
     await expect(page.getByTestId('cart-count')).toContainText('3');
 
     await page.getByTestId('view-cart').click();
     await expect(page).toHaveURL(/\/table\/1\/cart$/);
     await expect(page.getByTestId('qty-crispy-calamari')).toHaveText('2');
-    await expect(page.getByTestId('cart-total')).toHaveText('$20.00');
+    await expect(page.getByTestId('cart-total')).toHaveText('$20.50');
   });
 
   test('an item marked sold out by staff shows "Sold out" on an open menu within 2 seconds, and comes back', async ({ page, request }) => {
@@ -86,44 +87,47 @@ test.describe('U2 Menu and Cart', () => {
     await expect(page.getByTestId('add-garden-soup')).toBeEnabled();
   });
 
+  // v2 (U5, BR3.4, BR3.5): a dish with options (Fresh Lemonade) keeps "+ Add" on at 20, because it opens the options
+  // sheet for a new line; the "off at 20" check now uses dishes without options (Vanilla Ice Cream, Garden Soup).
   test('the stepper changes the line and the total at once, stops at 20 and removes the line at 1', async ({ page }) => {
     await page.goto('/table/2');
-    await seedCart(page, 2, [['fresh-lemonade', 19], ['iced-coffee', 1]]);
+    await seedCart(page, 2, [['vanilla-ice-cream', 19], ['garden-soup', 1]]);
     await page.goto('/table/2/cart');
-    await expect(page.getByTestId('cart-total')).toHaveText('$80.50');
+    await expect(page.getByTestId('cart-total')).toHaveText('$91.00');
     await expect(page.getByTestId('cart-items')).toHaveText('· 20 items');
 
-    await page.getByTestId('plus-fresh-lemonade').click();
-    await expect(page.getByTestId('qty-fresh-lemonade')).toHaveText('20');
-    await expect(page.getByTestId('line-total-fresh-lemonade')).toHaveText('$80.00');
-    await expect(page.getByTestId('cart-total')).toHaveText('$84.50');
-    await expect(page.getByTestId('plus-fresh-lemonade')).toBeDisabled();
-    await expect(page.getByTestId('line-fresh-lemonade')).toContainText('20 is the most per item');
+    await page.getByTestId('plus-vanilla-ice-cream').click();
+    await expect(page.getByTestId('qty-vanilla-ice-cream')).toHaveText('20');
+    await expect(page.getByTestId('line-total-vanilla-ice-cream')).toHaveText('$90.00');
+    await expect(page.getByTestId('cart-total')).toHaveText('$95.50');
+    await expect(page.getByTestId('plus-vanilla-ice-cream')).toBeDisabled();
+    await expect(page.getByTestId('line-vanilla-ice-cream')).toContainText('20 is the most per item');
 
     // the menu agrees: "+ Add" is off at 20
     await page.getByTestId('tab-menu').click();
-    await expect(page.getByTestId('add-fresh-lemonade')).toBeDisabled();
-    await expect(page.getByTestId('in-cart-fresh-lemonade')).toHaveText('20 in cart, the most per item');
+    await expect(page.getByTestId('add-vanilla-ice-cream')).toBeDisabled();
+    await expect(page.getByTestId('in-cart-vanilla-ice-cream')).toHaveText('20 in cart, the most per item');
     await page.getByTestId('view-cart').click();
 
-    await page.getByTestId('minus-iced-coffee').click();
-    await expect(page.getByTestId('line-iced-coffee')).toHaveCount(0);
-    await expect(page.getByTestId('minus-fresh-lemonade')).toBeFocused();
-    await page.getByTestId('minus-fresh-lemonade').click();
-    await expect(page.getByTestId('qty-fresh-lemonade')).toHaveText('19');
-    await expect(page.getByTestId('plus-fresh-lemonade')).toBeEnabled();
-    await expect(page.getByTestId('cart-total')).toHaveText('$76.00');
+    await page.getByTestId('minus-garden-soup').click();
+    await expect(page.getByTestId('line-garden-soup')).toHaveCount(0);
+    await expect(page.getByTestId('minus-vanilla-ice-cream')).toBeFocused();
+    await page.getByTestId('minus-vanilla-ice-cream').click();
+    await expect(page.getByTestId('qty-vanilla-ice-cream')).toHaveText('19');
+    await expect(page.getByTestId('plus-vanilla-ice-cream')).toBeEnabled();
+    await expect(page.getByTestId('cart-total')).toHaveText('$85.50');
   });
 
   test('the cart is kept across a reload and belongs to its own table only', async ({ page }) => {
     await page.goto('/table/2');
-    await page.getByTestId('add-margherita-pizza').click();
+    // v2 (U5, BR3.4): Margherita Pizza now has options, so a dish without options (Crispy Calamari) is used
+    await page.getByTestId('add-crispy-calamari').click();
     await page.getByTestId('add-vanilla-ice-cream').click();
     await page.reload();
-    await expect(page.getByTestId('in-cart-margherita-pizza')).toHaveText('✓ 1 in cart');
+    await expect(page.getByTestId('in-cart-crispy-calamari')).toHaveText('✓ 1 in cart');
     await page.goto('/table/2/cart');
     await expect(page.getByTestId('cart-lines').locator('li')).toHaveCount(2);
-    await expect(page.getByTestId('cart-total')).toHaveText('$16.50');
+    await expect(page.getByTestId('cart-total')).toHaveText('$12.50');
 
     await page.goto('/table/1/cart');
     await expect(page.getByTestId('cart-empty')).toContainText('Your cart is empty');

@@ -1,6 +1,7 @@
 // The Table bill screen's rules as plain functions (BR3.1 to BR3.5), so they are tested without a browser.
 // Text is returned as plain strings and rendered as text, never as markup (BR4.2).
 import { formatUsd } from '../../../api/client.ts';
+import { isStruck, optionsText, shownTotalCents, visibleLines, type LineLike } from '../../../orders/lineView.ts';
 
 export type OrderStatus = 'PENDING' | 'PREPARING' | 'COMPLETED' | 'CANCELLED';
 
@@ -8,7 +9,7 @@ export type OrderStatus = 'PENDING' | 'PREPARING' | 'COMPLETED' | 'CANCELLED';
 export interface BillOrder {
   number: number;
   status: OrderStatus;
-  lines: Array<{ itemId: string; itemName: string; unitPriceCents: number; quantity: number; lineTotalCents: number }>;
+  lines: Array<LineLike & { itemId: string; itemName: string; unitPriceCents: number; quantity: number; lineTotalCents: number }>;
   subtotalCents: number;
 }
 
@@ -99,7 +100,13 @@ export function confirmText(tableId: number, totalCents: number): ConfirmText {
 
 export interface BillView {
   state: BillState;
-  orders: Array<BillOrder & { chip: StatusChip; subtotal: string; rows: Array<{ name: string; quantity: number; price: string; amount: string }> }>;
+  orders: Array<
+    BillOrder & {
+      chip: StatusChip;
+      subtotal: string;
+      rows: Array<{ name: string; quantity: number | string; price: string; amount: string; options?: string; removed?: boolean }>;
+    }
+  >;
   /** The total card's rows: "Order #11" and "$16.50". */
   summaryRows: Array<{ number: number; label: string; amount: string }>;
   total: string;
@@ -122,12 +129,22 @@ export function buildBillView(bill: Bill): BillView {
       ...order,
       chip: statusChip(order.status),
       subtotal: money(order.subtotalCents),
-      rows: order.lines.map((line) => ({
-        name: line.itemName,
-        quantity: line.quantity,
-        price: money(line.unitPriceCents),
-        amount: money(line.lineTotalCents),
-      })),
+      // v2 (BR3.8, BR3.11): a swapped-away line is not shown; a removed line is struck through at $0.00; options
+      // show under the name. The extra fields appear only when they apply, so a v1 line's row is as before.
+      rows: visibleLines(order.lines).map((line) => {
+        const options = optionsText(line);
+        // A removed row is not charged: "—" for its quantity and price, $0.00 for its amount (mockup table-bill).
+        if (isStruck(line)) {
+          return { name: line.itemName, quantity: '—', price: '—', amount: money(shownTotalCents(line)), ...(options !== '' ? { options } : {}), removed: true };
+        }
+        return {
+          name: line.itemName,
+          quantity: line.quantity,
+          price: money(line.unitPriceCents),
+          amount: money(shownTotalCents(line)),
+          ...(options !== '' ? { options } : {}),
+        };
+      }),
     })),
     summaryRows: bill.orders.map((order) => ({ number: order.number, label: `Order #${order.number}`, amount: money(order.subtotalCents) })),
     total: money(bill.totalCents),

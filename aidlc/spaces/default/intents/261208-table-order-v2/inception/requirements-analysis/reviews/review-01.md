@@ -1,0 +1,23 @@
+## Review
+
+**Verdict:** READY
+**Reviewer:** aidlc-product-lead-agent
+**Date:** 2026-12-08T16:28:55Z
+**Iteration:** 1
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261208-table-order-v2/inception/requirements-analysis/requirements.md > FR8.2, FR8.4, FR8.8 | The price rule for alternatives (FR8.2) is checked "with the chosen options carried over", but FR8.4 says that where the alternative lacks the same option group "its defaults apply". Default options can cost more cents, so a swap can raise the total. That contradicts FR8.8 ("a swap never raises the total"). | State that the price check in FR8.2 uses the options the swapped line will actually get (carried over or default). Alternatively, say that defaults which would raise the price are excluded from the alternatives list. | New |
+| R-02 | Major | aidlc/spaces/default/intents/261208-table-order-v2/inception/requirements-analysis/requirements.md > FR4.3, FR4.4, FR7.1 | The special dishes are added only for a fresh, empty database (FR4.4). The one-time step for a v1 database (FR4.3) mentions only the 12 v1 dishes. A v1 database started under v2, which is the main upgrade path, would have no special dishes for staff to launch. | Extend FR4.3 so the one-time step also adds the special dishes (hidden, with their facts) to an existing database. Add a pass criterion for it. | New |
+| R-03 | Minor | aidlc/spaces/default/intents/261208-table-order-v2/inception/requirements-analysis/requirements.md > FR12.3 vs FR5.4, FR9, FR10, FR2.2, FR8.4 | FR12.3 says the v1 kitchen board and bill mockup-match checks "pass unchanged". C5, C6, C7 and F4 add content to both screens: option lines, timers, pulsing cards, "Changed" marks and highlights. Those additions cannot pass an unchanged check. | Say that the mockup-match checks for the kitchen board and bill are extended only for the listed additions, and that everything else in them stays unchanged. | New |
+| R-04 | Minor | aidlc/spaces/default/intents/261208-table-order-v2/inception/requirements-analysis/requirements.md > FR8.6, FR8.7 | Nothing covers a table with no diner screen open when staff mark a dish unavailable. The diner never sees the offer, yet the dish is silently removed after 5 minutes and the total drops. Which phone's allergies apply (A6) when several phones are open is also left open. | Record this as an assumption. For example, say that auto-removal applies regardless of viewing, or that the 5-minute clock starts only once a screen has shown the offer. Say that the first responder's phone defines the allergy filter. | New |
+| R-05 | Minor | aidlc/spaces/default/intents/261208-table-order-v2/inception/requirements-analysis/requirements.md > FR1.5 | The lockout is "per browser". A browser that clears its cookies resets the count. With a 4-digit PIN, 5 tries per 30 seconds can then be bypassed. | Say what identifies "one browser" (the client address, or a global counter), or accept the weakness explicitly as a workshop-grade assumption. | New |
+| R-06 | Minor | aidlc/spaces/default/intents/261208-table-order-v2/inception/requirements-analysis/requirements.md > FR4.1, FR4.2 | "The 14 food allergens" are never named, and "where options make sense" is a judgement call. Tests for FR6 and FR8 cannot be written without the allergen list. The per-dish facts for the 12 v1 dishes are left to Functional Design. | Name the 14 allergens, for example the EU list. State a testable minimum: each v1 dish has an allergen list and a preparation time, and every main and every drink has at least one option group. | New |
+| R-07 | Minor | aidlc/spaces/default/intents/261208-table-order-v2/inception/requirements-analysis/requirements.md > FR11.1, FR11.4, FR3.1 | Rating corners are open. It is unclear whether a phone that reloads or leaves after the close can still reach the rating prompt. A dish whose line was removed by recovery may or may not be ratable. Ties for "3 best-selling dishes" are not broken. | Add one line each for how a phone gets back to the rating prompt, whether removed dishes are ratable, and the tie-break for best sellers (for example more quantity, then name). | New |
+
+### Summary
+
+The requirements are mostly testable, trace to F1 to F10 and C1 to C7, and follow the recorded answers and the v1-protection rules. traceability.json matches the FR1 to FR13 and NFR1 to NFR9 IDs defined in requirements.md. Two Major gaps should be settled at the gate: the swap-price contradiction between FR8.4 and FR8.8, and the missing special dishes in the v1-database upgrade path. Neither blocks engineering once decided, so the verdict is READY.

@@ -472,6 +472,17 @@
     },
     {
       "work": "261208-table-order-v2",
+      "stage": "bolt",
+      "stageName": "Bolt 5: Foundation (walking skeleton)",
+      "unit": "u5-foundation",
+      "bolt": 5,
+      "start": "2026-12-09T10:09:04+00:00",
+      "end": "2026-12-09T16:05:41+00:00",
+      "minutes": 238.0,
+      "outcome": "done"
+    },
+    {
+      "work": "261208-table-order-v2",
       "stage": "functional-design",
       "stageName": "Functional Design",
       "unit": "u5-foundation",
@@ -479,6 +490,17 @@
       "start": "2026-12-09T10:09:04+00:00",
       "end": "2026-12-09T10:31:28+00:00",
       "minutes": 22.4,
+      "outcome": "completed"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "code-generation",
+      "stageName": "Code Generation",
+      "unit": "u5-foundation",
+      "bolt": 5,
+      "start": "2026-12-09T16:05:33+00:00",
+      "end": "2026-12-09T16:05:41+00:00",
+      "minutes": 0.1,
       "outcome": "completed"
     }
   ]

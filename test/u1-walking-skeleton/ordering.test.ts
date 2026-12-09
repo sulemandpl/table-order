@@ -18,9 +18,10 @@ describe('Ordering', () => {
     const { order, created } = place(ctx, 5, placement([['margherita-pizza', 2], ['fresh-lemonade', 1]], { priceCents: 1 }));
     expect(created).toBe(true);
     expect(order).toMatchObject({ number: 1, tableId: 5, status: 'PENDING', isNew: true, subtotalCents: 2800 });
+    // v2 (U5, C10/BR3.10): lines carry lineId, options, state and the rest beside v1's fields, which are unchanged
     expect(order.lines).toEqual([
-      { itemId: 'margherita-pizza', itemName: 'Margherita Pizza', unitPriceCents: 1200, quantity: 2, lineTotalCents: 2400 },
-      { itemId: 'fresh-lemonade', itemName: 'Fresh Lemonade', unitPriceCents: 400, quantity: 1, lineTotalCents: 400 },
+      expect.objectContaining({ itemId: 'margherita-pizza', itemName: 'Margherita Pizza', unitPriceCents: 1200, quantity: 2, lineTotalCents: 2400 }),
+      expect.objectContaining({ itemId: 'fresh-lemonade', itemName: 'Fresh Lemonade', unitPriceCents: 400, quantity: 1, lineTotalCents: 400 }),
     ]);
     expect(ctx.withReadTransaction((tx) => ctx.services.tables.getCurrentVisitId(tx, 5))).toBe(order.visitId);
   });
@@ -86,7 +87,7 @@ describe('Ordering', () => {
       [placement([['garden-soup', 0]]), 'VALIDATION_FAILED'],
       [placement([['garden-soup', 21]]), 'VALIDATION_FAILED'],
       [placement([['garden-soup', 1.5]]), 'VALIDATION_FAILED'],
-      [placement([['garden-soup', 1], ['garden-soup', 2]]), 'VALIDATION_FAILED'],
+      // v2 (U5, US3.2): the same dish on two lines is now allowed (two ways), so v1's duplicate-dish refusal is gone
       [{ ...placement([]), lines: [{ quantity: 1 }] }, 'VALIDATION_FAILED'],
       [placement([['lobster', 1]]), 'ITEM_NOT_FOUND'],
     ];

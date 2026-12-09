@@ -1,10 +1,12 @@
 // LiveUpdates component: publish in the transaction, stream after commit, catch-up (C4; BR4.1 to BR4.6).
+// v2 (U5): staff-only events (C13; BR9.1), the staff stream behind the sign-in and re-checked at each keep-alive,
+// and Sign out closing a sign-in's staff streams (BR1.4, BR1.6, BR1.7).
 import { Router, type Request } from 'express';
 import type { LiveEventType, ServerComponentModule, ServerContext, Tx } from '../../context.ts';
-import { validationFailed } from '../../errors.ts';
+import { signInRequired, validationFailed } from '../../errors.ts';
 import { parseTableId } from '../../validation.ts';
-import { createEventTables, insertEvent, pruneEvents } from './events.ts';
-import { StreamHub, type StreamParams } from './hub.ts';
+import { createEventTables, insertEvent, liveUpdatesStep1, pruneEvents } from './events.ts';
+import { StreamHub, type StaffSessionCheck, type StreamParams } from './hub.ts';
 
 export const PRUNE_EVERY_MS = 60_000;
 
@@ -51,11 +53,18 @@ export function parseStreamParams(query: Request['query'], lastEventId: string |
 const liveUpdates: ServerComponentModule = {
   name: 'live-updates',
   createTables: createEventTables,
+  dataSteps: [{ id: 'live-updates:1', run: liveUpdatesStep1 }],
   services: (ctx) => ({
-    publish: (tx: Tx, event: { type: LiveEventType; tableId: number | null; data: Record<string, unknown> }) => {
+    publish: (
+      tx: Tx,
+      event: { type: LiveEventType; tableId: number | null; data: Record<string, unknown>; staffOnly?: boolean },
+    ) => {
       const saved = insertEvent(tx, ensureStreamIdInTx(ctx), event);
-      tx.afterCommit(() => hubFor(ctx).broadcast(saved));
+      const staffOnly = event.staffOnly === true;
+      tx.afterCommit(() => hubFor(ctx).broadcast(saved, staffOnly));
     },
+    /** BR1.6: Sign out closes that sign-in's staff streams with staff.signed_out. */
+    endStaffSession: (tokenHash: string) => hubFor(ctx).endStaffSession(tokenHash),
     /** Ends every open stream; used by the test hook and on shutdown. */
     endAllStreams: () => hubFor(ctx).endAll(),
     prune: (nowMs: number = Date.now()) => ctx.withWriteTransaction((tx) => pruneEvents(tx, nowMs)),
@@ -75,6 +84,14 @@ const liveUpdates: ServerComponentModule = {
     const router = Router();
     router.get('/events', (req, res) => {
       const params = parseStreamParams(req.query, req.header('last-event-id'));
+      // v2 (BR1.4, BR1.7): ?scope=staff needs a valid sign-in before the stream opens, and is re-checked later.
+      let staff: StaffSessionCheck | null = null;
+      if ('scope' in params.filter) {
+        const staffAccess = ctx.services.staffAccess as ServerContext['services']['staffAccess'] | undefined;
+        const tokenHash = staffAccess?.sessionOf(req) ?? null;
+        if (!staffAccess || !tokenHash) throw signInRequired();
+        staff = { tokenHash, stillSignedIn: () => staffAccess.isSessionValid(tokenHash) };
+      }
       res.writeHead(200, {
         'Content-Type': 'text/event-stream; charset=utf-8',
         'Cache-Control': 'no-cache, no-transform',
@@ -87,7 +104,7 @@ const liveUpdates: ServerComponentModule = {
           res.write(chunk);
         },
         end: () => res.end(),
-      });
+      }, staff);
       req.on('close', close);
     });
     return router;

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart · Table Order v2 mockup</title>
+<link rel="stylesheet" href="design-system.css">
+</head>
+<body>
+<a class="skip-link" href="#cart-main">Skip to the cart</a>
+<div class="mock-bar" role="toolbar" aria-label="Mockup states (not part of the app)">
+  <a class="home" href="index.html">← All screens</a>
+  <span>Cart · state:</span>
+  <button type="button" data-show="cart">Cart with options</button>
+  <button type="button" data-show="allergy-warning">Allergy warning</button>
+  <button type="button" data-show="special-ended">Special ended</button>
+  <button type="button" data-show="special-refused">Special: more than is left</button>
+  <button type="button" data-show="line-limit">12-line limit</button>
+  <button type="button" data-show="empty">Empty</button>
+  <button type="button" data-show="placed">Order placed</button>
+</div>
+
+<!-- STATE cart: the same dish twice with different options (US3.2) -->
+<section class="mock-state" id="cart" aria-label="Cart">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>Your cart</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div></header>
+    <main class="d-main" id="cart-main">
+      <article class="line"><div class="art starters"><img src="art/calamari.svg" alt=""></div><div class="info"><h3>Crispy Calamari</h3><div class="each num">$8.00 each</div></div><span class="sub num">$8.00</span><div class="stepper" role="group" aria-label="Crispy Calamari quantity"><button type="button" aria-label="One fewer Crispy Calamari">−</button><output>1</output><button type="button" aria-label="One more Crispy Calamari">+</button></div></article>
+      <article class="line"><div class="art mains"><img src="art/chicken-burger.svg" alt=""></div><div class="info"><h3>Chicken Burger</h3><div class="opts">Mild</div><div class="each num">$13.50 each</div></div><span class="sub num">$13.50</span><div class="stepper" role="group" aria-label="Chicken Burger, Mild, quantity"><button type="button" aria-label="One fewer">−</button><output>1</output><button type="button" aria-label="One more">+</button></div></article>
+      <article class="line"><div class="art mains"><img src="art/chicken-burger.svg" alt=""></div><div class="info"><h3>Chicken Burger</h3><div class="opts">Hot · No onions</div><div class="each num">$13.50 each</div></div><span class="sub num">$13.50</span><div class="stepper" role="group" aria-label="Chicken Burger, Hot, No onions, quantity"><button type="button" aria-label="One fewer">−</button><output>1</output><button type="button" aria-label="One more">+</button></div></article>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="fab-row"><button class="fab" type="button" aria-haspopup="dialog" aria-label="Service and allergies">🛎</button></div>
+    <div class="place-bar"><div class="total-row"><span>Total · <span class="num">3 items</span></span><strong>$35.00</strong></div><button class="btn btn-primary btn-block" type="button">Place order</button></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html" aria-current="page"><span class="ico" aria-hidden="true">🛒</span>Cart<span class="badge">3</span></a><a class="tab" href="my-orders.html"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE allergy-warning: Place order with an unsafe dish (Q10, US4.3) -->
+<section class="mock-state" id="allergy-warning" aria-label="Allergy warning before placing">
+<div class="phone-stage"><div class="phone">
+  <div class="screen" aria-hidden="true">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>Your cart</h1></div><span class="table-badge">🍽 Table 5</span></div></header>
+    <main class="d-main">
+      <article class="line"><div class="art starters"><img src="art/calamari.svg" alt=""></div><div class="info"><h3>Crispy Calamari</h3><div class="each">$8.00 each</div></div><span class="sub">$8.00</span></article>
+      <article class="line"><div class="art drinks"><img src="art/iced-coffee.svg" alt=""></div><div class="info"><h3>Iced Coffee</h3><div class="opts">Regular</div><span class="allergy" style="margin-top:4px"><span class="ico">🛡</span>Contains milk</span></div><span class="sub">$4.50</span></article>
+    </main>
+  </div>
+  <div class="scrim">
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="aw-title" aria-describedby="aw-desc">
+      <div style="font-size:32px;margin-bottom:6px" aria-hidden="true">🛡</div>
+      <h2 id="aw-title">This order has something you're allergic to</h2>
+      <p id="aw-desc">Before we send it to the kitchen:</p>
+      <ul style="margin:0 0 18px;padding-left:20px"><li><strong>Iced Coffee</strong> contains <strong>milk</strong></li></ul>
+      <div class="actions"><button class="btn btn-primary btn-block" type="button" autofocus>Go back</button><button class="btn btn-secondary btn-block" type="button">Order anyway</button></div>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE special-ended: the special in the cart ended (AC5.4.3) -->
+<section class="mock-state" id="special-ended" aria-label="Special no longer available">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>Your cart</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div></header>
+    <main class="d-main">
+      <article class="line gone"><div class="art special" style="filter:grayscale(1);opacity:.6"><img src="art/truffle-tagliatelle.svg" alt=""></div><div class="info"><h3>Truffle Tagliatelle</h3><div class="opts">Extra parmesan</div><span class="chip chip-soldout" style="margin-top:4px">⊘ No longer available</span><div class="each">Not in your total</div></div><span class="sub num">$17.50</span><button class="remove" type="button">Remove</button></article>
+      <article class="line"><div class="art starters"><img src="art/calamari.svg" alt=""></div><div class="info"><h3>Crispy Calamari</h3><div class="each num">$8.00 each</div></div><span class="sub num">$8.00</span><div class="stepper" role="group" aria-label="Crispy Calamari quantity"><button type="button" aria-label="One fewer">−</button><output>1</output><button type="button" aria-label="One more">+</button></div></article>
+      <div class="totals"><div class="r excl"><span>Truffle Tagliatelle (ended)</span><span class="num">−$17.50</span></div><div class="r grand"><span>Total</span><span class="num">$8.00</span></div></div>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="place-bar"><div class="total-row"><span>Total · <span class="num">1 item</span></span><strong>$8.00</strong></div><button class="btn btn-primary btn-block" type="button">Place order</button><p class="hint">The ended special stays out of your order.</p></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html" aria-current="page"><span class="ico" aria-hidden="true">🛒</span>Cart<span class="badge">2</span></a><a class="tab" href="my-orders.html"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE special-refused: ordering more than is left (AC5.3.2) -->
+<section class="mock-state" id="special-refused" aria-label="Order refused, not enough of the special">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>Your cart</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div></header>
+    <main class="d-main">
+      <div class="notice notice-error" role="alert" style="margin-bottom:14px"><span class="ico" aria-hidden="true">⚠️</span><div><strong>Only 2 Truffle Tagliatelle are left</strong><p>Nothing was placed. Lower the quantity to 2 or fewer and press Place order again.</p></div></div>
+      <article class="line"><div class="art special"><img src="art/truffle-tagliatelle.svg" alt=""></div><div class="info"><h3>Truffle Tagliatelle</h3><span class="chip chip-special" style="margin-top:2px">★ 2 left</span><div class="each num">$16.00 each</div></div><span class="sub num">$48.00</span><div class="stepper" role="group" aria-label="Truffle Tagliatelle quantity"><button type="button" aria-label="One fewer">−</button><output>3</output><button type="button" aria-label="One more" disabled>+</button></div></article>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="place-bar"><div class="total-row"><span>Total · <span class="num">3 items</span></span><strong>$48.00</strong></div><button class="btn btn-primary btn-block" type="button">Place order</button></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html" aria-current="page"><span class="ico" aria-hidden="true">🛒</span>Cart<span class="badge">3</span></a><a class="tab" href="my-orders.html"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE line-limit: 12 lines already (AC3.2.4) -->
+<section class="mock-state" id="line-limit" aria-label="Twelve-line limit">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>Your cart</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div></header>
+    <main class="d-main">
+      <div class="notice notice-info" role="status" style="margin-bottom:14px"><span class="ico" aria-hidden="true">ℹ️</span><div><strong>An order holds at most 12 lines</strong><p>Place this order first, then start another one for the rest.</p></div></div>
+      <article class="line"><div class="art mains"><img src="art/chicken-burger.svg" alt=""></div><div class="info"><h3>Chicken Burger</h3><div class="opts">Medium · Add bacon</div><div class="each num">$15.50 each</div></div><span class="sub num">$15.50</span><div class="stepper" role="group" aria-label="quantity"><button type="button" aria-label="One fewer">−</button><output>1</output><button type="button" aria-label="One more">+</button></div></article>
+      <p class="filtered-note" style="text-align:center">…11 more lines</p>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="place-bar"><div class="total-row"><span>Total · <span class="num">16 items</span></span><strong>$142.00</strong></div><button class="btn btn-primary btn-block" type="button">Place order</button></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html" aria-current="page"><span class="ico" aria-hidden="true">🛒</span>Cart<span class="badge">16</span></a><a class="tab" href="my-orders.html"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE empty -->
+<section class="mock-state" id="empty" aria-label="Empty cart">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>Your cart</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div></header>
+    <main class="d-main">
+      <div class="empty"><div class="art" aria-hidden="true">🛒</div><h2>Your cart is empty</h2><p>Add something from the menu to get started.</p><a class="btn btn-secondary" href="menu.html">Browse the menu</a></div>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="fab-row"><button class="fab" type="button" aria-haspopup="dialog" aria-label="Service and allergies">🛎</button></div>
+    <div class="place-bar"><div class="total-row"><span>Total · <span class="num">0 items</span></span><strong>$0.00</strong></div><button class="btn btn-primary btn-block" type="button" disabled>Place order</button><p class="hint">Add an item to place an order.</p></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html" aria-current="page"><span class="ico" aria-hidden="true">🛒</span>Cart</a><a class="tab" href="my-orders.html"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE placed -->
+<section class="mock-state" id="placed" aria-label="Order placed">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>Your cart</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div></header>
+    <main class="d-main">
+      <div class="empty" role="status"><div class="art" aria-hidden="true" style="background:var(--ok-soft)">✅</div><h2>Order placed</h2><p class="display num" style="font-size:40px;color:var(--ink);margin:0 0 8px">Order #16</p><p>The kitchen has your order. Follow its status under My orders.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;align-items:stretch"><a class="btn btn-primary" href="my-orders.html">See My orders</a><a class="btn btn-secondary" href="menu.html">Back to the menu</a></div></div>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="fab-row"><button class="fab" type="button" aria-haspopup="dialog" aria-label="Service and allergies">🛎</button></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html" aria-current="page"><span class="ico" aria-hidden="true">🛒</span>Cart</a><a class="tab" href="my-orders.html"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<script src="switch.js"></script>
+</body>
+</html>

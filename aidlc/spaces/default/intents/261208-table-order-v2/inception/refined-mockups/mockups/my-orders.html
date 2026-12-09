@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My orders · Table Order v2 mockup</title>
+<link rel="stylesheet" href="design-system.css">
+</head>
+<body>
+<a class="skip-link" href="#orders-main">Skip to your orders</a>
+<div class="mock-bar" role="toolbar" aria-label="Mockup states (not part of the app)">
+  <a class="home" href="index.html">← All screens</a>
+  <span>My orders · state:</span>
+  <button type="button" data-show="orders">Orders with options, swap, removal</button>
+  <button type="button" data-show="chosen-elsewhere">Chosen on another phone</button>
+  <button type="button" data-show="closed-rate">Table closed: rate</button>
+  <button type="button" data-show="rated">Table closed: rated</button>
+  <button type="button" data-show="empty">No orders</button>
+  <button type="button" data-show="reconnecting">Reconnecting</button>
+</div>
+
+<!-- STATE orders: options under dishes, a swapped line marked Changed, a removed line (US3.3, US6.3, US6.5) -->
+<section class="mock-state" id="orders" aria-label="My orders">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>My orders</h1></div><span class="live"><span class="dot" aria-hidden="true"></span>Live</span></div></header>
+    <main class="d-main no-summary" id="orders-main" aria-live="polite">
+      <article class="order" style="color:var(--pending)"><div class="top"><div><h3 style="color:var(--ink)">Order #18</h3><span class="when">2 min ago</span></div><span class="chip chip-pending"><span aria-hidden="true">⏳</span>Pending</span></div>
+        <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+        <ul style="color:var(--ink)">
+          <li><div class="l"><span><span class="q">1×</span>Chicken Burger</span><span class="num">$13.50</span></div><div class="opts">Mild</div></li>
+          <li><div class="l"><span><span class="q">1×</span>Chicken Burger</span><span class="num">$13.50</span></div><div class="opts">Hot · No onions</div></li>
+          <li><div class="l"><span><span class="q">1×</span>Crispy Calamari</span><span class="num">$8.00</span></div></li>
+        </ul>
+        <div class="foot" style="color:var(--ink)"><button class="cancel-btn" type="button">Cancel order</button><strong class="num">$35.00</strong></div></article>
+
+      <article class="order" style="color:var(--preparing)"><div class="top"><div><h3 style="color:var(--ink)">Order #17</h3><span class="when">9 min ago</span></div><span class="chip chip-preparing"><span aria-hidden="true">🍳</span>Preparing</span></div>
+        <div class="progress" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span></div>
+        <ul style="color:var(--ink)">
+          <li><div class="l"><span><span class="q">1×</span>Chicken Burger <span class="chip chip-changed" style="margin-left:4px">⇄ Changed</span></span><span class="num">$13.50</span></div><div class="opts">Medium · in place of Mushroom Risotto, which ran out</div></li>
+          <li><div class="l"><span><span class="q">1×</span>Fresh Lemonade</span><span class="num">$5.00</span></div><div class="opts">Large</div></li>
+        </ul>
+        <div class="foot" style="color:var(--ink)"><span class="when">Total</span><strong class="num">$18.50</strong></div></article>
+
+      <article class="order" style="color:var(--completed)"><div class="top"><div><h3 style="color:var(--ink)">Order #15</h3><span class="when">24 min ago</span></div><span class="chip chip-completed"><span aria-hidden="true">✓</span>Completed</span></div>
+        <div class="progress" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+        <ul style="color:var(--ink)">
+          <li><div class="l"><span><span class="q">1×</span>Garden Soup</span><span class="num">$5.50</span></div></li>
+          <li class="removed"><div class="l"><span><span class="q">1×</span>Margherita Pizza</span><span class="num">$12.00</span></div><div class="opts"><span class="chip chip-removed">✕ Removed: unavailable</span></div></li>
+        </ul>
+        <div class="foot" style="color:var(--ink)"><span class="when">Total</span><strong class="num">$5.50</strong></div></article>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="fab-row"><button class="fab" type="button" aria-haspopup="dialog" aria-label="Service and allergies">🛎</button></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html"><span class="ico" aria-hidden="true">🛒</span>Cart</a><a class="tab" href="my-orders.html" aria-current="page"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE chosen-elsewhere: another phone at the table answered first (AC6.5.4) -->
+<section class="mock-state" id="chosen-elsewhere" aria-label="Offer already answered on another phone">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>My orders</h1></div><span class="live"><span class="dot" aria-hidden="true"></span>Live</span></div></header>
+    <main class="d-main no-summary">
+      <div class="notice notice-info" role="status" style="margin-bottom:14px"><span class="ico" aria-hidden="true">👥</span><div><strong>Someone at your table already chose</strong><p>Mushroom Risotto was swapped for Chicken Burger · Medium. Your order is up to date.</p></div></div>
+      <article class="order" style="color:var(--preparing)"><div class="top"><div><h3 style="color:var(--ink)">Order #17</h3><span class="when">9 min ago</span></div><span class="chip chip-preparing"><span aria-hidden="true">🍳</span>Preparing</span></div>
+        <div class="progress" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span></div>
+        <ul style="color:var(--ink)"><li><div class="l"><span><span class="q">1×</span>Chicken Burger <span class="chip chip-changed" style="margin-left:4px">⇄ Changed</span></span><span class="num">$13.50</span></div><div class="opts">Medium · in place of Mushroom Risotto, which ran out</div></li>
+          <li><div class="l"><span><span class="q">1×</span>Fresh Lemonade</span><span class="num">$5.00</span></div><div class="opts">Large</div></li></ul>
+        <div class="foot" style="color:var(--ink)"><span class="when">Total</span><strong class="num">$18.50</strong></div></article>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="fab-row"><button class="fab" type="button" aria-haspopup="dialog" aria-label="Service and allergies">🛎</button></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html"><span class="ico" aria-hidden="true">🛒</span>Cart</a><a class="tab" href="my-orders.html" aria-current="page"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE closed-rate: table closed, rating rows inside the closed card (Q11, US10.1) -->
+<section class="mock-state" id="closed-rate" aria-label="Table closed, rate your meal">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>My orders</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div></header>
+    <main class="d-main no-summary">
+      <div class="closed-card" role="status">
+        <div class="art" aria-hidden="true" style="display:grid;place-items:center">👋</div>
+        <h2>This table was closed</h2>
+        <p>Thanks for visiting! Your cart and orders have been cleared for the next guests.</p>
+        <section class="rate" aria-labelledby="rate-h"><h3 id="rate-h">How was your meal?</h3><p class="hint">One tap per dish. You can change your mind.</p>
+          <div class="rate-row"><span class="nm">Crispy Calamari</span><div class="smileys" role="group" aria-label="Rate Crispy Calamari"><button class="smiley" type="button" aria-pressed="false">😊<span class="lbl">Happy</span></button><button class="smiley" type="button" aria-pressed="false">😐<span class="lbl">Neutral</span></button><button class="smiley" type="button" aria-pressed="false">☹️<span class="lbl">Unhappy</span></button></div></div>
+          <div class="rate-row"><span class="nm">Chicken Burger</span><div class="smileys" role="group" aria-label="Rate Chicken Burger"><button class="smiley" type="button" aria-pressed="false">😊<span class="lbl">Happy</span></button><button class="smiley" type="button" aria-pressed="false">😐<span class="lbl">Neutral</span></button><button class="smiley" type="button" aria-pressed="false">☹️<span class="lbl">Unhappy</span></button></div></div>
+          <div class="rate-row"><span class="nm">Fresh Lemonade</span><div class="smileys" role="group" aria-label="Rate Fresh Lemonade"><button class="smiley" type="button" aria-pressed="false">😊<span class="lbl">Happy</span></button><button class="smiley" type="button" aria-pressed="false">😐<span class="lbl">Neutral</span></button><button class="smiley" type="button" aria-pressed="false">☹️<span class="lbl">Unhappy</span></button></div></div>
+          <div class="rate-row" style="border:0"><span class="nm">Garden Soup</span><div class="smileys" role="group" aria-label="Rate Garden Soup"><button class="smiley" type="button" aria-pressed="false">😊<span class="lbl">Happy</span></button><button class="smiley" type="button" aria-pressed="false">😐<span class="lbl">Neutral</span></button><button class="smiley" type="button" aria-pressed="false">☹️<span class="lbl">Unhappy</span></button></div></div>
+        </section>
+        <a class="btn btn-primary btn-block" href="menu.html" style="margin-top:16px">Start a new order</a>
+      </div>
+    </main>
+  </div>
+  <div class="dock">
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html"><span class="ico" aria-hidden="true">🛒</span>Cart</a><a class="tab" href="my-orders.html" aria-current="page"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE rated: taps shown as chosen -->
+<section class="mock-state" id="rated" aria-label="Table closed, dishes rated">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>My orders</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div></header>
+    <main class="d-main no-summary">
+      <div class="closed-card" role="status">
+        <div class="art" aria-hidden="true" style="display:grid;place-items:center">👋</div>
+        <h2>This table was closed</h2>
+        <p>Thanks for visiting! Your cart and orders have been cleared for the next guests.</p>
+        <section class="rate" aria-labelledby="rated-h"><h3 id="rated-h">How was your meal?</h3><p class="hint" role="status">Thanks! 3 of 4 dishes rated.</p>
+          <div class="rate-row"><span class="nm">Crispy Calamari</span><div class="smileys" role="group" aria-label="Rate Crispy Calamari"><button class="smiley" type="button" aria-pressed="true">😊<span class="lbl">Happy</span></button><button class="smiley" type="button" aria-pressed="false">😐<span class="lbl">Neutral</span></button><button class="smiley" type="button" aria-pressed="false">☹️<span class="lbl">Unhappy</span></button></div></div>
+          <div class="rate-row"><span class="nm">Chicken Burger</span><div class="smileys" role="group" aria-label="Rate Chicken Burger"><button class="smiley" type="button" aria-pressed="false">😊<span class="lbl">Happy</span></button><button class="smiley" type="button" aria-pressed="false">😐<span class="lbl">Neutral</span></button><button class="smiley" type="button" aria-pressed="true">☹️<span class="lbl">Unhappy</span></button></div></div>
+          <div class="rate-row"><span class="nm">Fresh Lemonade</span><div class="smileys" role="group" aria-label="Rate Fresh Lemonade"><button class="smiley" type="button" aria-pressed="false">😊<span class="lbl">Happy</span></button><button class="smiley" type="button" aria-pressed="true">😐<span class="lbl">Neutral</span></button><button class="smiley" type="button" aria-pressed="false">☹️<span class="lbl">Unhappy</span></button></div></div>
+          <div class="rate-row" style="border:0"><span class="nm">Garden Soup</span><div class="smileys" role="group" aria-label="Rate Garden Soup"><button class="smiley" type="button" aria-pressed="false">😊<span class="lbl">Happy</span></button><button class="smiley" type="button" aria-pressed="false">😐<span class="lbl">Neutral</span></button><button class="smiley" type="button" aria-pressed="false">☹️<span class="lbl">Unhappy</span></button></div></div>
+        </section>
+        <a class="btn btn-primary btn-block" href="menu.html" style="margin-top:16px">Start a new order</a>
+      </div>
+    </main>
+  </div>
+  <div class="dock">
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html"><span class="ico" aria-hidden="true">🛒</span>Cart</a><a class="tab" href="my-orders.html" aria-current="page"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE empty -->
+<section class="mock-state" id="empty" aria-label="No orders yet">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>My orders</h1></div><span class="live"><span class="dot" aria-hidden="true"></span>Live</span></div></header>
+    <main class="d-main no-summary"><div class="empty"><div class="art" aria-hidden="true">🧾</div><h2>No orders yet</h2><p>Orders placed at Table 5 show up here, with their status.</p><a class="btn btn-secondary" href="menu.html">Browse the menu</a></div></main>
+  </div>
+  <div class="dock">
+    <div class="fab-row"><button class="fab" type="button" aria-haspopup="dialog" aria-label="Service and allergies">🛎</button></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html"><span class="ico" aria-hidden="true">🛒</span>Cart</a><a class="tab" href="my-orders.html" aria-current="page"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE reconnecting -->
+<section class="mock-state" id="reconnecting" aria-label="My orders reconnecting">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>My orders</h1></div><span class="chip chip-pending"><span aria-hidden="true">⟳</span>Reconnecting</span></div>
+      <div class="banner-offline" role="status"><span aria-hidden="true">⟳</span>Reconnecting… live updates will catch up.</div></header>
+    <main class="d-main no-summary">
+      <article class="order" style="color:var(--pending)"><div class="top"><div><h3 style="color:var(--ink)">Order #18</h3><span class="when">2 min ago</span></div><span class="chip chip-pending"><span aria-hidden="true">⏳</span>Pending</span></div>
+        <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+        <ul style="color:var(--ink)"><li><div class="l"><span><span class="q">1×</span>Crispy Calamari</span><span class="num">$8.00</span></div></li></ul>
+        <div class="foot" style="color:var(--ink)"><span class="when">Total</span><strong class="num">$8.00</strong></div></article>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="fab-row"><button class="fab" type="button" aria-haspopup="dialog" aria-label="Service and allergies">🛎</button></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html"><span class="ico" aria-hidden="true">🛒</span>Cart</a><a class="tab" href="my-orders.html" aria-current="page"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<script src="switch.js"></script>
+</body>
+</html>

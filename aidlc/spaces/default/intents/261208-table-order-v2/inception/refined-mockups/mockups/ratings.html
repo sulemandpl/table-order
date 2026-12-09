@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratings · Table Order v2 mockup</title>
+<link rel="stylesheet" href="staff-v1.css">
+<link rel="stylesheet" href="staff-additions.css">
+</head>
+<body>
+<a class="skip-link" href="#rt-main">Skip to the ratings</a>
+<div class="mock-bar" role="toolbar" aria-label="Mockup states (not part of the app)">
+  <a class="home" href="index.html">← All screens</a>
+  <span>Ratings (/staff/ratings) · state:</span>
+  <button type="button" data-show="ratings">Today's ratings</button>
+  <button type="button" data-show="not-enough">Not enough ratings yet</button>
+</div>
+
+<!-- STATE ratings: best and worst 3, then every rated dish (US10.2) -->
+<section class="mock-state" id="ratings" aria-label="Today's ratings">
+<div class="s-app">
+  <header class="s-header with-nav">
+    <div class="left"><div><div class="brand">Table Order · Staff</div><h1>Ratings</h1></div></div>
+    <div class="right"></div>
+    <div class="nav-row"><nav class="s-nav" aria-label="Staff screens"><a href="kitchen-board.html">Kitchen board</a><a href="specials.html">★ Specials</a><a href="sales.html">Sales</a><a href="ratings.html" aria-current="page">Ratings</a></nav><button class="signout" type="button">Sign out</button></div>
+  </header>
+  <main class="s-main" id="rt-main">
+    <div class="page-head"><div><h2>Today's ratings · Wed 9 Dec</h2><p>Score = share of 😊 happy − share of ☹️ unhappy. Only dishes with at least 2 ratings today are ranked.</p></div></div>
+    <div class="rank-wrap">
+      <section class="panel" aria-labelledby="best-h"><h3 id="best-h">👍 Best today</h3><p class="sub">Keep these going</p>
+        <ol class="rank best">
+          <li><span class="pos">1</span><span><strong>Crispy Calamari</strong><br><span class="age">4 ratings</span></span><span class="score">+100%</span></li>
+          <li><span class="pos">2</span><span><strong>Fresh Lemonade</strong><br><span class="age">5 ratings</span></span><span class="score">+60%</span></li>
+          <li><span class="pos">3</span><span><strong>Margherita Pizza</strong><br><span class="age">3 ratings</span></span><span class="score">+33%</span></li>
+        </ol></section>
+      <section class="panel" aria-labelledby="worst-h"><h3 id="worst-h">👎 Worst today</h3><p class="sub">Worth a look in the kitchen</p>
+        <ol class="rank worst">
+          <li><span class="pos">1</span><span><strong>Chicken Burger</strong><br><span class="age">4 ratings</span></span><span class="score">−50%</span></li>
+          <li><span class="pos">2</span><span><strong>Garden Soup</strong><br><span class="age">2 ratings</span></span><span class="score">0%</span></li>
+          <li><span class="pos">3</span><span><strong>Margherita Pizza</strong><br><span class="age">3 ratings</span></span><span class="score">+33%</span></li>
+        </ol></section>
+    </div>
+    <section class="panel" aria-labelledby="all-h"><h3 id="all-h">Every rated dish today</h3><p class="sub">Counts of each smiley</p>
+      <table class="data">
+        <thead><tr><th scope="col">Dish</th><th scope="col" class="r">😊 Happy</th><th scope="col" class="r">😐 Neutral</th><th scope="col" class="r">☹️ Unhappy</th><th scope="col" class="r">Ratings</th></tr></thead>
+        <tbody>
+          <tr><td>Chicken Burger</td><td class="r">1</td><td class="r">0</td><td class="r">3</td><td class="r">4</td></tr>
+          <tr><td>Crispy Calamari</td><td class="r">4</td><td class="r">0</td><td class="r">0</td><td class="r">4</td></tr>
+          <tr><td>Fresh Lemonade</td><td class="r">3</td><td class="r">2</td><td class="r">0</td><td class="r">5</td></tr>
+          <tr><td>Garden Soup</td><td class="r">1</td><td class="r">0</td><td class="r">1</td><td class="r">2</td></tr>
+          <tr><td>Margherita Pizza</td><td class="r">2</td><td class="r">0</td><td class="r">1</td><td class="r">3</td></tr>
+          <tr><td>Lemon Cheesecake</td><td class="r">1</td><td class="r">0</td><td class="r">0</td><td class="r">1 <span class="age">(not ranked)</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</section>
+
+<!-- STATE not-enough (AC10.2.3) -->
+<section class="mock-state" id="not-enough" aria-label="Not enough ratings yet">
+<div class="s-app">
+  <header class="s-header with-nav">
+    <div class="left"><div><div class="brand">Table Order · Staff</div><h1>Ratings</h1></div></div>
+    <div class="right"></div>
+    <div class="nav-row"><nav class="s-nav" aria-label="Staff screens"><a href="kitchen-board.html">Kitchen board</a><a href="specials.html">★ Specials</a><a href="sales.html">Sales</a><a href="ratings.html" aria-current="page">Ratings</a></nav><button class="signout" type="button">Sign out</button></div>
+  </header>
+  <main class="s-main">
+    <div class="page-head"><div><h2>Today's ratings · Wed 9 Dec</h2><p>Score = share of 😊 happy − share of ☹️ unhappy. Only dishes with at least 2 ratings today are ranked.</p></div></div>
+    <div class="notice notice-info" role="status" style="margin-bottom:20px"><span class="ico" aria-hidden="true">ℹ️</span><div><strong>Not enough ratings yet</strong><p>Best and worst appear once at least 2 dishes have 2 or more ratings today.</p></div></div>
+    <section class="panel"><h3>Every rated dish today</h3><p class="sub">Counts of each smiley</p>
+      <table class="data"><thead><tr><th scope="col">Dish</th><th scope="col" class="r">😊 Happy</th><th scope="col" class="r">😐 Neutral</th><th scope="col" class="r">☹️ Unhappy</th><th scope="col" class="r">Ratings</th></tr></thead>
+        <tbody><tr><td>Crispy Calamari</td><td class="r">2</td><td class="r">0</td><td class="r">0</td><td class="r">2</td></tr><tr><td>Iced Coffee</td><td class="r">0</td><td class="r">1</td><td class="r">0</td><td class="r">1</td></tr></tbody></table>
+    </section>
+  </main>
+</div>
+</section>
+
+<script src="switch.js"></script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 // One order on the bill (BR3.2): "Order #<n>", its status, the lines table (Item, Qty, Price, Amount) and "Subtotal".
+// v2 (U5; BR3.8, BR3.11): a row's options under the name; a removed row struck through at $0.00.
 import type { BillView } from './billView.ts';
 
 export function OrderCard({ order }: { order: BillView['orders'][number] }) {
@@ -38,8 +39,12 @@ export function OrderCard({ order }: { order: BillView['orders'][number] }) {
         </thead>
         <tbody>
           {order.rows.map((row, index) => (
-            <tr key={`${row.name}-${index}`}>
-              <td>{row.name}</td>
+            <tr key={`${row.name}-${index}`} className={row.removed ? 'removed' : undefined} data-testid={`bill-row-${order.number}-${index}`}>
+              <td>
+                {row.name}
+                {row.removed && <span className="sr-only"> (removed)</span>}
+                {row.options && <div className="opts">{row.options}</div>}
+              </td>
               <td className="r">{row.quantity}</td>
               <td className="r">{row.price}</td>
               <td className="r">{row.amount}</td>

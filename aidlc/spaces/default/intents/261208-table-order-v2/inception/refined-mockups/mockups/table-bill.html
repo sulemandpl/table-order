@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table bill · Table Order v2 mockup</title>
+<link rel="stylesheet" href="staff-v1.css">
+<link rel="stylesheet" href="staff-additions.css">
+</head>
+<body>
+<a class="skip-link" href="#bill-main">Skip to the bill</a>
+<div class="mock-bar" role="toolbar" aria-label="Mockup states (not part of the app)">
+  <a class="home" href="index.html">← All screens</a>
+  <span>Table bill (v1 look + v2 additions) · state:</span>
+  <button type="button" data-show="open">Options, swap and removal</button>
+</div>
+
+<!-- STATE open: v1's bill with option lines, a Changed line and a removed dish (FR5.4, FR8.4, FR8.5, AC3.3.4) -->
+<section class="mock-state" id="open" aria-label="Table 5 bill">
+<div class="s-app">
+  <header class="s-header with-nav">
+    <div class="left"><a class="back" href="kitchen-board.html">← Kitchen board</a><div><div class="brand">Table Order · Staff</div><h1>Table 5 bill</h1></div></div>
+    <div class="right"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+    <div class="nav-row"><nav class="s-nav" aria-label="Staff screens"><a href="kitchen-board.html" aria-current="page">Kitchen board</a><a href="specials.html">★ Specials</a><a href="sales.html">Sales</a><a href="ratings.html">Ratings</a></nav><button class="signout" type="button">Sign out</button></div>
+  </header>
+  <main class="s-main" id="bill-main">
+    <div class="bill-wrap">
+      <div>
+        <section class="bill-order open" aria-labelledby="o18"><div class="top"><h2 id="o18">Order #18</h2><span class="chip chip-pending"><span class="ico" aria-hidden="true">⏳</span>Pending · still open</span></div>
+          <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Chicken Burger<div class="age" style="font-weight:600">Mild</div></td><td class="r">1</td><td class="r">$13.50</td><td class="r">$13.50</td></tr>
+              <tr><td>Chicken Burger<div class="age" style="font-weight:600">Hot · No onions</div></td><td class="r">1</td><td class="r">$13.50</td><td class="r">$13.50</td></tr>
+              <tr><td>Crispy Calamari</td><td class="r">1</td><td class="r">$8.00</td><td class="r">$8.00</td></tr>
+            </tbody><tfoot><tr><td colspan="3">Subtotal</td><td class="r">$35.00</td></tr></tfoot></table></section>
+        <section class="bill-order open" aria-labelledby="o17"><div class="top"><h2 id="o17">Order #17</h2><span class="chip chip-preparing"><span class="ico" aria-hidden="true">🍳</span>Preparing · still open</span></div>
+          <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Chicken Burger <span class="chip chip-changed">⇄ Changed</span><div class="age" style="font-weight:600">Medium · was Mushroom Risotto ($14.00)</div></td><td class="r">1</td><td class="r">$13.50</td><td class="r">$13.50</td></tr>
+              <tr><td>Fresh Lemonade<div class="age" style="font-weight:600">Large</div></td><td class="r">1</td><td class="r">$5.00</td><td class="r">$5.00</td></tr>
+            </tbody><tfoot><tr><td colspan="3">Subtotal</td><td class="r">$18.50</td></tr></tfoot></table></section>
+        <section class="bill-order" aria-labelledby="o15"><div class="top"><h2 id="o15">Order #15</h2><span class="chip chip-completed"><span class="ico" aria-hidden="true">✓</span>Completed</span></div>
+          <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Garden Soup</td><td class="r">1</td><td class="r">$5.50</td><td class="r">$5.50</td></tr>
+              <tr style="color:var(--muted)"><td><s>Margherita Pizza</s><div class="age" style="font-weight:600">✕ Removed: unavailable · not charged</div></td><td class="r">—</td><td class="r">—</td><td class="r">$0.00</td></tr>
+            </tbody><tfoot><tr><td colspan="3">Subtotal</td><td class="r">$5.50</td></tr></tfoot></table></section>
+        <p class="reason" style="text-align:left">Cancelled orders and removed dishes are left off the bill.</p>
+      </div>
+      <aside class="summary-card" aria-labelledby="tot-h"><h2 id="tot-h">Table total</h2><div class="big">$59.00</div>
+        <div class="rows"><div><span>Order #18</span><span>$35.00</span></div><div><span>Order #17</span><span>$18.50</span></div><div><span>Order #15</span><span>$5.50</span></div></div>
+        <div class="open-list"><strong>⏳ Still open</strong><ul><li>Order #18 · Pending</li><li>Order #17 · Preparing</li></ul></div>
+        <button class="btn btn-primary btn-block" type="button" disabled>Close table</button>
+        <p class="reason">You can close the table once every order is Completed or Cancelled.</p></aside>
+    </div>
+  </main>
+</div>
+</section>
+
+<script src="switch.js"></script>
+</body>
+</html>

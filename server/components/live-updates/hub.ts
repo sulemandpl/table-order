@@ -1,4 +1,6 @@
 // The stream hub: who is connected, what each may see, catch-up and hand-over (BR4.2, BR4.3, BR4.6).
+// v2 (U5): staff-only events stay off diner streams, and staff streams are re-checked at each keep-alive and
+// closed with staff.signed_out (C13; BR1.6, BR1.7, BR9.1).
 import type { Database } from '../../db.ts';
 import type { LiveEvent } from '../../context.ts';
 import { eventsAfter, lastSequence, oldestKeptSequence } from './events.ts';
@@ -19,17 +21,32 @@ export interface StreamSink {
   end(): void;
 }
 
+/** v2 (BR1.6, BR1.7): a staff stream's sign-in, re-checked at every keep-alive. */
+export interface StaffSessionCheck {
+  tokenHash: string;
+  stillSignedIn: () => boolean;
+}
+
 interface Subscriber {
   filter: StreamFilter;
   sink: StreamSink;
   holding: boolean;
   held: LiveEvent[];
   lastSent: number;
+  staff: StaffSessionCheck | null;
 }
 
-export function matches(filter: StreamFilter, event: Pick<LiveEvent, 'tableId'>): boolean {
+/** BR9.1: a staff stream gets every event; a diner stream its table's and the no-table ones, never staff-only. */
+export function matches(filter: StreamFilter, event: Pick<LiveEvent, 'tableId'>, staffOnly = false): boolean {
   if ('scope' in filter) return true;
+  if (staffOnly) return false;
   return event.tableId === null || event.tableId === filter.tableId;
+}
+
+/** C13 staff.signed_out: never stored, sent only on the staff stream being closed. */
+export function formatSignedOut(): string {
+  const data = { type: 'staff.signed_out', tableId: null, at: new Date().toISOString(), data: {} };
+  return `event: staff.signed_out\ndata: ${JSON.stringify(data)}\n\n`;
 }
 
 export function formatEvent(event: LiveEvent): string {
@@ -66,9 +83,9 @@ export class StreamHub {
   }
 
   /** Called after commit (BR4.1). Held connections get it after their replay. */
-  broadcast(event: LiveEvent): void {
+  broadcast(event: LiveEvent, staffOnly = false): void {
     for (const subscriber of this.subscribers) {
-      if (!matches(subscriber.filter, event)) continue;
+      if (!matches(subscriber.filter, event, staffOnly)) continue;
       if (subscriber.holding) subscriber.held.push(event);
       else this.send(subscriber, event);
     }
@@ -78,8 +95,8 @@ export class StreamHub {
    * BR4.3: register for live events first, send stream.hello, then either stream.reload or the replay,
    * then the held live events above the last replayed sequence, in order.
    */
-  open(params: StreamParams, sink: StreamSink): () => void {
-    const subscriber: Subscriber = { filter: params.filter, sink, holding: true, held: [], lastSent: 0 };
+  open(params: StreamParams, sink: StreamSink, staff: StaffSessionCheck | null = null): () => void {
+    const subscriber: Subscriber = { filter: params.filter, sink, holding: true, held: [], lastSent: 0, staff };
     this.subscribers.add(subscriber);
     this.ensureKeepAlive();
     const unsubscribe = () => {
@@ -139,9 +156,45 @@ export class StreamHub {
     this.keepAlive = null;
   }
 
-  /** BR4.6: a comment line keeps each open stream alive. */
+  /** BR1.6, BR1.7: sends staff.signed_out on a staff stream and closes it. */
+  private signOff(subscriber: Subscriber): void {
+    this.subscribers.delete(subscriber);
+    try {
+      subscriber.sink.write(formatSignedOut());
+      subscriber.sink.end();
+    } catch (error) {
+      console.error('A staff stream did not close cleanly:', error);
+    }
+    if (this.subscribers.size === 0) this.stopKeepAlive();
+  }
+
+  /** BR1.6: Sign out closes that sign-in's staff streams. Answers how many. */
+  endStaffSession(tokenHash: string): number {
+    let count = 0;
+    for (const subscriber of [...this.subscribers]) {
+      if (subscriber.staff?.tokenHash !== tokenHash) continue;
+      this.signOff(subscriber);
+      count += 1;
+    }
+    return count;
+  }
+
+  /** BR4.6: a comment line keeps each open stream alive. v2 (BR1.7): staff streams re-check their sign-in first. */
   ping(): void {
-    for (const subscriber of this.subscribers) {
+    for (const subscriber of [...this.subscribers]) {
+      if (subscriber.staff) {
+        let signedIn: boolean;
+        try {
+          signedIn = subscriber.staff.stillSignedIn();
+        } catch (error) {
+          console.error('Re-checking a staff stream\'s sign-in failed:', error);
+          signedIn = false;
+        }
+        if (!signedIn) {
+          this.signOff(subscriber);
+          continue;
+        }
+      }
       try {
         subscriber.sink.write(': ping\n\n');
       } catch (error) {

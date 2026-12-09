@@ -1,4 +1,6 @@
 // The Cart screen's parts (interaction-spec: CartLine, QuantityStepper, PlaceOrderBar, the Order placed panel).
+// v2 (U5): test ids and focus use the cart line id (the item id for a dish added without options, so v1's ids
+// still hold), and a line shows its options under the name (BR3.8).
 import { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 import type { CartLineView } from './cartView.ts';
@@ -15,13 +17,13 @@ export function QuantityStepper({
   locked?: boolean;
   onStep: (delta: 1 | -1) => void;
 }) {
-  const noteId = `limit-${line.itemId}`;
+  const noteId = `limit-${line.cartLineId}`;
   return (
-    <div className="stepper" role="group" aria-label={`Quantity of ${line.name}`} data-testid={`stepper-${line.itemId}`}>
-      <button type="button" aria-label={`One less ${line.name}`} disabled={locked} data-testid={`minus-${line.itemId}`} onClick={() => onStep(-1)}>
+    <div className="stepper" role="group" aria-label={`Quantity of ${line.name}`} data-testid={`stepper-${line.cartLineId}`}>
+      <button type="button" aria-label={`One less ${line.name}`} disabled={locked} data-testid={`minus-${line.cartLineId}`} onClick={() => onStep(-1)}>
         −
       </button>
-      <output aria-live="polite" data-testid={`qty-${line.itemId}`}>
+      <output aria-live="polite" data-testid={`qty-${line.cartLineId}`}>
         {line.quantity}
       </output>
       <button
@@ -29,7 +31,7 @@ export function QuantityStepper({
         aria-label={`One more ${line.name}`}
         disabled={locked || !line.canIncrease}
         aria-describedby={line.limitNote ? noteId : undefined}
-        data-testid={`plus-${line.itemId}`}
+        data-testid={`plus-${line.cartLineId}`}
         onClick={() => onStep(1)}
       >
         +
@@ -52,12 +54,17 @@ export function CartLine({
   onRemove: () => void;
 }) {
   return (
-    <li className={`line${line.soldOut ? ' soldout' : ''}`} data-testid={`line-${line.itemId}`} data-line={line.itemId} data-sold-out={line.soldOut ? 'true' : 'false'}>
-      <div className={`thumb${line.soldOut ? ' u2-thumb-off' : ''}`} aria-hidden="true">
+    <li className={`line${line.soldOut ? ' soldout' : ''}`} data-testid={`line-${line.cartLineId}`} data-line={line.cartLineId} data-item={line.itemId} data-sold-out={line.soldOut ? 'true' : 'false'}>
+      <div className={`art ${line.categoryId}${line.soldOut ? ' u2-thumb-off' : ''}`} aria-hidden="true">
         {line.image}
       </div>
       <div className="info">
         <h3>{line.name}</h3>
+        {line.options !== '' && (
+          <div className="opts" data-testid={`line-opts-${line.cartLineId}`}>
+            {line.options}
+          </div>
+        )}
         {line.soldOut ? (
           <>
             <span className="chip chip-soldout">
@@ -72,7 +79,7 @@ export function CartLine({
           <>
             <div className="each num">{money(line.priceCents)} each</div>
             {line.limitNote && (
-              <div className="limit-note" id={`limit-${line.itemId}`}>
+              <div className="limit-note" id={`limit-${line.cartLineId}`}>
                 {line.limitNote}
               </div>
             )}
@@ -85,7 +92,7 @@ export function CartLine({
           type="button"
           aria-label={`Remove ${line.name}`}
           disabled={locked}
-          data-testid={`remove-${line.itemId}`}
+          data-testid={`remove-${line.cartLineId}`}
           onClick={onRemove}
         >
           Remove
@@ -93,7 +100,7 @@ export function CartLine({
       ) : (
         <QuantityStepper line={line} locked={locked} onStep={onStep} />
       )}
-      <div className="sub" data-testid={`line-total-${line.itemId}`}>
+      <div className="sub" data-testid={`line-total-${line.cartLineId}`}>
         {line.soldOut && <span className="sr-only">was </span>}
         {money(line.lineTotalCents)}
       </div>
@@ -145,12 +152,11 @@ export function PlaceOrderBar({
       <div className="total-row">
         <span>
           Total
-          {count > 0 && (
-            <span className="num u2-count" data-testid="cart-items">
-              {' '}
-              · {itemsLabel(count)}
-            </span>
-          )}
+          {/* v2 mockup cart "empty": the count shows even at "0 items". */}
+          <span className="num u2-count" data-testid="cart-items">
+            {' '}
+            · {itemsLabel(count)}
+          </span>
         </span>
         {totalCents === null ? (
           <span className="skel u2-skel-total" aria-hidden="true" />

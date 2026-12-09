@@ -1,5 +1,6 @@
 // The screens' HTTP client (contract C6): JSON in and out, ErrorBody turned into ApiError,
-// a 10-second timeout on every call.
+// a 10-second timeout on every call. v2 (U5, C15): a 401 SIGN_IN_REQUIRED is also told to onSignInRequired
+// listeners, so the staff shell shows the PIN screen. The staff_session cookie goes with every same-origin call.
 
 export const TIMEOUT_MS = 10_000;
 
@@ -22,6 +23,26 @@ export class ApiError extends Error {
 }
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
+
+/** v2 (C15, BR1.8): who hears a 401 SIGN_IN_REQUIRED; the staff shell then shows the PIN screen. */
+const signInListeners = new Set<(error: ApiError) => void>();
+
+export function onSignInRequired(listener: (error: ApiError) => void): () => void {
+  signInListeners.add(listener);
+  return () => {
+    signInListeners.delete(listener);
+  };
+}
+
+function tellSignInRequired(error: ApiError): void {
+  signInListeners.forEach((listener) => {
+    try {
+      listener(error);
+    } catch (failure) {
+      console.error('A sign-in listener failed:', failure);
+    }
+  });
+}
 
 let fetchImpl: FetchLike = (input, init) => fetch(input, init);
 
@@ -63,12 +84,14 @@ async function call<T>(method: string, path: string, body?: unknown, timeoutMs =
   }
   if (!res.ok) {
     const error = (payload as { error?: { code?: unknown; message?: unknown; details?: unknown } } | null)?.error;
-    throw new ApiError(
+    const failure = new ApiError(
       res.status,
       typeof error?.code === 'string' ? error.code : 'INTERNAL_ERROR',
       typeof error?.message === 'string' ? error.message : 'Something went wrong. Please try again.',
       error?.details && typeof error.details === 'object' ? (error.details as Record<string, unknown>) : undefined,
     );
+    if (failure.status === 401 && failure.code === 'SIGN_IN_REQUIRED') tellSignInRequired(failure);
+    throw failure;
   }
   return payload as T;
 }

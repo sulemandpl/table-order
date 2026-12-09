@@ -1,7 +1,14 @@
 // The Menu screen (U2; US1.1 to US1.3; BR1.1 to BR1.7, BR4.x; contract C6): the categories with their item cards,
 // the sticky category pills in the shell's header, "+ Add", live sold-out marks and the "View cart" bar in the dock.
+// v2 (U5; US3.1, US3.2; BR3.4, BR3.5, BR11.1): the options sheet, the 12-line limit, the menu-top slot and the
+// cart-add-notice gate.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { cartCount, getCartStore, useCart } from '../../cart/cartStore.ts';
+import { LINE_LIMIT_TEXT, LINE_LIMIT_TITLE, cartCount, getCartStore, useCart } from '../../cart/cartStore.ts';
+import { hasOptions } from '../../menu/optionsView.ts';
+import { Slot, cartAddNotice } from '../../slots/Slot.tsx';
+import type { CartAddNotice } from '../../slots/slotRegistry.ts';
+import { CartAddDialog } from './parts/CartAddDialog.tsx';
+import { OptionsSheet } from './parts/OptionsSheet.tsx';
 import type { ScreenProps } from '../../shell/DinerShell.tsx';
 import { HeaderSlot } from '../../shell/ShellContext.tsx';
 import { Announcer, Notice, prefersReducedMotion } from './parts/common.tsx';
@@ -24,6 +31,9 @@ export default function MenuScreen({ tableId = 0 }: ScreenProps) {
   const cart = useCart(tableId);
   const [announcement, setAnnouncement] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [sheetItem, setSheetItem] = useState<MenuItem | null>(null);
+  const [limitNotice, setLimitNotice] = useState(false);
+  const [gate, setGate] = useState<{ notice: CartAddNotice; proceed: () => void } | null>(null);
   const sections = useRef<Array<HTMLElement | null>>([]);
   const pillLock = useRef<{ index: number; until: number } | null>(null);
 
@@ -77,10 +87,30 @@ export default function MenuScreen({ tableId = 0 }: ScreenProps) {
   // BR2.8: while an order is being sent from this table's cart, "+ Add" does nothing.
   const locked = cartLocked(cart);
 
+  /** BR3.4, BR3.5, BR11.1: the cart-add-notice gate, then the cart; a 13th line is refused with the reason. */
+  const addToCart = (item: MenuItem, choiceIds: string[] | undefined, quantity: number) => {
+    if (cartLocked(getCartStore().get(tableId))) return;
+    const lines = [{ itemId: item.id, quantity, choiceIds }];
+    const add = () => {
+      const result = getCartStore().addLine(tableId, item.id, choiceIds, quantity);
+      if (result.added) {
+        setLimitNotice(false);
+        setAnnouncement(addedAnnouncement(item.name, cartCount(result.state.lines)));
+      } else if (result.reason === 'line-limit') {
+        setLimitNotice(true);
+        setAnnouncement(LINE_LIMIT_TITLE);
+      }
+    };
+    const notice = cartAddNotice(lines, { tableId, action: 'add' });
+    if (notice) setGate({ notice, proceed: add });
+    else add();
+  };
+
+  // BR3.4: "+ Add" adds a dish without options at once; a dish with options opens the sheet.
   const onAdd = (item: MenuItem) => {
     if (cartLocked(getCartStore().get(tableId))) return;
-    const next = cart.add(item.id);
-    setAnnouncement(addedAnnouncement(item.name, cartCount(next.lines)));
+    if (hasOptions(item)) setSheetItem(item);
+    else addToCart(item, undefined, 1);
   };
 
   return (
@@ -110,6 +140,20 @@ export default function MenuScreen({ tableId = 0 }: ScreenProps) {
         </Notice>
       )}
 
+      {limitNotice && (
+        <div className="notice notice-info u5-limit-notice" role="status" data-testid="line-limit-notice">
+          <span className="ico" aria-hidden="true">
+            ℹ️
+          </span>
+          <div>
+            <strong>{LINE_LIMIT_TITLE}</strong>
+            <p>{LINE_LIMIT_TEXT}</p>
+          </div>
+        </div>
+      )}
+
+      {load.state === 'ok' && <Slot name="menu-top" tableId={tableId} />}
+
       {load.state === 'ok' &&
         categories.map((category, index) => (
           <section
@@ -126,12 +170,36 @@ export default function MenuScreen({ tableId = 0 }: ScreenProps) {
               {category.name}
             </h2>
             {category.items.map((item) => (
-              <MenuItemCard key={item.id} item={item} inCart={inCart.get(item.id) ?? 0} locked={locked} onAdd={onAdd} />
+              <MenuItemCard key={item.id} item={item} tableId={tableId} inCart={inCart.get(item.id) ?? 0} locked={locked} onAdd={onAdd} />
             ))}
           </section>
         ))}
 
       <Announcer text={announcement} testId="menu-announcer" />
+
+      {sheetItem && (
+        <OptionsSheet
+          item={sheetItem}
+          onClose={() => setSheetItem(null)}
+          onAdd={(choiceIds, quantity) => {
+            const item = sheetItem;
+            setSheetItem(null);
+            addToCart(item, choiceIds, quantity);
+          }}
+        />
+      )}
+
+      {gate && (
+        <CartAddDialog
+          notice={gate.notice}
+          onConfirm={() => {
+            const { proceed } = gate;
+            setGate(null);
+            proceed();
+          }}
+          onCancel={() => setGate(null)}
+        />
+      )}
 
       {/* The amount needs the menu's prices, so the bar waits for the menu. */}
       <HeaderSlot name="dock">{bar.visible && load.state === 'ok' && <CartSummaryBar tableId={tableId} meta={bar.meta} />}</HeaderSlot>

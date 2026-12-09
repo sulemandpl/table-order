@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales · Table Order v2 mockup</title>
+<link rel="stylesheet" href="staff-v1.css">
+<link rel="stylesheet" href="staff-additions.css">
+</head>
+<body>
+<a class="skip-link" href="#sales-main">Skip to the sales</a>
+<div class="mock-bar" role="toolbar" aria-label="Mockup states (not part of the app)">
+  <a class="home" href="index.html">← All screens</a>
+  <span>Sales (/staff/sales) · state:</span>
+  <button type="button" data-show="days">Last 30 days</button>
+  <button type="button" data-show="day">A day's visits</button>
+  <button type="button" data-show="no-visits">A day with no visits</button>
+</div>
+
+<!-- STATE days: bar chart of takings above the table of days (Q14, US11.1) -->
+<section class="mock-state" id="days" aria-label="Last 30 days">
+<div class="s-app">
+  <header class="s-header with-nav">
+    <div class="left"><div><div class="brand">Table Order · Staff</div><h1>Sales</h1></div></div>
+    <div class="right"></div>
+    <div class="nav-row"><nav class="s-nav" aria-label="Staff screens"><a href="kitchen-board.html">Kitchen board</a><a href="specials.html">★ Specials</a><a href="sales.html" aria-current="page">Sales</a><a href="ratings.html">Ratings</a></nav><button class="signout" type="button">Sign out</button></div>
+  </header>
+  <main class="s-main" id="sales-main">
+    <div class="page-head"><div><h2>Past visits and sales</h2><p>The last 30 days, by the restaurant's local day. A visit counts on the day its table was closed.</p></div></div>
+    <section class="panel chart" aria-labelledby="ch-h"><h3 id="ch-h">Takings by day</h3><p class="sub">10 Nov to 9 Dec 2026 · today is highlighted · the table below has every figure</p>
+      <svg viewBox="0 0 900 200" role="img" aria-label="Bar chart of takings for the last 30 days; the same figures are in the table below.">
+        <line class="axis" x1="0" y1="170" x2="900" y2="170"/>
+        <rect class="bar" x="6"   y="96"  width="18" height="74"/><rect class="bar" x="36"  y="80"  width="18" height="90"/><rect class="bar" x="66"  y="58"  width="18" height="112"/><rect class="bar" x="96"  y="44"  width="18" height="126"/><rect class="bar" x="126" y="70"  width="18" height="100"/><rect class="bar" x="156" y="166" width="18" height="4"/><rect class="bar" x="186" y="100" width="18" height="70"/>
+        <rect class="bar" x="216" y="88"  width="18" height="82"/><rect class="bar" x="246" y="76"  width="18" height="94"/><rect class="bar" x="276" y="52"  width="18" height="118"/><rect class="bar" x="306" y="40"  width="18" height="130"/><rect class="bar" x="336" y="66"  width="18" height="104"/><rect class="bar" x="366" y="168" width="18" height="2"/><rect class="bar" x="396" y="104" width="18" height="66"/>
+        <rect class="bar" x="426" y="92"  width="18" height="78"/><rect class="bar" x="456" y="72"  width="18" height="98"/><rect class="bar" x="486" y="56"  width="18" height="114"/><rect class="bar" x="516" y="36"  width="18" height="134"/><rect class="bar" x="546" y="62"  width="18" height="108"/><rect class="bar" x="576" y="168" width="18" height="2"/><rect class="bar" x="606" y="98"  width="18" height="72"/>
+        <rect class="bar" x="636" y="86"  width="18" height="84"/><rect class="bar" x="666" y="74"  width="18" height="96"/><rect class="bar" x="696" y="170" width="18" height="0"/><rect class="bar" x="726" y="60"  width="18" height="110"/><rect class="bar" x="756" y="38"  width="18" height="132"/><rect class="bar" x="786" y="170" width="18" height="0"/><rect class="bar" x="816" y="64"  width="18" height="106"/>
+        <rect class="bar" x="846" y="120" width="18" height="50"/><rect class="bar today" x="876" y="145" width="18" height="25"/>
+        <text x="6" y="188">10 Nov</text><text x="216" y="188">17 Nov</text><text x="426" y="188">24 Nov</text><text x="636" y="188">1 Dec</text><text x="846" y="188">9 Dec</text>
+      </svg>
+    </section>
+    <section class="panel" aria-labelledby="tb-h"><h3 id="tb-h">Day by day</h3><p class="sub">Newest first. Open a day to see its visits.</p>
+      <table class="data">
+        <thead><tr><th scope="col">Day</th><th scope="col" class="r">Visits</th><th scope="col" class="r">Takings</th><th scope="col">Best sellers</th><th scope="col" class="r">Avg. order to Completed</th></tr></thead>
+        <tbody>
+          <tr class="row-link"><td><a href="?state=day">Wed 9 Dec · today</a></td><td class="r">4</td><td class="r">$231.50</td><td class="sellers">Chicken Burger, Fresh Lemonade, Margherita Pizza</td><td class="r">13 min</td></tr>
+          <tr class="row-link"><td><a href="?state=day">Tue 8 Dec</a></td><td class="r">7</td><td class="r">$455.00</td><td class="sellers">Margherita Pizza, Chicken Burger, Iced Coffee</td><td class="r">15 min</td></tr>
+          <tr class="row-link"><td><a href="?state=day">Mon 7 Dec</a></td><td class="r">14</td><td class="r">$968.50</td><td class="sellers">Chicken Burger, Mushroom Risotto, Fresh Lemonade</td><td class="r">17 min</td></tr>
+          <tr class="row-link"><td><a href="?state=no-visits">Sun 6 Dec</a></td><td class="r">0</td><td class="r">$0.00</td><td class="sellers">—</td><td class="r na">n/a</td></tr>
+          <tr class="row-link"><td><a href="?state=day">Sat 5 Dec</a></td><td class="r">19</td><td class="r">$1,213.00</td><td class="sellers">Margherita Pizza, Chicken Burger, Chocolate Lava Cake</td><td class="r">18 min</td></tr>
+          <tr class="row-link"><td><a href="?state=day">Fri 4 Dec</a></td><td class="r">16</td><td class="r">$1,011.50</td><td class="sellers">Chicken Burger, Margherita Pizza, Fresh Lemonade</td><td class="r">16 min</td></tr>
+          <tr class="row-link"><td><a href="?state=day">Thu 3 Dec</a></td><td class="r">2</td><td class="r">$0.00</td><td class="sellers">— (every order was cancelled)</td><td class="r na">n/a</td></tr>
+          <tr><td colspan="5" class="na" style="height:40px">…23 more days, to Tue 10 Nov</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</section>
+
+<!-- STATE day: one day's visits (US11.2) -->
+<section class="mock-state" id="day" aria-label="Visits on Tue 8 Dec">
+<div class="s-app">
+  <header class="s-header with-nav">
+    <div class="left"><a class="back" href="?state=days">← All days</a><div><div class="brand">Table Order · Staff</div><h1>Tue 8 Dec</h1></div></div>
+    <div class="right"></div>
+    <div class="nav-row"><nav class="s-nav" aria-label="Staff screens"><a href="kitchen-board.html">Kitchen board</a><a href="specials.html">★ Specials</a><a href="sales.html" aria-current="page">Sales</a><a href="ratings.html">Ratings</a></nav><button class="signout" type="button">Sign out</button></div>
+  </header>
+  <main class="s-main">
+    <div class="page-head"><div><h2>7 visits · $455.00</h2><p>Each table closed on Tue 8 Dec, with its bill total.</p></div></div>
+    <section class="panel">
+      <table class="data">
+        <thead><tr><th scope="col">Table</th><th scope="col">Opened</th><th scope="col">Closed</th><th scope="col" class="r">Total</th></tr></thead>
+        <tbody>
+          <tr><td>Table 7</td><td>21:02</td><td>22:15</td><td class="r">$84.50</td></tr>
+          <tr><td>Table 2</td><td>20:31</td><td>21:48</td><td class="r">$61.00</td></tr>
+          <tr><td>Table 5</td><td>19:44</td><td>21:05</td><td class="r">$92.00</td></tr>
+          <tr><td>Table 9</td><td>19:10</td><td>20:22</td><td class="r">$58.50</td></tr>
+          <tr><td>Table 3</td><td>13:05</td><td>14:02</td><td class="r">$47.00</td></tr>
+          <tr><td>Table 1</td><td>12:40</td><td>13:31</td><td class="r">$66.50</td></tr>
+          <tr><td>Table 5</td><td>12:12</td><td>12:58</td><td class="r">$45.50</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</section>
+
+<!-- STATE no-visits (AC11.2.2) -->
+<section class="mock-state" id="no-visits" aria-label="Visits on Sun 6 Dec">
+<div class="s-app">
+  <header class="s-header with-nav">
+    <div class="left"><a class="back" href="?state=days">← All days</a><div><div class="brand">Table Order · Staff</div><h1>Sun 6 Dec</h1></div></div>
+    <div class="right"></div>
+    <div class="nav-row"><nav class="s-nav" aria-label="Staff screens"><a href="kitchen-board.html">Kitchen board</a><a href="specials.html">★ Specials</a><a href="sales.html" aria-current="page">Sales</a><a href="ratings.html">Ratings</a></nav><button class="signout" type="button">Sign out</button></div>
+  </header>
+  <main class="s-main">
+    <div class="empty"><div class="art" aria-hidden="true">📅</div><h2>There were no visits that day</h2><p>No table was closed on Sun 6 Dec.</p><a class="btn btn-secondary" href="?state=days">Back to all days</a></div>
+  </main>
+</div>
+</section>
+
+<script src="switch.js"></script>
+</body>
+</html>

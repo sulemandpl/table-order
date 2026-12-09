@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu · Table Order v2 mockup</title>
+<link rel="stylesheet" href="design-system.css">
+</head>
+<body>
+<a class="skip-link" href="#menu-main">Skip to the menu</a>
+<div class="mock-bar" role="toolbar" aria-label="Mockup states (not part of the app)">
+  <a class="home" href="index.html">← All screens</a>
+  <span>Menu · state:</span>
+  <button type="button" data-show="menu">Allergies set</button>
+  <button type="button" data-show="two-allergens">Two allergens match</button>
+  <button type="button" data-show="no-allergies">No allergies</button>
+  <button type="button" data-show="special">Chef's special running</button>
+  <button type="button" data-show="options">Options sheet</button>
+  <button type="button" data-show="service">Service sheet</button>
+  <button type="button" data-show="called">Waiter called</button>
+  <button type="button" data-show="allergies">My allergies</button>
+  <button type="button" data-show="ready">Order ready</button>
+  <button type="button" data-show="recovery">Recovery: unavailable</button>
+  <button type="button" data-show="recovery-folded">Recovery folded</button>
+  <button type="button" data-show="recovery-delayed">Recovery: delayed, nothing fits</button>
+  <button type="button" data-show="loading">Loading</button>
+  <button type="button" data-show="reconnecting">Reconnecting</button>
+</div>
+
+<!-- STATE menu: allergies Milk and Peanuts set on this phone; unsafe dishes marked (US4.2) -->
+<section class="mock-state" id="menu" aria-label="Menu with allergies set">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header">
+      <div class="row"><div><div class="brand">Table Order</div><h1>Menu</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div>
+      <nav class="pills" aria-label="Menu categories">
+        <a class="pill" href="#c-starters" aria-current="true">Starters</a><a class="pill" href="#c-mains">Mains</a><a class="pill" href="#c-desserts">Desserts</a><a class="pill" href="#c-drinks">Drinks</a>
+      </nav>
+    </header>
+    <main class="d-main" id="menu-main">
+      <section class="cat" id="c-starters" aria-labelledby="h-starters"><h2 id="h-starters">Starters</h2>
+        <article class="item"><div class="art starters"><img src="art/bruschetta.svg" alt=""></div><div class="body"><h3>Tomato Bruschetta</h3><p class="desc">Grilled bread, ripe tomatoes, basil and olive oil.</p><p class="opts-hint">Options available</p><div class="price-row"><span class="price">$6.50</span><button class="add" type="button" aria-label="Add Tomato Bruschetta, choose options">+ Add</button></div></div></article>
+        <article class="item"><div class="art starters"><img src="art/calamari.svg" alt=""></div><div class="body"><h3>Crispy Calamari</h3><p class="desc">Lightly fried squid with lemon and garlic mayo.</p><div class="price-row"><span class="incart">✓ 1 in cart</span><span class="price">$8.00</span><button class="add" type="button" aria-label="Add Crispy Calamari">+ Add</button></div></div></article>
+        <article class="item"><div class="art starters"><img src="art/garden-soup.svg" alt=""></div><div class="body"><h3>Garden Soup</h3><p class="desc">Seasonal vegetables, slow-cooked, with warm bread.</p><div class="price-row"><span class="price">$5.50</span><button class="add" type="button" aria-label="Add Garden Soup">+ Add</button></div></div></article>
+      </section>
+      <section class="cat" id="c-mains" aria-labelledby="h-mains"><h2 id="h-mains">Mains</h2>
+        <article class="item unsafe"><div class="art mains"><img src="art/margherita-pizza.svg" alt=""></div><div class="body"><h3>Margherita Pizza</h3><p class="desc">Tomato, mozzarella and fresh basil on a thin crust.</p><div class="marks"><span class="allergy"><span class="ico" aria-hidden="true">🛡</span>Contains milk</span></div><div class="price-row"><span class="price">$12.00</span><button class="add" type="button" aria-label="Add Margherita Pizza, choose options">+ Add</button></div></div></article>
+        <article class="item"><div class="art mains"><img src="art/chicken-burger.svg" alt=""></div><div class="body"><h3>Chicken Burger</h3><p class="desc">Grilled chicken, lettuce and house sauce, with fries.</p><p class="opts-hint">Choose spice · options available</p><div class="price-row"><span class="incart">✓ 2 in cart</span><span class="price">$13.50</span><button class="add" type="button" aria-label="Add Chicken Burger, choose options">+ Add</button></div></div></article>
+        <article class="item unsafe"><div class="art mains"><img src="art/mushroom-risotto.svg" alt=""></div><div class="body"><h3>Mushroom Risotto</h3><p class="desc">Creamy arborio rice with wild mushrooms and parmesan.</p><div class="marks"><span class="allergy"><span class="ico" aria-hidden="true">🛡</span>Contains milk</span></div><div class="price-row"><span class="price">$14.00</span><button class="add" type="button" aria-label="Add Mushroom Risotto, choose options">+ Add</button></div></div></article>
+      </section>
+      <section class="cat" id="c-desserts" aria-labelledby="h-desserts"><h2 id="h-desserts">Desserts</h2>
+        <article class="item unsafe"><div class="art desserts"><img src="art/lava-cake.svg" alt=""></div><div class="body"><h3>Chocolate Lava Cake</h3><p class="desc">Warm chocolate cake with a molten centre.</p><div class="marks"><span class="allergy"><span class="ico" aria-hidden="true">🛡</span>Contains milk</span></div><div class="price-row"><span class="price">$7.00</span><button class="add" type="button" aria-label="Add Chocolate Lava Cake">+ Add</button></div></div></article>
+        <article class="item unsafe"><div class="art desserts"><img src="art/lemon-cheesecake.svg" alt=""></div><div class="body"><h3>Lemon Cheesecake</h3><p class="desc">Baked cheesecake with a zesty lemon top.</p><div class="marks"><span class="allergy"><span class="ico" aria-hidden="true">🛡</span>Contains milk</span></div><div class="price-row"><span class="price">$6.50</span><button class="add" type="button" aria-label="Add Lemon Cheesecake">+ Add</button></div></div></article>
+        <article class="item unsafe"><div class="art desserts"><img src="art/vanilla-ice-cream.svg" alt=""></div><div class="body"><h3>Vanilla Ice Cream</h3><p class="desc">Two scoops with a crisp wafer.</p><div class="marks"><span class="allergy"><span class="ico" aria-hidden="true">🛡</span>Contains milk</span></div><div class="price-row"><span class="price">$4.50</span><button class="add" type="button" aria-label="Add Vanilla Ice Cream">+ Add</button></div></div></article>
+      </section>
+      <section class="cat" id="c-drinks" aria-labelledby="h-drinks"><h2 id="h-drinks">Drinks</h2>
+        <article class="item"><div class="art drinks"><img src="art/lemonade.svg" alt=""></div><div class="body"><h3>Fresh Lemonade</h3><p class="desc">Squeezed to order, lightly sweet.</p><p class="opts-hint">Choose a size</p><div class="price-row"><span class="price">$4.00</span><button class="add" type="button" aria-label="Add Fresh Lemonade, choose options">+ Add</button></div></div></article>
+        <article class="item unsafe"><div class="art drinks"><img src="art/iced-coffee.svg" alt=""></div><div class="body"><h3>Iced Coffee</h3><p class="desc">Cold brew over ice, with milk if you like.</p><div class="marks"><span class="allergy"><span class="ico" aria-hidden="true">🛡</span>Contains milk</span></div><div class="price-row"><span class="price">$4.50</span><button class="add" type="button" aria-label="Add Iced Coffee, choose options">+ Add</button></div></div></article>
+        <article class="item"><div class="art drinks"><img src="art/sparkling-water.svg" alt=""></div><div class="body"><h3>Sparkling Water</h3><p class="desc">Chilled, with a slice of lime.</p><p class="opts-hint">Choose a size</p><div class="price-row"><span class="price">$3.00</span><button class="add" type="button" aria-label="Add Sparkling Water, choose options">+ Add</button></div></div></article>
+      </section>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="fab-row"><button class="fab" type="button" aria-haspopup="dialog" aria-label="Service and allergies">🛎</button></div>
+    <div class="summary"><a class="btn btn-primary" href="cart.html"><span>View cart</span><span class="num">3 items · $35.00</span></a></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html" aria-current="page"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html"><span class="ico" aria-hidden="true">🛒</span>Cart<span class="badge">3</span></a><a class="tab" href="my-orders.html"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE two-allergens: this phone has Milk and Eggs set; each matching allergen is named (AC4.2.2) -->
+<section class="mock-state" id="two-allergens" aria-label="Menu with two matching allergens">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header">
+      <div class="row"><div><div class="brand">Table Order</div><h1>Menu</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div>
+      <nav class="pills" aria-label="Menu categories">
+        <a class="pill" href="#c2-starters">Starters</a><a class="pill" href="#c2-mains">Mains</a><a class="pill" href="#c2-desserts" aria-current="true">Desserts</a><a class="pill" href="#c2-drinks">Drinks</a>
+      </nav>
+    </header>
+    <main class="d-main">
+      <section class="cat" id="c2-desserts" aria-labelledby="h2-desserts"><h2 id="h2-desserts">Desserts</h2>
+        <article class="item unsafe"><div class="art desserts"><img src="art/lava-cake.svg" alt=""></div><div class="body"><h3>Chocolate Lava Cake</h3><p class="desc">Warm chocolate cake with a molten centre.</p><div class="marks"><span class="allergy"><span class="ico" aria-hidden="true">🛡</span>Contains eggs, milk</span></div><div class="price-row"><span class="price">$7.00</span><button class="add" type="button" aria-label="Add Chocolate Lava Cake">+ Add</button></div></div></article>
+        <article class="item unsafe"><div class="art desserts"><img src="art/lemon-cheesecake.svg" alt=""></div><div class="body"><h3>Lemon Cheesecake</h3><p class="desc">Baked cheesecake with a zesty lemon top.</p><div class="marks"><span class="allergy"><span class="ico" aria-hidden="true">🛡</span>Contains eggs, milk</span></div><div class="price-row"><span class="price">$6.50</span><button class="add" type="button" aria-label="Add Lemon Cheesecake">+ Add</button></div></div></article>
+        <article class="item unsafe"><div class="art desserts"><img src="art/vanilla-ice-cream.svg" alt=""></div><div class="body"><h3>Vanilla Ice Cream</h3><p class="desc">Two scoops with a crisp wafer.</p><div class="marks"><span class="allergy"><span class="ico" aria-hidden="true">🛡</span>Contains eggs, milk</span></div><div class="price-row"><span class="price">$4.50</span><button class="add" type="button" aria-label="Add Vanilla Ice Cream">+ Add</button></div></div></article>
+      </section>
+      <section class="cat" id="c2-drinks" aria-labelledby="h2-drinks"><h2 id="h2-drinks">Drinks</h2>
+        <article class="item"><div class="art drinks"><img src="art/lemonade.svg" alt=""></div><div class="body"><h3>Fresh Lemonade</h3><p class="desc">Squeezed to order, lightly sweet.</p><p class="opts-hint">Choose a size</p><div class="price-row"><span class="price">$4.00</span><button class="add" type="button" aria-label="Add Fresh Lemonade, choose options">+ Add</button></div></div></article>
+        <article class="item unsafe"><div class="art drinks"><img src="art/iced-coffee.svg" alt=""></div><div class="body"><h3>Iced Coffee</h3><p class="desc">Cold brew over ice, with milk if you like.</p><div class="marks"><span class="allergy"><span class="ico" aria-hidden="true">🛡</span>Contains milk</span></div><div class="price-row"><span class="price">$4.50</span><button class="add" type="button" aria-label="Add Iced Coffee, choose options">+ Add</button></div></div></article>
+      </section>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="fab-row"><button class="fab" type="button" aria-haspopup="dialog" aria-label="Service and allergies">🛎</button></div>
+    <div class="summary"><a class="btn btn-primary" href="cart.html"><span>View cart</span><span class="num">3 items · $35.00</span></a></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html" aria-current="page"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html"><span class="ico" aria-hidden="true">🛒</span>Cart<span class="badge">3</span></a><a class="tab" href="my-orders.html"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE no-allergies: exactly as v1 behaves (no marks), in the new look (FR6.4) -->
+<section class="mock-state" id="no-allergies" aria-label="Menu with no allergies set">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header">
+      <div class="row"><div><div class="brand">Table Order</div><h1>Menu</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div>
+      <nav class="pills" aria-label="Menu categories"><a class="pill" href="#" aria-current="false">Starters</a><a class="pill" href="#" aria-current="true">Mains</a><a class="pill" href="#">Desserts</a><a class="pill" href="#">Drinks</a></nav>
+    </header>
+    <main class="d-main no-summary">
+      <section class="cat"><h2>Mains</h2>
+        <article class="item"><div class="art mains"><img src="art/margherita-pizza.svg" alt=""></div><div class="body"><h3>Margherita Pizza</h3><p class="desc">Tomato, mozzarella and fresh basil on a thin crust.</p><p class="opts-hint">Choose spice · options available</p><div class="price-row"><span class="price">$12.00</span><button class="add" type="button">+ Add</button></div></div></article>
+        <article class="item"><div class="art mains"><img src="art/chicken-burger.svg" alt=""></div><div class="body"><h3>Chicken Burger</h3><p class="desc">Grilled chicken, lettuce and house sauce, with fries.</p><p class="opts-hint">Choose spice · options available</p><div class="price-row"><span class="price">$13.50</span><button class="add" type="button">+ Add</button></div></div></article>
+        <article class="item soldout"><div class="art mains"><img src="art/mushroom-risotto.svg" alt=""></div><div class="body"><h3>Mushroom Risotto</h3><p class="desc">Creamy arborio rice with wild mushrooms and parmesan.</p><div class="price-row"><span class="price">$14.00</span><button class="add" type="button" disabled>⊘ Sold out</button></div></div></article>
+      </section>
+      <section class="cat"><h2>Desserts</h2>
+        <article class="item"><div class="art desserts"><img src="art/lava-cake.svg" alt=""></div><div class="body"><h3>Chocolate Lava Cake</h3><p class="desc">Warm chocolate cake with a molten centre.</p><div class="price-row"><span class="price">$7.00</span><button class="add" type="button">+ Add</button></div></div></article>
+      </section>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="fab-row"><button class="fab" type="button" aria-haspopup="dialog" aria-label="Service and allergies">🛎</button></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html" aria-current="page"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html"><span class="ico" aria-hidden="true">🛒</span>Cart</a><a class="tab" href="my-orders.html"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE special: a chef's special is running (US5.2, Q7) -->
+<section class="mock-state" id="special" aria-label="Menu with a chef's special running">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header">
+      <div class="row"><div><div class="brand">Table Order</div><h1>Menu</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div>
+      <nav class="pills" aria-label="Menu categories"><a class="pill pill-special" href="#special-card" aria-current="true"><span aria-hidden="true">★</span>Special</a><a class="pill" href="#">Starters</a><a class="pill" href="#">Mains</a><a class="pill" href="#">Desserts</a><a class="pill" href="#">Drinks</a></nav>
+    </header>
+    <main class="d-main">
+      <article class="special-card" id="special-card" aria-labelledby="sp-name">
+        <div class="ribbon"><span aria-hidden="true">★</span>Chef's special · today only</div>
+        <div class="row"><div class="art special"><img src="art/truffle-tagliatelle.svg" alt=""></div>
+          <div class="body" style="flex:1;min-width:0"><h3 id="sp-name">Truffle Tagliatelle</h3><p class="desc" style="color:var(--muted);font-size:14px;margin:4px 0 0">Fresh egg pasta, black truffle and parmesan cream.</p></div></div>
+        <div class="meta"><span class="countdown" role="timer" aria-label="24 minutes 12 seconds left"><span aria-hidden="true">⏱</span>24:12 left</span><span class="left-count"><span aria-hidden="true">🍽</span>7 left</span><span class="allergy"><span class="ico" aria-hidden="true">🛡</span>Contains milk</span></div>
+        <div class="price-row" style="display:flex;align-items:center;justify-content:space-between"><span class="price" style="font-size:18px">$16.00</span><button class="add" type="button" aria-label="Add Truffle Tagliatelle, choose options">+ Add</button></div>
+      </article>
+      <section class="cat"><h2>Starters</h2>
+        <article class="item"><div class="art starters"><img src="art/bruschetta.svg" alt=""></div><div class="body"><h3>Tomato Bruschetta</h3><p class="desc">Grilled bread, ripe tomatoes, basil and olive oil.</p><div class="price-row"><span class="price">$6.50</span><button class="add" type="button">+ Add</button></div></div></article>
+        <article class="item"><div class="art starters"><img src="art/calamari.svg" alt=""></div><div class="body"><h3>Crispy Calamari</h3><p class="desc">Lightly fried squid with lemon and garlic mayo.</p><div class="price-row"><span class="price">$8.00</span><button class="add" type="button">+ Add</button></div></div></article>
+      </section>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="fab-row"><button class="fab" type="button" aria-haspopup="dialog" aria-label="Service and allergies">🛎</button></div>
+    <div class="summary"><a class="btn btn-primary" href="cart.html"><span>View cart</span><span class="num">3 items · $35.00</span></a></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html" aria-current="page"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html"><span class="ico" aria-hidden="true">🛒</span>Cart<span class="badge">3</span></a><a class="tab" href="my-orders.html"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE options: the options sheet (Q2, US3.1): Margherita Pizza, Medium, Extra cheese, qty 2 = $27.00 -->
+<section class="mock-state" id="options" aria-label="Options sheet">
+<div class="phone-stage"><div class="phone">
+  <div class="screen" aria-hidden="true">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>Menu</h1></div><span class="table-badge">🍽 Table 5</span></div>
+      <nav class="pills"><span class="pill">Starters</span><span class="pill" aria-current="true">Mains</span><span class="pill">Desserts</span><span class="pill">Drinks</span></nav></header>
+    <main class="d-main"><section class="cat"><h2>Mains</h2>
+      <article class="item"><div class="art mains"><img src="art/margherita-pizza.svg" alt=""></div><div class="body"><h3>Margherita Pizza</h3><p class="desc">Tomato, mozzarella and fresh basil on a thin crust.</p><div class="price-row"><span class="price">$12.00</span><span class="add">+ Add</span></div></div></article>
+    </section></main>
+  </div>
+  <div class="sheet-scrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="opt-title">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head"><div class="opt-hero" style="margin:0"><div class="art mains"><img src="art/margherita-pizza.svg" alt=""></div><div><h2 id="opt-title">Margherita Pizza</h2><p>Tomato, mozzarella and fresh basil on a thin crust.</p><p class="num" style="color:var(--ink);font-weight:700;margin-top:6px">$12.00</p></div></div><button class="close-x" type="button" aria-label="Close options">✕</button></div>
+    <div class="sheet-body">
+      <div class="marks" style="margin-bottom:14px"><span class="allergy"><span class="ico" aria-hidden="true">🛡</span>Contains milk</span></div>
+      <fieldset class="group"><legend>Spice level <span class="rule">Choose 1</span></legend>
+        <label class="choice"><input type="radio" name="spice"><span class="nm">Mild</span><span class="pr">+$0.00</span></label>
+        <label class="choice on"><input type="radio" name="spice" checked><span class="nm">Medium</span><span class="pr">+$0.00</span></label>
+        <label class="choice"><input type="radio" name="spice"><span class="nm">Hot</span><span class="pr">+$0.00</span></label>
+      </fieldset>
+      <fieldset class="group"><legend>Extras <span class="rule">Choose any</span></legend>
+        <label class="choice on"><input type="checkbox" checked><span class="nm">Extra cheese</span><span class="pr">+$1.50</span></label>
+        <label class="choice"><input type="checkbox"><span class="nm">No basil</span><span class="pr">+$0.00</span></label>
+      </fieldset>
+      <div class="qty-row"><strong>Quantity</strong><div class="stepper" role="group" aria-label="Quantity"><button type="button" aria-label="One fewer">−</button><output aria-live="polite">2</output><button type="button" aria-label="One more">+</button></div></div>
+    </div>
+    <div class="sheet-foot"><button class="btn btn-primary btn-block" type="button" style="justify-content:space-between"><span>Add 2 to cart</span><span class="num" aria-live="polite">$27.00</span></button></div>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE service: the floating 🛎 button's sheet (Q3, Q6, US8.1, US4.1) -->
+<section class="mock-state" id="service" aria-label="Service sheet">
+<div class="phone-stage"><div class="phone">
+  <div class="screen" aria-hidden="true">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>Menu</h1></div><span class="table-badge">🍽 Table 5</span></div>
+      <nav class="pills"><span class="pill" aria-current="true">Starters</span><span class="pill">Mains</span><span class="pill">Desserts</span><span class="pill">Drinks</span></nav></header>
+    <main class="d-main"><section class="cat"><h2>Starters</h2>
+      <article class="item"><div class="art starters"><img src="art/bruschetta.svg" alt=""></div><div class="body"><h3>Tomato Bruschetta</h3><p class="desc">Grilled bread, ripe tomatoes, basil and olive oil.</p><div class="price-row"><span class="price">$6.50</span><span class="add">+ Add</span></div></div></article>
+    </section></main>
+  </div>
+  <div class="sheet-scrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="svc-title">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head"><div><h2 id="svc-title">How can we help?</h2><p>Table 5</p></div><button class="close-x" type="button" aria-label="Close">✕</button></div>
+    <div class="sheet-body">
+      <button class="svc" type="button"><span class="ico" aria-hidden="true">🛎</span><span><strong>Call the waiter</strong><span class="sub">Someone comes to your table</span></span></button>
+      <button class="svc" type="button"><span class="ico" aria-hidden="true">🧾</span><span><strong>Ask for the bill</strong><span class="sub">Staff bring your table's bill</span></span></button>
+      <button class="svc" type="button"><span class="ico" aria-hidden="true">🛡</span><span><strong>My allergies</strong><span class="sub">Milk, Peanuts</span></span></button>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE called: the waiter was called; the same button again changes nothing (AC8.1.1, AC8.1.2) -->
+<section class="mock-state" id="called" aria-label="Waiter called">
+<div class="phone-stage"><div class="phone">
+  <div class="screen" aria-hidden="true">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>Menu</h1></div><span class="table-badge">🍽 Table 5</span></div>
+      <nav class="pills"><span class="pill" aria-current="true">Starters</span><span class="pill">Mains</span><span class="pill">Desserts</span><span class="pill">Drinks</span></nav></header>
+    <main class="d-main"><section class="cat"><h2>Starters</h2>
+      <article class="item"><div class="art starters"><img src="art/bruschetta.svg" alt=""></div><div class="body"><h3>Tomato Bruschetta</h3><p class="desc">Grilled bread, ripe tomatoes, basil and olive oil.</p><div class="price-row"><span class="price">$6.50</span><span class="add">+ Add</span></div></div></article>
+    </section></main>
+  </div>
+  <div class="sheet-scrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="called-title">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head"><div><h2 id="called-title">How can we help?</h2><p>Table 5</p></div><button class="close-x" type="button" aria-label="Close">✕</button></div>
+    <div class="sheet-body">
+      <div class="notice notice-success" role="status" style="margin-bottom:12px"><span class="ico" aria-hidden="true">🚶</span><div><strong>Staff are on the way</strong><p>We've let the team know you called the waiter.</p></div></div>
+      <button class="svc waiting" type="button" aria-disabled="true"><span class="ico" aria-hidden="true">🛎</span><span><strong>Call the waiter</strong><span class="sub">Called just now</span></span><span class="state">✓ Waiting</span></button>
+      <button class="svc" type="button"><span class="ico" aria-hidden="true">🧾</span><span><strong>Ask for the bill</strong><span class="sub">Staff bring your table's bill</span></span></button>
+      <button class="svc" type="button"><span class="ico" aria-hidden="true">🛡</span><span><strong>My allergies</strong><span class="sub">Milk, Peanuts</span></span></button>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE allergies: the allergy sheet with the 14 allergens (US4.1) -->
+<section class="mock-state" id="allergies" aria-label="My allergies sheet">
+<div class="phone-stage"><div class="phone">
+  <div class="screen" aria-hidden="true">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>Menu</h1></div><span class="table-badge">🍽 Table 5</span></div></header>
+  </div>
+  <div class="sheet-scrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="alg-title">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head"><div><h2 id="alg-title">My allergies</h2><p>Kept on this phone for your next visits. We mark dishes that contain them and warn you before you order one.</p></div><button class="close-x" type="button" aria-label="Close">✕</button></div>
+    <div class="sheet-body">
+      <fieldset class="group"><legend>Choose any <span class="rule">2 chosen</span></legend>
+      <div class="allergen-grid">
+        <label class="choice"><input type="checkbox"><span class="nm">Celery</span></label>
+        <label class="choice"><input type="checkbox"><span class="nm">Gluten</span></label>
+        <label class="choice"><input type="checkbox"><span class="nm">Crustaceans</span></label>
+        <label class="choice"><input type="checkbox"><span class="nm">Eggs</span></label>
+        <label class="choice"><input type="checkbox"><span class="nm">Fish</span></label>
+        <label class="choice"><input type="checkbox"><span class="nm">Lupin</span></label>
+        <label class="choice on"><input type="checkbox" checked><span class="nm">Milk</span></label>
+        <label class="choice"><input type="checkbox"><span class="nm">Molluscs</span></label>
+        <label class="choice"><input type="checkbox"><span class="nm">Mustard</span></label>
+        <label class="choice"><input type="checkbox"><span class="nm">Tree nuts</span></label>
+        <label class="choice on"><input type="checkbox" checked><span class="nm">Peanuts</span></label>
+        <label class="choice"><input type="checkbox"><span class="nm">Sesame</span></label>
+        <label class="choice"><input type="checkbox"><span class="nm">Soya</span></label>
+        <label class="choice"><input type="checkbox"><span class="nm">Sulphites</span></label>
+      </div></fieldset>
+    </div>
+    <div class="sheet-foot" style="display:flex;gap:10px"><button class="btn btn-secondary" type="button">Clear all</button><button class="btn btn-primary" type="button" style="flex:1">Save</button></div>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE ready: the order-ready banner under the header (Q9, US7.1) -->
+<section class="mock-state" id="ready" aria-label="Order ready banner">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header">
+      <div class="row"><div><div class="brand">Table Order</div><h1>Menu</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div>
+      <nav class="pills" aria-label="Menu categories"><a class="pill" href="#" aria-current="true">Starters</a><a class="pill" href="#">Mains</a><a class="pill" href="#">Desserts</a><a class="pill" href="#">Drinks</a></nav>
+    </header>
+    <div class="ready-banner" role="status" aria-live="assertive"><span class="ico" aria-hidden="true">✅</span><div><strong>Order #16 is ready</strong><span class="sub">It's on its way to your table.</span></div><button class="x" type="button" aria-label="Dismiss">✕</button></div>
+    <main class="d-main">
+      <section class="cat"><h2>Starters</h2>
+        <article class="item"><div class="art starters"><img src="art/bruschetta.svg" alt=""></div><div class="body"><h3>Tomato Bruschetta</h3><p class="desc">Grilled bread, ripe tomatoes, basil and olive oil.</p><div class="price-row"><span class="price">$6.50</span><button class="add" type="button">+ Add</button></div></div></article>
+        <article class="item"><div class="art starters"><img src="art/calamari.svg" alt=""></div><div class="body"><h3>Crispy Calamari</h3><p class="desc">Lightly fried squid with lemon and garlic mayo.</p><div class="price-row"><span class="price">$8.00</span><button class="add" type="button">+ Add</button></div></div></article>
+      </section>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="fab-row"><button class="fab" type="button" aria-haspopup="dialog" aria-label="Service and allergies">🛎</button></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html" aria-current="page"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html"><span class="ico" aria-hidden="true">🛒</span>Cart</a><a class="tab" href="my-orders.html"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE recovery: Mushroom Risotto unavailable; this phone (milk, peanuts) sees only Chicken Burger (US6.2, Q8) -->
+<section class="mock-state" id="recovery" aria-label="Recovery offer, dish unavailable">
+<div class="phone-stage"><div class="phone">
+  <div class="screen" aria-hidden="true">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>Menu</h1></div><span class="table-badge">🍽 Table 5</span></div></header>
+  </div>
+  <div class="sheet-scrim"></div>
+  <div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="rec-title" aria-describedby="rec-desc">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head"><div><h2 id="rec-title">A dish in order #16 is off</h2><p id="rec-desc">Choose what we do instead.</p></div><button class="close-x" type="button" aria-label="Fold this away for now">⌄</button></div>
+    <div class="sheet-body">
+      <div class="recover-head"><span class="ico" aria-hidden="true">⚠️</span><div><strong>Mushroom Risotto · Medium</strong>Unavailable: the kitchen has run out</div><span class="timer" role="timer" aria-label="4 minutes 12 seconds to choose">4:12</span></div>
+      <p style="font-weight:700;margin:0 0 8px">Swap it for</p>
+      <button class="alt" type="button"><div class="art mains"><img src="art/chicken-burger.svg" alt=""></div><div class="info"><strong>Chicken Burger · Medium</strong><span>Ready in about 15 min · $13.50, $0.50 less</span></div><span class="go">Swap →</span></button>
+      <p class="filtered-note">Dishes with milk or peanuts are left out, as you asked.</p>
+      <button class="btn btn-secondary btn-block" type="button">Remove this dish</button>
+      <p class="filtered-note" style="text-align:center;margin-top:10px">If nobody chooses in time, the dish is removed and you won't pay for it.</p>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE recovery-folded: the offer folded into a bar above the tab bar -->
+<section class="mock-state" id="recovery-folded" aria-label="Recovery offer folded">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header">
+      <div class="row"><div><div class="brand">Table Order</div><h1>Menu</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div>
+      <nav class="pills" aria-label="Menu categories"><a class="pill" href="#" aria-current="true">Starters</a><a class="pill" href="#">Mains</a><a class="pill" href="#">Desserts</a><a class="pill" href="#">Drinks</a></nav>
+    </header>
+    <main class="d-main">
+      <section class="cat"><h2>Starters</h2>
+        <article class="item"><div class="art starters"><img src="art/bruschetta.svg" alt=""></div><div class="body"><h3>Tomato Bruschetta</h3><p class="desc">Grilled bread, ripe tomatoes, basil and olive oil.</p><div class="price-row"><span class="price">$6.50</span><button class="add" type="button">+ Add</button></div></div></article>
+        <article class="item"><div class="art starters"><img src="art/garden-soup.svg" alt=""></div><div class="body"><h3>Garden Soup</h3><p class="desc">Seasonal vegetables, slow-cooked, with warm bread.</p><div class="price-row"><span class="price">$5.50</span><button class="add" type="button">+ Add</button></div></div></article>
+      </section>
+    </main>
+  </div>
+  <div class="dock">
+    <button class="fold-bar" type="button" aria-haspopup="dialog"><span aria-hidden="true">⚠️</span><span>Mushroom Risotto is unavailable: choose what to do</span><span class="t" role="timer">3:48</span></button>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html" aria-current="page"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html"><span class="ico" aria-hidden="true">🛒</span>Cart</a><a class="tab" href="my-orders.html"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE recovery-delayed: Margherita Pizza delayed, nothing fits (AC6.2.4) -->
+<section class="mock-state" id="recovery-delayed" aria-label="Recovery offer, dish delayed, no alternatives">
+<div class="phone-stage"><div class="phone">
+  <div class="screen" aria-hidden="true">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>Menu</h1></div><span class="table-badge">🍽 Table 5</span></div></header>
+  </div>
+  <div class="sheet-scrim"></div>
+  <div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="del-title">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head"><div><h2 id="del-title">A dish in order #17 is running late</h2><p>Choose what we do.</p></div><button class="close-x" type="button" aria-label="Fold this away for now">⌄</button></div>
+    <div class="sheet-body">
+      <div class="recover-head"><span class="ico" aria-hidden="true">⏳</span><div><strong>Margherita Pizza · Mild</strong>Delayed: it will take longer than usual</div><span class="timer" role="timer">4:55</span></div>
+      <p class="filtered-note">No other main is as quick and costs the same or less.</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn btn-primary btn-block" type="button">Keep waiting</button>
+        <button class="btn btn-secondary btn-block" type="button">Remove this dish</button>
+      </div>
+      <p class="filtered-note" style="text-align:center;margin-top:10px">If nobody chooses in time, the dish stays on your order.</p>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- STATE loading -->
+<section class="mock-state" id="loading" aria-label="Menu loading">
+<div class="phone-stage"><div class="phone">
+  <div class="screen" aria-busy="true">
+    <header class="d-header"><div class="row"><div><div class="brand">Table Order</div><h1>Menu</h1></div><span class="table-badge">🍽 Table 5</span></div>
+      <div class="pills"><span class="skel" style="width:88px;height:44px;border-radius:999px"></span><span class="skel" style="width:72px;height:44px;border-radius:999px"></span><span class="skel" style="width:92px;height:44px;border-radius:999px"></span></div></header>
+    <main class="d-main no-summary">
+      <span class="skel" style="display:block;width:120px;height:24px;margin:6px 0 14px"></span>
+      <div class="item"><span class="skel" style="width:80px;height:80px;border-radius:16px"></span><div class="body"><span class="skel" style="height:16px;width:60%"></span><span class="skel" style="height:12px;width:90%;margin-top:8px"></span><span class="skel" style="height:12px;width:40%;margin-top:16px"></span></div></div>
+      <div class="item"><span class="skel" style="width:80px;height:80px;border-radius:16px"></span><div class="body"><span class="skel" style="height:16px;width:50%"></span><span class="skel" style="height:12px;width:85%;margin-top:8px"></span><span class="skel" style="height:12px;width:40%;margin-top:16px"></span></div></div>
+      <p class="sr-only" role="status">Loading the menu…</p>
+    </main>
+  </div>
+  <div class="dock"><nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html" aria-current="page"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html"><span class="ico" aria-hidden="true">🛒</span>Cart</a><a class="tab" href="my-orders.html"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav></div>
+</div></div>
+</section>
+
+<!-- STATE reconnecting: live connection down; catches up on reconnect, special included (AC5.2.4) -->
+<section class="mock-state" id="reconnecting" aria-label="Menu reconnecting">
+<div class="phone-stage"><div class="phone">
+  <div class="screen">
+    <header class="d-header">
+      <div class="row"><div><div class="brand">Table Order</div><h1>Menu</h1></div><span class="table-badge"><span aria-hidden="true">🍽</span>Table 5</span></div>
+      <nav class="pills" aria-label="Menu categories"><a class="pill" href="#" aria-current="true">Starters</a><a class="pill" href="#">Mains</a><a class="pill" href="#">Desserts</a><a class="pill" href="#">Drinks</a></nav>
+      <div class="banner-offline" role="status"><span aria-hidden="true">⟳</span>Reconnecting… live updates will catch up.</div>
+    </header>
+    <main class="d-main no-summary">
+      <section class="cat"><h2>Starters</h2>
+        <article class="item"><div class="art starters"><img src="art/bruschetta.svg" alt=""></div><div class="body"><h3>Tomato Bruschetta</h3><p class="desc">Grilled bread, ripe tomatoes, basil and olive oil.</p><div class="price-row"><span class="price">$6.50</span><button class="add" type="button">+ Add</button></div></div></article>
+      </section>
+    </main>
+  </div>
+  <div class="dock">
+    <div class="fab-row"><button class="fab" type="button" aria-haspopup="dialog" aria-label="Service and allergies">🛎</button></div>
+    <nav class="tabbar" aria-label="Diner tabs"><a class="tab" href="menu.html" aria-current="page"><span class="ico" aria-hidden="true">📖</span>Menu</a><a class="tab" href="cart.html"><span class="ico" aria-hidden="true">🛒</span>Cart</a><a class="tab" href="my-orders.html"><span class="ico" aria-hidden="true">🧾</span>My orders</a></nav>
+  </div>
+</div></div>
+</section>
+
+<script src="switch.js"></script>
+</body>
+</html>

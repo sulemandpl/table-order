@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff sign-in · Table Order v2 mockup</title>
+<link rel="stylesheet" href="staff-v1.css">
+<link rel="stylesheet" href="staff-additions.css">
+</head>
+<body>
+<div class="mock-bar" role="toolbar" aria-label="Mockup states (not part of the app)">
+  <a class="home" href="index.html">← All screens</a>
+  <span>Staff PIN (every /staff page until signed in) · state:</span>
+  <button type="button" data-show="pin">Enter PIN</button>
+  <button type="button" data-show="typing">3 digits typed</button>
+  <button type="button" data-show="wrong">Wrong PIN</button>
+  <button type="button" data-show="locked">5 wrong: wait</button>
+  <button type="button" data-show="expired">Sign-in expired</button>
+</div>
+
+<!-- STATE pin: shown in place of any staff page (US1.2, Q12) -->
+<section class="mock-state" id="pin" aria-label="Enter the staff PIN">
+<main class="pin-page"><div class="pin-card">
+  <div class="lock" aria-hidden="true">🔒</div>
+  <h1>Staff sign-in</h1><p class="lead">Enter the staff PIN to open the kitchen board.</p>
+  <label class="sr-only" for="pin1">Staff PIN</label><input class="pin-input" id="pin1" type="password" inputmode="numeric" autocomplete="off" maxlength="6">
+  <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="pin-msg" aria-live="polite"></p>
+  <div class="keypad" role="group" aria-label="Number pad"><button class="key" type="button">1</button><button class="key" type="button">2</button><button class="key" type="button">3</button><button class="key" type="button">4</button><button class="key" type="button">5</button><button class="key" type="button">6</button><button class="key" type="button">7</button><button class="key" type="button">8</button><button class="key" type="button">9</button><button class="key ghost" type="button" aria-label="Clear">Clear</button><button class="key" type="button">0</button><button class="key ghost" type="button" aria-label="Delete last digit">⌫</button></div>
+  <button class="btn btn-primary btn-block" type="button" disabled>Sign in</button>
+</div></main>
+</section>
+
+<!-- STATE typing -->
+<section class="mock-state" id="typing" aria-label="PIN being typed">
+<main class="pin-page"><div class="pin-card">
+  <div class="lock" aria-hidden="true">🔒</div>
+  <h1>Staff sign-in</h1><p class="lead">Enter the staff PIN to open the kitchen board.</p>
+  <div class="dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+  <p class="pin-msg" aria-live="polite"><span class="sr-only">3 digits entered</span></p>
+  <div class="keypad" role="group" aria-label="Number pad"><button class="key" type="button">1</button><button class="key" type="button">2</button><button class="key" type="button">3</button><button class="key" type="button">4</button><button class="key" type="button">5</button><button class="key" type="button">6</button><button class="key" type="button">7</button><button class="key" type="button">8</button><button class="key" type="button">9</button><button class="key ghost" type="button">Clear</button><button class="key" type="button">0</button><button class="key ghost" type="button" aria-label="Delete last digit">⌫</button></div>
+  <button class="btn btn-primary btn-block" type="button" disabled>Sign in</button>
+</div></main>
+</section>
+
+<!-- STATE wrong -->
+<section class="mock-state" id="wrong" aria-label="Wrong PIN">
+<main class="pin-page"><div class="pin-card">
+  <div class="lock" aria-hidden="true">🔒</div>
+  <h1>Staff sign-in</h1><p class="lead">Enter the staff PIN to open the kitchen board.</p>
+  <div class="dots shake" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="pin-msg err" role="alert">That PIN isn't right. 3 tries left before a short wait.</p>
+  <div class="keypad" role="group" aria-label="Number pad"><button class="key" type="button">1</button><button class="key" type="button">2</button><button class="key" type="button">3</button><button class="key" type="button">4</button><button class="key" type="button">5</button><button class="key" type="button">6</button><button class="key" type="button">7</button><button class="key" type="button">8</button><button class="key" type="button">9</button><button class="key ghost" type="button">Clear</button><button class="key" type="button">0</button><button class="key ghost" type="button" aria-label="Delete last digit">⌫</button></div>
+  <button class="btn btn-primary btn-block" type="button" disabled>Sign in</button>
+</div></main>
+</section>
+
+<!-- STATE locked: 5 wrong PINs, 30 s wait (US1.4) -->
+<section class="mock-state" id="locked" aria-label="Too many wrong PINs">
+<main class="pin-page"><div class="pin-card">
+  <div class="lock" aria-hidden="true">⏳</div>
+  <h1>Staff sign-in</h1><p class="lead">Enter the staff PIN to open the kitchen board.</p>
+  <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="pin-msg wait" role="timer" aria-live="polite">Too many wrong PINs. Try again in 24 seconds.</p>
+  <div class="keypad" role="group" aria-label="Number pad"><button class="key" type="button" disabled>1</button><button class="key" type="button" disabled>2</button><button class="key" type="button" disabled>3</button><button class="key" type="button" disabled>4</button><button class="key" type="button" disabled>5</button><button class="key" type="button" disabled>6</button><button class="key" type="button" disabled>7</button><button class="key" type="button" disabled>8</button><button class="key" type="button" disabled>9</button><button class="key ghost" type="button" disabled>Clear</button><button class="key" type="button" disabled>0</button><button class="key ghost" type="button" disabled aria-label="Delete last digit">⌫</button></div>
+  <button class="btn btn-primary btn-block" type="button" disabled>Sign in</button>
+</div></main>
+</section>
+
+<!-- STATE expired: sign-in older than 12 hours (AC1.2.4) -->
+<section class="mock-state" id="expired" aria-label="Sign-in expired">
+<main class="pin-page"><div class="pin-card">
+  <div class="lock" aria-hidden="true">🔒</div>
+  <h1>Please sign in again</h1><p class="lead">Your sign-in on this device has ended. Enter the staff PIN to carry on.</p>
+  <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="pin-msg" aria-live="polite"></p>
+  <div class="keypad" role="group" aria-label="Number pad"><button class="key" type="button">1</button><button class="key" type="button">2</button><button class="key" type="button">3</button><button class="key" type="button">4</button><button class="key" type="button">5</button><button class="key" type="button">6</button><button class="key" type="button">7</button><button class="key" type="button">8</button><button class="key" type="button">9</button><button class="key ghost" type="button">Clear</button><button class="key" type="button">0</button><button class="key ghost" type="button" aria-label="Delete last digit">⌫</button></div>
+  <button class="btn btn-primary btn-block" type="button" disabled>Sign in</button>
+</div></main>
+</section>
+
+<script src="switch.js"></script>
+</body>
+</html>

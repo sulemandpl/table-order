@@ -1,11 +1,13 @@
 // The staff Kitchen board (U3; US3.1 to US3.3; BR1.1 to BR4.3), inside U1's staff shell (contract C6).
 // Loads GET /api/board at once and on every stream.reload, applies live events to one ticket at a time,
 // moves orders one step forward, and opens the Menu availability panel beside the board.
+// v2 (U5, C15): the board-top slot in the board header (U7's chime toggle).
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ApiError, apiGet, apiSend } from '../../api/client.ts';
 import type { LiveMessage } from '../../live/liveClient.ts';
 import type { ScreenProps } from '../../shell/DinerShell.tsx';
 import { HeaderSlot, useShellEvents } from '../../shell/ShellContext.tsx';
+import { Slot } from '../../slots/Slot.tsx';
 import { AvailabilityPanel } from './board/AvailabilityPanel.tsx';
 import { advanceOrderStatus, applyEvent, buildBoard, countOpen, findOrder, type BoardDto, type BoardState, type Order } from './board/boardState.ts';
 import { CountChips } from './board/CountChips.tsx';
@@ -185,6 +187,7 @@ export default function KitchenBoardScreen(_props: ScreenProps) {
       </h2>
       <HeaderSlot name="below">{board && <CountChips pending={counts.pending} preparing={counts.preparing} />}</HeaderSlot>
       <HeaderSlot name="actions">
+        <Slot name="board-top" />
         <button
           ref={panelButton}
           className="btn btn-secondary"

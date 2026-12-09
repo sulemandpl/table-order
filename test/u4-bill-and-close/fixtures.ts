@@ -39,12 +39,20 @@ export function storedEvents(ctx: ServerContext): Array<{ type: string; tableId:
 
 /** One order as the bill screen receives it (contract C3). */
 export function billOrder(number: number, status: OrderStatus, lines: Array<[string, number, number]>): Order {
-  const views = lines.map(([itemName, unitPriceCents, quantity]) => ({
+  // v2 (U5): lines carry C10's fields beside v1's (BR3.10); a line without options looks as in v1.
+  const views = lines.map(([itemName, unitPriceCents, quantity], index) => ({
+    lineId: `line-${number}-${index + 1}`,
     itemId: itemName.toLowerCase().replace(/[^a-z]+/g, '-'),
     itemName,
+    name: itemName,
     unitPriceCents,
+    priceCents: unitPriceCents,
     quantity,
     lineTotalCents: unitPriceCents * quantity,
+    options: [],
+    state: 'active' as const,
+    removedReason: null,
+    replacedBy: null,
   }));
   return {
     number,

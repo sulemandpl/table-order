@@ -1,11 +1,12 @@
 // The Kitchen board's state (U3; BR1.1 to BR1.6): the 10 table cards built from GET /api/board (C3),
 // and the live events (C4) applied to exactly one ticket or card. Pure functions, no React, so Vitest
-// covers every rule in the Node environment.
+// covers every rule in the Node environment. v2 (U5): C10 lines; line swaps and removals reload the board.
 import type { LiveEnvelope } from '../../../live/liveClient.ts';
+import type { LineLike } from '../../../orders/lineView.ts';
 
 export type OrderStatus = 'PENDING' | 'PREPARING' | 'COMPLETED' | 'CANCELLED';
 
-export interface OrderLine {
+export interface OrderLine extends LineLike {
   itemId: string;
   itemName: string;
   unitPriceCents: number;
@@ -215,6 +216,10 @@ export function applyEvent(state: BoardState, event: LiveEnvelope): ApplyResult 
       const next = setOrderStatus(state, number, status, changedAt);
       return next ? { state: next, reload: false } : { state, reload: true };
     }
+    // v2 (U5, C13): a swapped or removed line changes an order's lines; the board is read again.
+    case 'order.line_swapped':
+    case 'order.line_removed':
+      return { state, reload: true };
     case 'table.closed': {
       const tableId = event.tableId;
       if (tableId === null || !state.cards.some((card) => card.tableId === tableId)) return { state, reload: true };

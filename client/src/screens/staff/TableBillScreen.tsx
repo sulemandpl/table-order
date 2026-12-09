@@ -17,7 +17,8 @@ import './TableBillScreen.css';
 
 type Load = { status: 'loading' } | { status: 'loaded'; bill: Bill } | { status: 'failed'; message: string };
 
-const BILL_EVENTS = new Set(['order.placed', 'order.status_changed', 'order.cancelled', 'table.closed']);
+// v2 (U5, C13): a swapped or removed line changes the bill too.
+const BILL_EVENTS = new Set(['order.placed', 'order.status_changed', 'order.cancelled', 'table.closed', 'order.line_swapped', 'order.line_removed']);
 
 function SkeletonBill() {
   return (

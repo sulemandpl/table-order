@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen board · Table Order v2 mockup</title>
+<link rel="stylesheet" href="staff-v1.css">
+<link rel="stylesheet" href="staff-additions.css">
+</head>
+<body>
+<a class="skip-link" href="#board-main">Skip to the tables</a>
+<div class="mock-bar" role="toolbar" aria-label="Mockup states (not part of the app)">
+  <a class="home" href="index.html">← All screens</a>
+  <span>Kitchen board (v1 look + v2 additions) · state:</span>
+  <button type="button" data-show="board">Timers, calls, new order</button>
+  <button type="button" data-show="marked">Dish marked unavailable</button>
+  <button type="button" data-show="muted">Chime muted</button>
+</div>
+
+<!-- STATE board: v1's board with v2's additions only (C6, C7, F4: FR2.2, FR5.4, FR8.1, FR9, FR10) -->
+<section class="mock-state" id="board" aria-label="Kitchen board">
+<div class="s-app">
+  <header class="s-header with-nav">
+    <div class="left"><div><div class="brand">Table Order · Staff</div><h1>Kitchen board</h1></div>
+      <div class="counts" aria-label="Open orders"><span class="chip chip-pending"><span class="ico" aria-hidden="true">⏳</span>2 Pending</span><span class="chip chip-preparing"><span class="ico" aria-hidden="true">🍳</span>2 Preparing</span></div></div>
+    <div class="right"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span>
+      <label class="switch mute"><span>🔔 Chime on</span><input type="checkbox" role="switch" aria-label="Mute the new-order chime"><span class="track mute-track"></span></label>
+      <button class="btn btn-secondary" type="button" aria-haspopup="dialog"><span aria-hidden="true">🍽️</span>Menu availability</button></div>
+    <div class="nav-row"><nav class="s-nav" aria-label="Staff screens"><a href="kitchen-board.html" aria-current="page">Kitchen board</a><a href="specials.html">★ Specials</a><a href="sales.html">Sales</a><a href="ratings.html">Ratings</a></nav><button class="signout" type="button">Sign out</button></div>
+  </header>
+  <main class="s-main" id="board-main">
+    <div class="board" aria-live="polite">
+      <article class="tcard free" aria-labelledby="t1"><div class="head"><h2 id="t1">Table 1</h2><span class="chip chip-free"><span class="ico" aria-hidden="true">○</span>Free</span></div><p class="freetext">No orders this visit.</p></article>
+
+      <article class="tcard calling" aria-labelledby="t2"><div class="head"><h2 id="t2">Table 2</h2><span class="num" style="font-weight:700">$16.50</span></div>
+        <div class="calls" role="status"><div class="call"><span>🛎 Waiter</span><button class="done" type="button" aria-label="Done: waiter call at Table 2">Done</button></div></div>
+        <div class="tick done"><div class="top"><span class="no num">#11</span><span class="chip chip-completed"><span class="ico" aria-hidden="true">✓</span>Completed</span></div><ul><li><span class="q">1×</span>Chicken Burger</li><li><span class="q">1×</span>Sparkling Water</li></ul></div>
+        <a class="bill-link" href="table-bill.html"><span aria-hidden="true">🧾</span>Open bill</a></article>
+
+      <article class="tcard" aria-labelledby="t3"><div class="head"><h2 id="t3">Table 3</h2><span class="num" style="font-weight:700">$18.50</span></div>
+        <div class="tick late"><div class="top"><span class="no num">#16</span><span class="chip chip-late"><span aria-hidden="true">⏰</span>Late · 21 min</span><span class="chip chip-preparing"><span class="ico" aria-hidden="true">🍳</span>Preparing</span></div>
+          <ul><li class="l2"><span><span class="q">1×</span>Mushroom Risotto</span><span class="marks"><button class="mark-btn" type="button" aria-label="Mark Mushroom Risotto unavailable">Unavailable</button><button class="mark-btn" type="button" aria-label="Mark Mushroom Risotto delayed">Delayed</button></span><span class="opts">Medium</span></li>
+            <li class="l2"><span><span class="q">1×</span>Iced Coffee</span><span class="marks"><button class="mark-btn" type="button" aria-label="Mark Iced Coffee unavailable">Unavailable</button><button class="mark-btn" type="button" aria-label="Mark Iced Coffee delayed">Delayed</button></span><span class="opts">Regular</span></li></ul>
+          <div class="act"><button class="move to-done" type="button" aria-label="Mark order #16 completed">Mark completed ✓</button></div></div>
+        <a class="bill-link" href="table-bill.html"><span aria-hidden="true">🧾</span>Open bill</a></article>
+
+      <article class="tcard free" aria-labelledby="t4"><div class="head"><h2 id="t4">Table 4</h2><span class="chip chip-free"><span class="ico" aria-hidden="true">○</span>Free</span></div><p class="freetext">No orders this visit.</p></article>
+
+      <article class="tcard has-new" aria-labelledby="t5"><div class="head"><h2 id="t5">Table 5</h2><span class="num" style="font-weight:700">$59.00</span></div>
+        <div class="tick new"><div class="top"><span class="no num">#18</span><span class="age">0 min</span><span class="chip chip-new"><span class="ico" aria-hidden="true">★</span>New</span><span class="chip chip-pending"><span class="ico" aria-hidden="true">⏳</span>Pending</span></div>
+          <ul><li class="l2"><span><span class="q">1×</span>Chicken Burger</span><span class="marks"><button class="mark-btn" type="button" aria-label="Mark Chicken Burger unavailable">Unavailable</button><button class="mark-btn" type="button" aria-label="Mark Chicken Burger delayed">Delayed</button></span><span class="opts">Mild</span></li>
+            <li class="l2"><span><span class="q">1×</span>Chicken Burger</span><span class="marks"><button class="mark-btn" type="button" aria-label="Mark Chicken Burger unavailable">Unavailable</button><button class="mark-btn" type="button" aria-label="Mark Chicken Burger delayed">Delayed</button></span><span class="opts">Hot · No onions</span></li>
+            <li class="l2"><span><span class="q">1×</span>Crispy Calamari</span><span class="marks"><button class="mark-btn" type="button" aria-label="Mark Crispy Calamari unavailable">Unavailable</button><button class="mark-btn" type="button" aria-label="Mark Crispy Calamari delayed">Delayed</button></span></li></ul>
+          <div class="act"><button class="move to-prep" type="button" aria-label="Start preparing order #18">Start preparing →</button></div></div>
+        <div class="tick long"><div class="top"><span class="no num">#17</span><span class="chip chip-long"><span aria-hidden="true">⏳</span>Waiting long · 11 min</span><span class="chip chip-preparing"><span class="ico" aria-hidden="true">🍳</span>Preparing</span></div>
+          <ul><li class="l2"><span><span class="q">1×</span>Chicken Burger <span class="chip chip-changed">⇄ Changed</span></span><span class="marks"><button class="mark-btn" type="button" aria-label="Mark Chicken Burger unavailable">Unavailable</button><button class="mark-btn" type="button" aria-label="Mark Chicken Burger delayed">Delayed</button></span><span class="opts">Medium · was Mushroom Risotto</span></li>
+            <li class="l2"><span><span class="q">1×</span>Fresh Lemonade</span><span class="marks"><button class="mark-btn" type="button" aria-label="Mark Fresh Lemonade unavailable">Unavailable</button><button class="mark-btn" type="button" aria-label="Mark Fresh Lemonade delayed">Delayed</button></span><span class="opts">Large</span></li></ul>
+          <div class="act"><button class="move to-done" type="button" aria-label="Mark order #17 completed">Mark completed ✓</button></div></div>
+        <div class="tick done"><div class="top"><span class="no num">#15</span><span class="chip chip-completed"><span class="ico" aria-hidden="true">✓</span>Completed</span></div></div>
+        <a class="bill-link" href="table-bill.html"><span aria-hidden="true">🧾</span>Open bill</a></article>
+
+      <article class="tcard free" aria-labelledby="t6"><div class="head"><h2 id="t6">Table 6</h2><span class="chip chip-free"><span class="ico" aria-hidden="true">○</span>Free</span></div><p class="freetext">No orders this visit.</p></article>
+
+      <article class="tcard calling" aria-labelledby="t7"><div class="head"><h2 id="t7">Table 7</h2><span class="num" style="font-weight:700">$15.50</span></div>
+        <div class="calls" role="status"><div class="call"><span>🛎 Waiter</span><button class="done" type="button" aria-label="Done: waiter call at Table 7">Done</button></div><div class="call"><span>🧾 Bill</span><button class="done" type="button" aria-label="Done: bill request at Table 7">Done</button></div></div>
+        <div class="tick done"><div class="top"><span class="no num">#14</span><span class="chip chip-completed"><span class="ico" aria-hidden="true">✓</span>Completed</span></div><ul><li><span class="q">2×</span>Garden Soup</li><li><span class="q">1×</span>Vanilla Ice Cream</li></ul></div>
+        <a class="bill-link" href="table-bill.html"><span aria-hidden="true">🧾</span>Open bill</a></article>
+
+      <article class="tcard free" aria-labelledby="t8"><div class="head"><h2 id="t8">Table 8</h2><span class="chip chip-free"><span class="ico" aria-hidden="true">○</span>Free</span></div><p class="freetext">No orders this visit.</p></article>
+
+      <article class="tcard" aria-labelledby="t9"><div class="head"><h2 id="t9">Table 9</h2><span class="num" style="font-weight:700">$20.00</span></div>
+        <div class="tick"><div class="top"><span class="no num">#12</span><span class="age">4 min</span><span class="chip chip-pending"><span class="ico" aria-hidden="true">⏳</span>Pending</span></div>
+          <ul><li class="l2"><span><span class="q">1×</span>Margherita Pizza</span><span class="marks"><button class="mark-btn" type="button" aria-label="Mark Margherita Pizza unavailable">Unavailable</button><button class="mark-btn" type="button" aria-label="Mark Margherita Pizza delayed">Delayed</button></span><span class="opts">Hot · Extra cheese</span></li>
+            <li class="l2"><span><span class="q">1×</span>Lemon Cheesecake</span><span class="marks"><button class="mark-btn" type="button" aria-label="Mark Lemon Cheesecake unavailable">Unavailable</button><button class="mark-btn" type="button" aria-label="Mark Lemon Cheesecake delayed">Delayed</button></span></li></ul>
+          <div class="act"><button class="move to-prep" type="button" aria-label="Start preparing order #12">Start preparing →</button></div></div>
+        <a class="bill-link" href="table-bill.html"><span aria-hidden="true">🧾</span>Open bill</a></article>
+
+      <article class="tcard free" aria-labelledby="t10"><div class="head"><h2 id="t10">Table 10</h2><span class="chip chip-free"><span class="ico" aria-hidden="true">○</span>Free</span></div><p class="freetext">No orders this visit.</p></article>
+    </div>
+  </main>
+</div>
+</section>
+
+<!-- STATE marked: Mushroom Risotto marked unavailable on Table 3's ticket (US6.1) -->
+<section class="mock-state" id="marked" aria-label="Dish marked unavailable">
+<div class="s-app">
+  <header class="s-header with-nav">
+    <div class="left"><div><div class="brand">Table Order · Staff</div><h1>Kitchen board</h1></div>
+      <div class="counts" aria-label="Open orders"><span class="chip chip-pending"><span class="ico" aria-hidden="true">⏳</span>2 Pending</span><span class="chip chip-preparing"><span class="ico" aria-hidden="true">🍳</span>2 Preparing</span></div></div>
+    <div class="right"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span>
+      <label class="switch mute"><span>🔔 Chime on</span><input type="checkbox" role="switch" aria-label="Mute the new-order chime"><span class="track mute-track"></span></label>
+      <button class="btn btn-secondary" type="button" aria-haspopup="dialog"><span aria-hidden="true">🍽️</span>Menu availability</button></div>
+    <div class="nav-row"><nav class="s-nav" aria-label="Staff screens"><a href="kitchen-board.html" aria-current="page">Kitchen board</a><a href="specials.html">★ Specials</a><a href="sales.html">Sales</a><a href="ratings.html">Ratings</a></nav><button class="signout" type="button">Sign out</button></div>
+  </header>
+  <main class="s-main">
+    <div class="board">
+      <article class="tcard"><div class="head"><h2>Table 3</h2><span class="num" style="font-weight:700">$18.50</span></div>
+        <div class="tick late"><div class="top"><span class="no num">#16</span><span class="chip chip-late"><span aria-hidden="true">⏰</span>Late · 21 min</span><span class="chip chip-preparing">🍳 Preparing</span></div>
+          <ul><li class="l2"><span><span class="q">1×</span>Mushroom Risotto <span class="chip chip-waiting">⏳ Asked table · 4:58</span></span><span class="marks"><button class="mark-btn on" type="button" aria-pressed="true" aria-label="Mushroom Risotto marked unavailable">⊘ Unavailable</button></span><span class="opts">Medium</span></li>
+            <li class="l2"><span><span class="q">1×</span>Iced Coffee</span><span class="marks"><button class="mark-btn" type="button">Unavailable</button><button class="mark-btn" type="button">Delayed</button></span><span class="opts">Regular</span></li></ul>
+          <div class="act"><button class="move to-done" type="button">Mark completed ✓</button></div></div></article>
+      <article class="tcard"><div class="head"><h2>Table 9</h2><span class="num" style="font-weight:700">$27.50</span></div>
+        <div class="tick"><div class="top"><span class="no num">#19</span><span class="age">2 min</span><span class="chip chip-pending">⏳ Pending</span></div>
+          <ul><li class="l2"><span><span class="q">1×</span>Mushroom Risotto <span class="chip chip-waiting">⏳ Asked table · 4:58</span></span><span class="marks"><button class="mark-btn on" type="button" aria-pressed="true">⊘ Unavailable</button></span><span class="opts">Mild</span></li>
+            <li class="l2"><span><span class="q">1×</span>Margherita Pizza <span class="chip chip-waiting">⏳ Asked table · 3:20</span></span><span class="marks"><button class="mark-btn on-delay" type="button" aria-pressed="true" aria-label="Margherita Pizza marked delayed">⏳ Delayed</button></span><span class="opts">Hot · Extra cheese</span></li></ul>
+          <div class="act"><button class="move to-prep" type="button">Start preparing →</button></div></div></article>
+    </div>
+  </main>
+  <div class="toast notice notice-info" role="status"><span class="ico" aria-hidden="true">⊘</span><div><strong>Mushroom Risotto marked unavailable</strong><p>Tables 3 and 9 are choosing what to do. It now shows Sold out on the Menu.</p></div></div>
+</div>
+</section>
+
+<!-- STATE muted: chime muted, the highlight still shows (AC7.2.2) -->
+<section class="mock-state" id="muted" aria-label="Chime muted">
+<div class="s-app">
+  <header class="s-header with-nav">
+    <div class="left"><div><div class="brand">Table Order · Staff</div><h1>Kitchen board</h1></div>
+      <div class="counts" aria-label="Open orders"><span class="chip chip-pending"><span class="ico" aria-hidden="true">⏳</span>1 Pending</span></div></div>
+    <div class="right"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span>
+      <label class="switch mute"><span>🔕 Chime muted</span><input type="checkbox" role="switch" checked aria-label="Mute the new-order chime"><span class="track mute-track"></span></label>
+      <button class="btn btn-secondary" type="button" aria-haspopup="dialog"><span aria-hidden="true">🍽️</span>Menu availability</button></div>
+    <div class="nav-row"><nav class="s-nav" aria-label="Staff screens"><a href="kitchen-board.html" aria-current="page">Kitchen board</a><a href="specials.html">★ Specials</a><a href="sales.html">Sales</a><a href="ratings.html">Ratings</a></nav><button class="signout" type="button">Sign out</button></div>
+  </header>
+  <main class="s-main">
+    <div class="board">
+      <article class="tcard has-new"><div class="head"><h2>Table 5</h2><span class="num" style="font-weight:700">$8.00</span></div>
+        <div class="tick new"><div class="top"><span class="no num">#20</span><span class="age">0 min</span><span class="chip chip-new"><span class="ico" aria-hidden="true">★</span>New</span><span class="chip chip-pending">⏳ Pending</span></div>
+          <ul><li class="l2"><span><span class="q">1×</span>Crispy Calamari</span><span class="marks"><button class="mark-btn" type="button">Unavailable</button><button class="mark-btn" type="button">Delayed</button></span></li></ul>
+          <div class="act"><button class="move to-prep" type="button">Start preparing →</button></div></div></article>
+    </div>
+  </main>
+</div>
+</section>
+
+<script src="switch.js"></script>
+</body>
+</html>

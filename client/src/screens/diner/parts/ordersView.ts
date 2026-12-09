@@ -1,10 +1,12 @@
 // The My orders screen's rules as plain functions (BR3.1 to BR3.5), so they are tested without a browser.
+// v2 (U5; C10, C13): lines carry options and a state; a swapped or removed line makes the list load again.
 import type { LiveMessage } from '../../../live/liveClient.ts';
+import type { LineLike } from '../../../orders/lineView.ts';
 
 export type OrderStatus = 'PENDING' | 'PREPARING' | 'COMPLETED' | 'CANCELLED';
 
-/** Contract C3: one order line. */
-export interface OrderLine {
+/** Contract C3: one order line, with v2's C10 fields (optional, so a v1-shaped line still reads). */
+export interface OrderLine extends LineLike {
   itemId: string;
   itemName: string;
   unitPriceCents: number;
@@ -78,6 +80,8 @@ export function applyOrderEvent(orders: Order[], message: LiveMessage, tableId: 
     const at = typeof data.statusChangedAt === 'string' ? data.statusChangedAt : undefined;
     return { orders: setStatus(orders, number, status, at), reload: false, announcement: `Order #${number} is now ${statusView(status).word}.` };
   }
+  // v2 (C13): a line swapped or taken off changes the order's lines and subtotal; the list is read again.
+  if (message.type === 'order.line_swapped' || message.type === 'order.line_removed') return { ...unchanged, reload: true };
   return unchanged;
 }
 

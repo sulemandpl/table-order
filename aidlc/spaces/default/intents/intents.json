@@ -6,5 +6,13 @@
     "scope": "dpl-workshop",
     "status": "complete",
     "request": "71fb8263"
+  },
+  {
+    "uuid": "01a25617-2c50-7ed1-aed3-6a3081214292",
+    "slug": "table-order-v2",
+    "dirName": "261208-table-order-v2",
+    "scope": "dpl-workshop",
+    "status": "in-flight",
+    "request": "53d05950"
   }
 ]

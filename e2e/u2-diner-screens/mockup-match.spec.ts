@@ -153,15 +153,19 @@ const cases: Case[] = [
     name: 'menu-at-limit',
     file: 'menu.html',
     state: 'at-limit',
-    words: ['Drinks', 'Fresh Lemonade', '$4.00', '20 in cart, the most per item', 'Iced Coffee', 'Sparkling Water', 'View cart', '22 items · $98.50'],
+    // v2 (U5, BR3.4, BR3.5): Fresh Lemonade now has options, so its "+ Add" stays on at 20 (it opens the options sheet
+    // for a new line) and its card says "✓ 20 in cart" instead of v1's "20 in cart, the most per item", which is
+    // therefore no longer compared; v2's own cart limits are checked in e2e/u5-foundation.
+    words: ['Drinks', 'Fresh Lemonade', '$4.00', 'Iced Coffee', 'Sparkling Water', 'View cart', '22 items · $98.50'],
     arrange: async (page) => {
       await withCart(page, `/table/${TABLE}`, [['tomato-bruschetta', 1], ['margherita-pizza', 1], ['fresh-lemonade', 20]]);
       await page.getByTestId('pill-drinks').click();
       await expect(page.getByTestId('pill-drinks')).toHaveAttribute('aria-current', 'true');
-      await expect(page.getByTestId('add-fresh-lemonade')).toBeDisabled();
-      // the smooth scroll has finished: Drinks is the last category, so the page rests at its end
+      await expect(page.getByTestId('add-fresh-lemonade')).toBeEnabled();
+      // the smooth scroll has finished. v2 (U5): the cards are taller (the options line), so the Drinks section no longer
+      // reaches the end of the page; wait until the page stops moving instead of for the page end.
       await expect
-        .poll(() => page.evaluate(() => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4))
+        .poll(() => page.evaluate(() => new Promise<boolean>((done) => { const y = window.scrollY; setTimeout(() => done(window.scrollY === y), 200); })))
         .toBe(true);
       await page.waitForTimeout(300); // the pill's colour transition (.2s) has settled
     },

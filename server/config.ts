@@ -10,6 +10,11 @@ export interface AppConfig {
   enableTestHooks: boolean;
   /** The built screens (dist/). Overridable so tests can serve from any folder (BR5.3). */
   distDir: string;
+  /**
+   * v2: STAFF_PIN as given (undefined when unset). StaffAccess checks it before the database opens (BR1.1).
+   * Never logged or echoed (BR1.2).
+   */
+  staffPin: string | undefined;
 }
 
 export class ConfigError extends Error {
@@ -58,5 +63,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     dbFile,
     enableTestHooks: rawHooks === '1',
     distDir: resolve(projectRoot, 'dist'),
+    staffPin: env.STAFF_PIN,
   };
 }

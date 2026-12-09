@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Garden Soup">
+  <ellipse cx="60" cy="94" rx="44" ry="8" fill="#e9cdb8"/>
+  <path d="M18 58h84c0 22-18 36-42 36S18 80 18 58z" fill="#f4efe6"/>
+  <path d="M22 58h76c0 18-16 30-38 30S22 76 22 58z" fill="#e9e2d6"/>
+  <ellipse cx="60" cy="58" rx="42" ry="11" fill="#fffaf2"/>
+  <ellipse cx="60" cy="58" rx="37" ry="8" fill="#e58f3c"/>
+  <circle cx="46" cy="57" r="3.5" fill="#f2b35a"/><circle cx="62" cy="55" r="3" fill="#7fb04a"/>
+  <rect x="70" y="55" width="6" height="5" rx="1.5" fill="#f6d27a"/><circle cx="54" cy="60" r="2.5" fill="#c9502e"/>
+  <path d="M30 38c2-6-2-8 0-14M44 36c2-6-2-8 0-14" stroke="#d8cbb9" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M84 34l20-6 3 7-20 7z" fill="#e0b56c"/><path d="M84 34l20-6 1 3-20 6z" fill="#c98f45"/>
+</svg>

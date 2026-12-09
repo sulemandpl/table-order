@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specials · Table Order v2 mockup</title>
+<link rel="stylesheet" href="staff-v1.css">
+<link rel="stylesheet" href="staff-additions.css">
+</head>
+<body>
+<a class="skip-link" href="#sp-main">Skip to the specials</a>
+<div class="mock-bar" role="toolbar" aria-label="Mockup states (not part of the app)">
+  <a class="home" href="index.html">← All screens</a>
+  <span>Specials (/staff/specials) · state:</span>
+  <button type="button" data-show="choose">Choose and launch</button>
+  <button type="button" data-show="range">Out of range</button>
+  <button type="button" data-show="running">Special running</button>
+  <button type="button" data-show="busy">Another already running</button>
+</div>
+
+<!-- STATE choose: pick a special, set time and portions (US5.1) -->
+<section class="mock-state" id="choose" aria-label="Choose a special">
+<div class="s-app">
+  <header class="s-header with-nav">
+    <div class="left"><div><div class="brand">Table Order · Staff</div><h1>Specials</h1></div></div>
+    <div class="right"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+    <div class="nav-row"><nav class="s-nav" aria-label="Staff screens"><a href="kitchen-board.html">Kitchen board</a><a href="specials.html" aria-current="page">★ Specials</a><a href="sales.html">Sales</a><a href="ratings.html">Ratings</a></nav><button class="signout" type="button">Sign out</button></div>
+  </header>
+  <main class="s-main" id="sp-main">
+    <div class="page-head"><div><h2>Launch a chef's special</h2><p>It appears on every open Menu within 2 seconds, with a countdown and the portions left. One special runs at a time.</p></div></div>
+    <div class="sp-grid" role="radiogroup" aria-label="Special dishes">
+      <button class="sp-card picked" type="button" role="radio" aria-checked="true"><div class="art"><img src="art/truffle-tagliatelle.svg" alt=""></div><h3>Truffle Tagliatelle</h3><p class="desc">Fresh egg pasta, black truffle and parmesan cream.</p><div class="facts"><span class="fact">Mains</span><span class="fact">$16.00</span><span class="fact">15 min</span><span class="fact">Gluten · Eggs · Milk</span></div></button>
+      <button class="sp-card" type="button" role="radio" aria-checked="false"><div class="art"><img src="art/lamb-flatbread.svg" alt=""></div><h3>Spiced Lamb Flatbread</h3><p class="desc">Charred flatbread, spiced lamb, yoghurt and pomegranate.</p><div class="facts"><span class="fact">Mains</span><span class="fact">$15.00</span><span class="fact">14 min</span><span class="fact">Gluten · Sesame · Milk</span></div></button>
+      <button class="sp-card" type="button" role="radio" aria-checked="false"><div class="art"><img src="art/mango-pavlova.svg" alt=""></div><h3>Mango Passion Pavlova</h3><p class="desc">Crisp meringue, cream, mango and passion fruit.</p><div class="facts"><span class="fact">Desserts</span><span class="fact">$8.50</span><span class="fact">5 min</span><span class="fact">Eggs · Milk</span></div></button>
+    </div>
+    <form class="launch" aria-label="Launch Truffle Tagliatelle">
+      <div class="field"><label for="mins">How long it runs</label><input id="mins" type="number" inputmode="numeric" value="30" min="5" max="120"><div class="hint">5 to 120 minutes</div></div>
+      <div class="field"><label for="qty">How many portions</label><input id="qty" type="number" inputmode="numeric" value="10" min="1" max="99"><div class="hint">1 to 99</div></div>
+      <button class="btn btn-primary" type="button">★ Launch Truffle Tagliatelle</button>
+    </form>
+  </main>
+</div>
+</section>
+
+<!-- STATE range: values outside the ranges (AC5.1.3) -->
+<section class="mock-state" id="range" aria-label="Value out of range">
+<div class="s-app">
+  <header class="s-header with-nav">
+    <div class="left"><div><div class="brand">Table Order · Staff</div><h1>Specials</h1></div></div>
+    <div class="right"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+    <div class="nav-row"><nav class="s-nav" aria-label="Staff screens"><a href="kitchen-board.html">Kitchen board</a><a href="specials.html" aria-current="page">★ Specials</a><a href="sales.html">Sales</a><a href="ratings.html">Ratings</a></nav><button class="signout" type="button">Sign out</button></div>
+  </header>
+  <main class="s-main">
+    <div class="page-head"><div><h2>Launch a chef's special</h2><p>It appears on every open Menu within 2 seconds, with a countdown and the portions left. One special runs at a time.</p></div></div>
+    <div class="sp-grid"><div class="sp-card picked"><div class="art"><img src="art/truffle-tagliatelle.svg" alt=""></div><h3>Truffle Tagliatelle</h3><div class="facts"><span class="fact">Mains</span><span class="fact">$16.00</span><span class="fact">15 min</span></div></div></div>
+    <form class="launch" aria-label="Launch Truffle Tagliatelle">
+      <div class="field err"><label for="mins2">How long it runs</label><input id="mins2" type="number" value="200" aria-invalid="true" aria-describedby="mins2-h"><div class="hint" id="mins2-h" role="alert">The time must be 5 to 120 minutes.</div></div>
+      <div class="field"><label for="qty2">How many portions</label><input id="qty2" type="number" value="10"><div class="hint">1 to 99</div></div>
+      <button class="btn btn-primary" type="button">★ Launch Truffle Tagliatelle</button>
+    </form>
+  </main>
+</div>
+</section>
+
+<!-- STATE running -->
+<section class="mock-state" id="running" aria-label="Special running">
+<div class="s-app">
+  <header class="s-header with-nav">
+    <div class="left"><div><div class="brand">Table Order · Staff</div><h1>Specials</h1></div></div>
+    <div class="right"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+    <div class="nav-row"><nav class="s-nav" aria-label="Staff screens"><a href="kitchen-board.html">Kitchen board</a><a href="specials.html" aria-current="page">★ Specials</a><a href="sales.html">Sales</a><a href="ratings.html">Ratings</a></nav><button class="signout" type="button">Sign out</button></div>
+  </header>
+  <main class="s-main">
+    <section class="running" aria-labelledby="run-h" aria-live="polite">
+      <div class="art"><img src="art/truffle-tagliatelle.svg" alt=""></div>
+      <div><div class="ribbon">★ Running now · on every Menu</div><h3 id="run-h">Truffle Tagliatelle</h3>
+        <div class="big-stats"><div class="stat"><strong role="timer">24:12</strong><span>Time left</span></div><div class="stat"><strong>7</strong><span>Portions left of 10</span></div><div class="stat"><strong>3</strong><span>Ordered</span></div></div></div>
+      <div></div>
+    </section>
+    <p style="color:var(--muted)">The special leaves every Menu when the portions or the time run out. You can launch another one then.</p>
+  </main>
+</div>
+</section>
+
+<!-- STATE busy: launching while another runs (AC5.1.4) -->
+<section class="mock-state" id="busy" aria-label="Another special already running">
+<div class="s-app">
+  <header class="s-header with-nav">
+    <div class="left"><div><div class="brand">Table Order · Staff</div><h1>Specials</h1></div></div>
+    <div class="right"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+    <div class="nav-row"><nav class="s-nav" aria-label="Staff screens"><a href="kitchen-board.html">Kitchen board</a><a href="specials.html" aria-current="page">★ Specials</a><a href="sales.html">Sales</a><a href="ratings.html">Ratings</a></nav><button class="signout" type="button">Sign out</button></div>
+  </header>
+  <main class="s-main">
+    <div class="notice notice-error" role="alert" style="margin-bottom:20px"><span class="ico" aria-hidden="true">⚠️</span><div><strong>Truffle Tagliatelle is already running</strong><p>Only one special runs at a time. Mango Passion Pavlova was not launched.</p></div></div>
+    <section class="running" aria-labelledby="busy-h">
+      <div class="art"><img src="art/truffle-tagliatelle.svg" alt=""></div>
+      <div><div class="ribbon">★ Running now · on every Menu</div><h3 id="busy-h">Truffle Tagliatelle</h3>
+        <div class="big-stats"><div class="stat"><strong role="timer">18:40</strong><span>Time left</span></div><div class="stat"><strong>5</strong><span>Portions left of 10</span></div><div class="stat"><strong>5</strong><span>Ordered</span></div></div></div>
+      <div></div>
+    </section>
+  </main>
+</div>
+</section>
+
+<script src="switch.js"></script>
+</body>
+</html>

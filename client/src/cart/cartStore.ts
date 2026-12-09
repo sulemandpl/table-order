@@ -1,12 +1,24 @@
-// The cart, kept on the device per table (contract C6; BR6.2, BR6.3, BR6.5, BR6.8).
+// The cart, kept on the device per table (contract C6, v2 C2; BR6.2, BR6.3, BR6.5, BR6.8; v2 BR3.4, BR3.5, BR3.9).
 // storageKey "table-order:cart:<tableId>"; state { tableId, visitId, lines, submissionKey, closedNotice }.
+// v2 (U5): each line has its own cartLineId and the choices it was added with. A dish without options keeps one
+// line whose id is the item id, so "+ Add" raises that line; each "Add to cart" from the options sheet is a new
+// line. A cart holds at most 12 lines (an order's limit) and a line at most 20. v1 carts (lines without ids) are
+// read and given ids.
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
+import { unitPriceCents, type OptionGroup } from '../menu/optionsView.ts';
 
 export const MAX_QUANTITY = 20;
+export const MAX_LINES = 12;
+export const LINE_LIMIT_TITLE = 'An order holds at most 12 lines';
+export const LINE_LIMIT_TEXT = 'Place this order first, then start another one for the rest.';
 
 export interface CartLine {
+  /** The item id for a dish added without options; a generated id for a line from the options sheet. */
+  cartLineId: string;
   itemId: string;
   quantity: number;
+  /** The choices picked in the options sheet; undefined for a dish added without options (BR3.1 defaults). */
+  choiceIds?: string[];
 }
 
 export interface CartState {
@@ -20,6 +32,8 @@ export interface CartState {
   closedNotice: boolean;
 }
 
+export type AddResult = { added: true; state: CartState } | { added: false; state: CartState; reason: 'line-limit' | 'quantity-limit' };
+
 export interface StorageLike {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
@@ -27,6 +41,7 @@ export interface StorageLike {
 }
 
 export const storageKey = (tableId: number) => `table-order:cart:${tableId}`;
+export const closedVisitKey = (tableId: number) => `table-order:closed-visit:${tableId}`;
 
 export const emptyCart = (tableId: number): CartState => ({
   tableId,
@@ -37,18 +52,22 @@ export const emptyCart = (tableId: number): CartState => ({
 });
 
 /** The item count shown on the Cart tab: the sum of quantities. */
-export function cartCount(lines: CartLine[]): number {
+export function cartCount(lines: Array<Pick<CartLine, 'quantity'>>): number {
   return lines.reduce((sum, line) => sum + line.quantity, 0);
 }
 
-/** BR6.8: the total leaves out lines whose item is sold out (or no longer on the menu). */
-export function cartTotalCents(
-  lines: CartLine[],
-  items: ReadonlyMap<string, { priceCents: number; soldOut: boolean }>,
-): number {
+/** A menu item as the total needs it; optionGroups is absent on v1-shaped data. */
+export interface PricedItem {
+  priceCents: number;
+  soldOut: boolean;
+  optionGroups?: OptionGroup[];
+}
+
+/** BR6.8, BR3.2: each line at (dish + its options) x quantity; lines whose item is sold out (or gone) are left out. */
+export function cartTotalCents(lines: Array<Pick<CartLine, 'itemId' | 'quantity' | 'choiceIds'>>, items: ReadonlyMap<string, PricedItem>): number {
   return lines.reduce((sum, line) => {
     const item = items.get(line.itemId);
-    return item && !item.soldOut ? sum + item.priceCents * line.quantity : sum;
+    return item && !item.soldOut ? sum + unitPriceCents(item, line.choiceIds) * line.quantity : sum;
   }, 0);
 }
 
@@ -59,19 +78,45 @@ export function newSubmissionKey(): string {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-function isValidState(value: unknown, tableId: number): value is CartState {
-  if (!value || typeof value !== 'object') return false;
-  const state = value as Partial<CartState>;
-  return (
-    state.tableId === tableId &&
-    (state.visitId === null || typeof state.visitId === 'string') &&
-    Array.isArray(state.lines) &&
-    state.lines.every(
-      (line) =>
-        line && typeof line.itemId === 'string' && Number.isInteger(line.quantity) && line.quantity >= 1 && line.quantity <= MAX_QUANTITY,
-    ) &&
-    (state.submissionKey === null || typeof state.submissionKey === 'string')
-  );
+/** A new id for a line from the options sheet; never equal to an item id. */
+export function newCartLineId(itemId: string): string {
+  return `${itemId}~${newSubmissionKey().slice(0, 12)}`;
+}
+
+function isQuantity(value: unknown): value is number {
+  return Number.isInteger(value) && (value as number) >= 1 && (value as number) <= MAX_QUANTITY;
+}
+
+/**
+ * BR3.9: reads a stored cart, v1's or v2's. Lines without an id get one (the item id, as a dish without options);
+ * a line that cannot be read makes the whole cart unreadable, as in v1. Answers null when it cannot be read.
+ */
+export function readStoredCart(value: unknown, tableId: number): CartState | null {
+  if (!value || typeof value !== 'object') return null;
+  const state = value as Partial<CartState> & { lines?: unknown };
+  if (state.tableId !== tableId) return null;
+  if (!(state.visitId === null || typeof state.visitId === 'string')) return null;
+  if (!(state.submissionKey === null || typeof state.submissionKey === 'string')) return null;
+  if (!Array.isArray(state.lines)) return null;
+  const lines: CartLine[] = [];
+  const ids = new Set<string>();
+  for (const raw of state.lines as unknown[]) {
+    if (!raw || typeof raw !== 'object') return null;
+    const line = raw as Partial<CartLine>;
+    if (typeof line.itemId !== 'string' || !isQuantity(line.quantity)) return null;
+    if (line.choiceIds !== undefined && !(Array.isArray(line.choiceIds) && line.choiceIds.every((id) => typeof id === 'string'))) return null;
+    let cartLineId = typeof line.cartLineId === 'string' && line.cartLineId !== '' ? line.cartLineId : line.itemId;
+    if (ids.has(cartLineId)) cartLineId = newCartLineId(line.itemId);
+    ids.add(cartLineId);
+    lines.push(line.choiceIds === undefined ? { cartLineId, itemId: line.itemId, quantity: line.quantity } : { cartLineId, itemId: line.itemId, quantity: line.quantity, choiceIds: [...line.choiceIds] });
+  }
+  return {
+    tableId,
+    visitId: state.visitId,
+    lines,
+    submissionKey: state.submissionKey,
+    closedNotice: Boolean(state.closedNotice),
+  };
 }
 
 export class CartStore {
@@ -87,8 +132,8 @@ export class CartStore {
     try {
       const raw = this.storage.getItem(storageKey(tableId));
       if (raw) {
-        const parsed: unknown = JSON.parse(raw);
-        if (isValidState(parsed, tableId)) state = { ...parsed, closedNotice: Boolean(parsed.closedNotice) };
+        const parsed = readStoredCart(JSON.parse(raw) as unknown, tableId);
+        if (parsed) state = parsed;
         else console.warn(`Ignoring an unreadable cart for table ${tableId}.`);
       }
     } catch (error) {
@@ -124,28 +169,54 @@ export class CartStore {
     return this.set(tableId, change(this.get(tableId)));
   }
 
-  /** Adds one, or raises the line by one; ignored at 20. */
-  add(tableId: number, itemId: string): CartState {
-    return this.update(tableId, (state) => {
-      const line = state.lines.find((l) => l.itemId === itemId);
-      if (!line) return { ...state, lines: [...state.lines, { itemId, quantity: 1 }] };
-      if (line.quantity >= MAX_QUANTITY) return state;
-      return { ...state, lines: state.lines.map((l) => (l.itemId === itemId ? { ...l, quantity: l.quantity + 1 } : l)) };
-    });
+  /**
+   * BR3.4, BR3.5: without choiceIds, adds one of a dish to its own line (raised by one, up to 20); with choiceIds
+   * (the options sheet), adds a new line of `quantity`. A new line is refused once the cart holds 12 lines.
+   */
+  addLine(tableId: number, itemId: string, choiceIds?: string[], quantity = 1): AddResult {
+    const state = this.get(tableId);
+    const wanted = Math.min(Math.max(1, Math.floor(quantity)), MAX_QUANTITY);
+    if (choiceIds === undefined) {
+      const line = state.lines.find((l) => l.cartLineId === itemId);
+      if (line) {
+        if (line.quantity >= MAX_QUANTITY) return { added: false, state, reason: 'quantity-limit' };
+        const next = this.set(tableId, {
+          ...state,
+          lines: state.lines.map((l) => (l === line ? { ...l, quantity: Math.min(MAX_QUANTITY, l.quantity + wanted) } : l)),
+        });
+        return { added: true, state: next };
+      }
+    }
+    if (state.lines.length >= MAX_LINES) return { added: false, state, reason: 'line-limit' };
+    const line: CartLine =
+      choiceIds === undefined
+        ? { cartLineId: itemId, itemId, quantity: wanted }
+        : { cartLineId: newCartLineId(itemId), itemId, quantity: wanted, choiceIds: [...choiceIds] };
+    return { added: true, state: this.set(tableId, { ...state, lines: [...state.lines, line] }) };
   }
 
-  /** Below 1 removes the line; above 20 is not allowed (kept at 20). */
-  setQuantity(tableId: number, itemId: string, quantity: number): CartState {
+  /** v1's "+ Add": one more of a dish without options; ignored at 20 or at 12 lines. */
+  add(tableId: number, itemId: string): CartState {
+    return this.addLine(tableId, itemId).state;
+  }
+
+  /** Below 1 removes the line; above 20 is not allowed (kept at 20). `cartLineId` is the item id for a plain line. */
+  setQuantity(tableId: number, cartLineId: string, quantity: number): CartState {
     if (!Number.isFinite(quantity)) return this.get(tableId);
     const wanted = Math.floor(quantity);
-    if (wanted < 1) return this.remove(tableId, itemId);
+    if (wanted < 1) return this.remove(tableId, cartLineId);
     return this.update(tableId, (state) => ({
       ...state,
-      lines: state.lines.map((l) => (l.itemId === itemId ? { ...l, quantity: Math.min(wanted, MAX_QUANTITY) } : l)),
+      lines: state.lines.map((l) => (l.cartLineId === cartLineId ? { ...l, quantity: Math.min(wanted, MAX_QUANTITY) } : l)),
     }));
   }
 
-  remove(tableId: number, itemId: string): CartState {
+  remove(tableId: number, cartLineId: string): CartState {
+    return this.update(tableId, (state) => ({ ...state, lines: state.lines.filter((l) => l.cartLineId !== cartLineId) }));
+  }
+
+  /** Every line of a dish (BR2.9: the dish just sold out). */
+  removeItem(tableId: number, itemId: string): CartState {
     return this.update(tableId, (state) => ({ ...state, lines: state.lines.filter((l) => l.itemId !== itemId) }));
   }
 
@@ -180,9 +251,29 @@ export class CartStore {
     return this.set(tableId, { ...emptyCart(tableId), closedNotice: this.get(tableId).closedNotice });
   }
 
-  /** BR6.5 / W8: the table was closed — empty everything and show the notice. */
+  /**
+   * BR6.5 / W8: the table was closed — empty everything and show the notice. v2 (C15): the closed visit is kept
+   * under its own key, so the after-close slot (U9's ratings) knows which visit ended, across a reload too.
+   */
   resetForClosedTable(tableId: number): CartState {
+    const closed = this.get(tableId).visitId;
+    if (closed !== null) {
+      try {
+        this.storage.setItem(closedVisitKey(tableId), closed);
+      } catch (error) {
+        console.warn(`Could not keep the closed visit for table ${tableId}:`, error);
+      }
+    }
     return this.set(tableId, { ...emptyCart(tableId), closedNotice: true });
+  }
+
+  /** The visit the latest "This table was closed" ended, or null when none is known. */
+  closedVisitId(tableId: number): string | null {
+    try {
+      return this.storage.getItem(closedVisitKey(tableId));
+    } catch {
+      return null;
+    }
   }
 
   dismissClosedNotice(tableId: number): CartState {
@@ -219,7 +310,7 @@ export function createMemoryStorage(): StorageLike {
   return memoryStorage();
 }
 
-/** useCart(tableId) -> { lines, count, visitId, submissionKey, closedNotice, add, setQuantity, remove, ... } */
+/** useCart(tableId) -> { lines, count, visitId, submissionKey, closedNotice, add, addLine, setQuantity, remove, ... } */
 export function useCart(tableId: number) {
   const store = getCartStore();
   const subscribe = useCallback((listener: () => void) => store.subscribe(tableId, listener), [store, tableId]);
@@ -229,8 +320,10 @@ export function useCart(tableId: number) {
       ...state,
       count: cartCount(state.lines),
       add: (itemId: string) => store.add(tableId, itemId),
-      setQuantity: (itemId: string, quantity: number) => store.setQuantity(tableId, itemId, quantity),
-      remove: (itemId: string) => store.remove(tableId, itemId),
+      addLine: (itemId: string, choiceIds?: string[], quantity?: number) => store.addLine(tableId, itemId, choiceIds, quantity),
+      setQuantity: (cartLineId: string, quantity: number) => store.setQuantity(tableId, cartLineId, quantity),
+      remove: (cartLineId: string) => store.remove(tableId, cartLineId),
+      removeItem: (itemId: string) => store.removeItem(tableId, itemId),
       beginSubmission: () => store.beginSubmission(tableId),
       finishSubmission: (order?: { visitId: string }) => store.finishSubmission(tableId, order),
       adoptVisit: (visitId: string | null) => store.adoptVisit(tableId, visitId),

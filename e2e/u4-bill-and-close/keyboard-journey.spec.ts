@@ -41,22 +41,25 @@ test('keyboard only: order, cook, bill and close the table, with no mouse (NFR6)
     await waitLive(phone);
     await expect(phone.getByTestId('screen-menu')).toBeVisible();
 
-    const add = phone.getByTestId('add-margherita-pizza');
+    // v2 (U5, BR3.4): Margherita Pizza now has options (its "+ Add" opens the options sheet), so the journey adds
+    // Crispy Calamari, a dish without options, and the bill total follows ($8.00 x 2). The options sheet by
+    // keyboard is checked in e2e/u5-foundation/keyboard.spec.ts.
+    const add = phone.getByTestId('add-crispy-calamari');
     await tabTo(phone, add);
     await phone.keyboard.press('Enter');
-    await expect(phone.getByTestId('in-cart-margherita-pizza')).toBeVisible();
+    await expect(phone.getByTestId('in-cart-crispy-calamari')).toBeVisible();
 
     const cartTab = phone.getByTestId('tab-cart');
     await tabTo(phone, cartTab);
     await phone.keyboard.press('Enter');
     await expect(phone.getByTestId('screen-cart')).toBeVisible();
-    await expect(phone.getByTestId('line-margherita-pizza')).toBeVisible();
+    await expect(phone.getByTestId('line-crispy-calamari')).toBeVisible();
 
     // the quantity stepper works from the keyboard too
-    const plus = phone.getByTestId('plus-margherita-pizza');
+    const plus = phone.getByTestId('plus-crispy-calamari');
     await tabTo(phone, plus);
     await phone.keyboard.press('Space');
-    await expect(phone.getByTestId('qty-margherita-pizza')).toHaveText('2');
+    await expect(phone.getByTestId('qty-crispy-calamari')).toHaveText('2');
 
     const place = phone.getByTestId('place-order');
     await tabTo(phone, place);
@@ -92,7 +95,7 @@ test('keyboard only: order, cook, bill and close the table, with no mouse (NFR6)
     await tabTo(page, openBill, 160);
     await page.keyboard.press('Enter');
     await expect(page.getByTestId('screen-bill')).toBeVisible();
-    await expect(page.getByTestId('bill-total')).toContainText('$24.00');
+    await expect(page.getByTestId('bill-total')).toContainText('$16.00');
 
     const close = page.getByTestId('close-table');
     await expect(close).toBeEnabled();

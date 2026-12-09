@@ -1,14 +1,19 @@
 // The live stream over real HTTP (C4): hello first, live delivery within 2 s, catch-up, reload, filtering.
+// v2 (U5): the staff stream and staff routes (status moves, sold-out marks) now need a sign-in (C8), so those
+// calls carry the staff cookie; diner streams and diner routes are called as before.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { resetDb, startTestServer, testDbFile } from '../helpers/server.ts';
+import { staffCookie } from '../helpers/staff.ts';
 import { parseSse, placement, type SseMessage } from './fixtures.ts';
 
 const dbFile = testDbFile('u1-stream');
 let server: Awaited<ReturnType<typeof startTestServer>>;
+let cookie = '';
 
 beforeAll(async () => {
   resetDb(dbFile);
   server = await startTestServer({ dbFile });
+  cookie = await staffCookie(server.created.app);
 });
 afterAll(async () => {
   await server.stop();
@@ -23,7 +28,7 @@ interface OpenStream {
 
 async function openStream(query: string): Promise<OpenStream> {
   const controller = new AbortController();
-  const res = await fetch(`${server.baseUrl}/api/events?${query}`, { signal: controller.signal });
+  const res = await fetch(`${server.baseUrl}/api/events?${query}`, { signal: controller.signal, headers: { Cookie: cookie } });
   expect(res.status).toBe(200);
   expect(res.headers.get('content-type')).toContain('text/event-stream');
   const messages: SseMessage[] = [];
@@ -66,7 +71,7 @@ async function openStream(query: string): Promise<OpenStream> {
 }
 
 const post = (path: string, body?: unknown) =>
-  fetch(`${server.baseUrl}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body ?? {}) });
+  fetch(`${server.baseUrl}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookie }, body: JSON.stringify(body ?? {}) });
 
 describe('Live stream', () => {
   it('sends stream.hello first, with the stream id and last sequence', async () => {
@@ -116,7 +121,7 @@ describe('Live stream', () => {
     await post('/api/tables/4/orders', placement([['garden-soup', 1]]));
     const mine = await (await post('/api/tables/9/orders', placement([['garden-soup', 1]]))).json();
     await fetch(`${server.baseUrl}/api/menu/items/vanilla-ice-cream/availability`, {
-      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ soldOut: true }),
+      method: 'PUT', headers: { 'Content-Type': 'application/json', Cookie: cookie }, body: JSON.stringify({ soldOut: true }),
     });
     await stream.waitFor((m) => m.event === 'item.availability_changed');
     const seen = stream.messages.filter((m) => m.id).map((m) => [m.event, (m.data as { tableId: number | null }).tableId]);

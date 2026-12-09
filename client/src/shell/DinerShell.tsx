@@ -1,9 +1,14 @@
 // The diner shell (contract C6; W2, W8; BR6.1, BR6.4 to BR6.7): the table check, the header, the bottom
 // tab bar with the cart count, the reconnecting banner and the "This table was closed" reset.
+// v2 (U5; BR5.x, BR7.2, BR4.1; C15): the diner design system, the 📖 Menu tab, the 🛎 button with its sheets on
+// every tab, and the after-close and app-overlay slots.
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ApiError, apiGet } from '../api/client.ts';
 import { getCartStore, useCart } from '../cart/cartStore.ts';
+import { ServiceButton } from '../screens/diner/parts/ServiceSheets.tsx';
+import { Slot } from '../slots/Slot.tsx';
+import '../styles/diner-tokens.css';
 import { useLiveEvents } from '../live/useLiveEvents.ts';
 import type { LiveMessage } from '../live/liveClient.ts';
 import { ShellContext, createListeners, useSlotRefs, type ShellContextValue } from './ShellContext.tsx';
@@ -238,7 +243,7 @@ function DinerFrame({ table, screen, Screen }: { table: TableView; screen: Diner
   const context: ShellContextValue = useMemo(() => ({ slots, live, subscribe: listeners.subscribe }), [slots, live, listeners]);
   const base = `/table/${tableId}`;
   const tabs: Array<{ name: DinerScreenName; to: string; icon: string; label: string }> = [
-    { name: 'menu', to: base, icon: '🍽️', label: 'Menu' },
+    { name: 'menu', to: base, icon: '📖', label: 'Menu' },
     { name: 'cart', to: `${base}/cart`, icon: '🛒', label: 'Cart' },
     { name: 'orders', to: `${base}/orders`, icon: '🧾', label: 'My orders' },
   ];
@@ -256,11 +261,6 @@ function DinerFrame({ table, screen, Screen }: { table: TableView; screen: Diner
           Skip to the content
         </a>
         <header className="d-header" data-testid="diner-header">
-          {live.reconnecting && (
-            <div className="banner-offline" role="status" data-testid="reconnecting-banner">
-              <span aria-hidden="true">⟳</span>Reconnecting… live updates will catch up.
-            </div>
-          )}
           <div className="row">
             <div>
               <Brand />
@@ -279,7 +279,7 @@ function DinerFrame({ table, screen, Screen }: { table: TableView; screen: Diner
                 )
               ) : (
                 <span className="table-badge" data-testid="table-badge">
-                  <span aria-hidden="true">🪑</span>
+                  <span aria-hidden="true">🍽</span>
                   {table.label}
                 </span>
               )}
@@ -287,6 +287,12 @@ function DinerFrame({ table, screen, Screen }: { table: TableView; screen: Diner
             </div>
           </div>
           <div className="slot-below" ref={slotRefs.below} />
+          {/* v2 mockup: the reconnecting banner sits under the category pills, inside the sticky header. */}
+          {live.reconnecting && (
+            <div className="banner-offline" role="status" data-testid="reconnecting-banner">
+              <span aria-hidden="true">⟳</span>Reconnecting… live updates will catch up.
+            </div>
+          )}
         </header>
         <main className="d-main" id="main">
           {cart.closedNotice ? (
@@ -297,12 +303,14 @@ function DinerFrame({ table, screen, Screen }: { table: TableView; screen: Diner
               <Link className="btn btn-secondary" to={base} data-testid="start-new-order" onClick={() => cart.dismissClosedNotice()}>
                 Start a new order
               </Link>
+              <Slot name="after-close" tableId={tableId} closedVisitId={store.closedVisitId(tableId)} />
             </div>
           ) : (
             <Screen tableId={tableId} />
           )}
         </main>
         <div className="dock d-dock">
+          <ServiceButton tableId={tableId} tableLabel={table.label} />
           <div className="slot-dock" ref={slotRefs.dock} hidden={cart.closedNotice} />
           <nav className="tabbar" aria-label="Diner" data-testid="tab-bar">
             {tabs.map((tab) => (
@@ -327,6 +335,7 @@ function DinerFrame({ table, screen, Screen }: { table: TableView; screen: Diner
             ))}
           </nav>
         </div>
+        <Slot name="app-overlay" tableId={tableId} visitId={cart.visitId} />
       </div>
     </ShellContext.Provider>
   );

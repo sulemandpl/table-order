@@ -1,5 +1,8 @@
 // The Menu screen's parts (interaction-spec: CategoryPills, MenuItemCard with AddPill, CartSummaryBar).
+// v2 (U5): the design system's card (tinted art, the options hint, the menu-card slot for U6's marks).
 import { Link } from 'react-router-dom';
+import { optionsHint } from '../../../menu/optionsView.ts';
+import { Slot } from '../../../slots/Slot.tsx';
 import { money } from './format.ts';
 import { addPillState, type Category, type MenuItem } from './menuView.ts';
 
@@ -50,23 +53,35 @@ export function MenuItemCard({
   inCart,
   locked = false,
   onAdd,
+  tableId = 0,
 }: {
   item: MenuItem;
   inCart: number;
+  /** v2: passed to the menu-card slot (C15). */
+  tableId?: number;
   /** BR2.8: an order is being sent from this table's cart. */
   locked?: boolean;
   onAdd: (item: MenuItem) => void;
 }) {
   const pill = addPillState(item, inCart, locked);
   const noteId = `note-${item.id}`;
+  const hint = item.soldOut ? null : optionsHint(item.optionGroups);
   return (
     <article className={`item${item.soldOut ? ' soldout' : ''}`} data-testid={`menu-item-${item.id}`} data-sold-out={item.soldOut ? 'true' : 'false'}>
-      <div className="thumb" role="img" aria-label={item.name}>
+      <div className={`art ${item.categoryId}`} role="img" aria-label={item.name}>
         {item.image}
       </div>
       <div className="body">
         <h3>{item.name}</h3>
         <p className="desc">{item.description}</p>
+        <div className="marks">
+          <Slot name="menu-card" tableId={tableId} item={item} />
+        </div>
+        {hint && (
+          <p className="opts-hint" data-testid={`opts-hint-${item.id}`}>
+            {hint}
+          </p>
+        )}
         <div className="price-row">
           <span className="price">{money(item.priceCents)}</span>
           {pill.note && (
@@ -104,7 +119,7 @@ export function SkeletonCards({ count = 3 }: { count?: number }) {
       <div className="skel u2-skel-heading" aria-hidden="true" />
       {Array.from({ length: count }, (_, index) => (
         <div key={index} className="item" aria-hidden="true">
-          <div className="thumb skel" />
+          <div className="art skel" />
           <div className="body">
             <div className="skel" style={{ height: 16, width: `${widths[index % widths.length]}%` }} />
             <div className="skel" style={{ height: 12, width: '85%', marginTop: 8 }} />

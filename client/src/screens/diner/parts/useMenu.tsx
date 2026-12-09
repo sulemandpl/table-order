@@ -51,7 +51,8 @@ export function useMenu(): MenuData {
   }, [fetchMenu]);
 
   useShellEvents((message) => {
-    if (message.type === 'stream.reload') {
+    // v2 (BR6.2): a special starting or ending changes which dishes the Menu lists, so the menu is read again.
+    if (message.type === 'stream.reload' || message.type === 'special.launched' || message.type === 'special.ended') {
       fetchMenu();
       return;
     }

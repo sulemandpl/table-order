@@ -26,7 +26,14 @@ const child = spawn(
   {
     cwd: projectRoot,
     stdio: 'inherit',
-    env: { ...process.env, PORT: e2ePort, DB_FILE: dbFile, ENABLE_TEST_HOOKS: process.env.ENABLE_TEST_HOOKS ?? '1' },
+    // v2: STAFF_PIN comes from playwright.config.ts through the environment and is passed on as it is (BR1.2).
+    env: {
+      ...process.env,
+      PORT: e2ePort,
+      DB_FILE: dbFile,
+      ENABLE_TEST_HOOKS: process.env.ENABLE_TEST_HOOKS ?? '1',
+      STAFF_PIN: process.env.STAFF_PIN ?? '',
+    },
   },
 );
 

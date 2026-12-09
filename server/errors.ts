@@ -11,7 +11,18 @@ export type ErrorCode =
   | 'ORDERS_STILL_OPEN'
   | 'NO_ORDERS'
   | 'NOT_FOUND'
-  | 'INTERNAL_ERROR';
+  | 'INTERNAL_ERROR'
+  // v2 (C8 to C12, shared ErrorCodeV2)
+  | 'SIGN_IN_REQUIRED'
+  | 'WRONG_PIN'
+  | 'TOO_MANY_TRIES'
+  | 'OPTIONS_INVALID'
+  | 'SPECIAL_NOT_RUNNING'
+  | 'NOT_ENOUGH_PORTIONS'
+  | 'SPECIAL_ALREADY_RUNNING'
+  | 'CALL_ALREADY_OPEN'
+  | 'LINE_NOT_FOUND'
+  | (string & {});
 
 export interface ErrorBody {
   error: { code: string; message: string; details?: Record<string, unknown> };
@@ -37,6 +48,9 @@ export class AppError extends Error {
 
 export const validationFailed = (message: string, details?: Record<string, unknown>) =>
   new AppError('VALIDATION_FAILED', message, 400, details);
+
+export const signInRequired = () =>
+  new AppError('SIGN_IN_REQUIRED', 'Please sign in with the staff PIN.', 401);
 
 export const tableNotFound = () =>
   new AppError('TABLE_NOT_FOUND', 'We couldn\'t find this table.', 404);

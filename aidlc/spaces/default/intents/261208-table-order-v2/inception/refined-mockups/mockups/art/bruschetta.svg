@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Tomato Bruschetta">
+  <ellipse cx="60" cy="92" rx="46" ry="9" fill="#e9cdb8"/>
+  <path d="M18 70c0-10 14-16 42-16s42 6 42 16v8c0 5-14 9-42 9s-42-4-42-9z" fill="#d79a52"/>
+  <path d="M20 68c0-8 13-13 40-13s40 5 40 13c0 6-13 9-40 9S20 74 20 68z" fill="#eebc72"/>
+  <circle cx="38" cy="62" r="8" fill="#d8442b"/><circle cx="56" cy="58" r="8.5" fill="#e4553a"/>
+  <circle cx="74" cy="62" r="8" fill="#d8442b"/><circle cx="86" cy="66" r="6" fill="#e4553a"/>
+  <circle cx="48" cy="68" r="6" fill="#c93a23"/><circle cx="66" cy="69" r="6" fill="#d8442b"/>
+  <path d="M44 52c4-6 10-7 14-4-4 5-9 6-14 4z" fill="#4f8a3a"/>
+  <path d="M68 54c5-4 11-3 13 1-5 3-10 3-13-1z" fill="#5c9a44"/>
+  <circle cx="40" cy="60" r="2" fill="#fff" opacity=".6"/><circle cx="58" cy="56" r="2" fill="#fff" opacity=".6"/>
+</svg>

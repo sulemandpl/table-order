@@ -1,4 +1,9 @@
 // The My orders screen's parts (interaction-spec: StatusChip, OrderCard).
+// v2 (U5; BR3.8, BR3.11): each line's options, removed lines struck through at $0.00, swapped-away lines hidden,
+// and the my-orders-line slot.
+import { LineOptions, RemovedNote } from '../../../orders/LineDetails.tsx';
+import { isStruck, lineKey, shownTotalCents, visibleLines } from '../../../orders/lineView.ts';
+import { Slot } from '../../../slots/Slot.tsx';
 import { money, timeAgo } from './format.ts';
 import { canCancel, statusView, type Order, type OrderStatus } from './ordersView.ts';
 
@@ -57,13 +62,23 @@ export function OrderCard({
         </div>
       )}
       <ul>
-        {order.lines.map((line) => (
-          <li key={line.itemId}>
-            <span>
-              <span className="q">{line.quantity} ×</span>
-              {line.itemName}
-            </span>
-            <span className="num">{money(line.lineTotalCents)}</span>
+        {visibleLines(order.lines).map((line, index) => (
+          <li
+            key={lineKey(line, index)}
+            className={isStruck(line) ? 'removed' : undefined}
+            data-testid={`order-line-${order.number}-${lineKey(line, index)}`}
+            data-state={line.state ?? 'active'}
+          >
+            <div className="l">
+              <span>
+                <span className="q">{line.quantity} ×</span>
+                {line.itemName}
+                <RemovedNote line={line} />
+              </span>
+              <span className="num">{money(shownTotalCents(line))}</span>
+            </div>
+            <LineOptions line={line} />
+            <Slot name="my-orders-line" tableId={order.tableId} order={order} line={line} />
           </li>
         ))}
       </ul>

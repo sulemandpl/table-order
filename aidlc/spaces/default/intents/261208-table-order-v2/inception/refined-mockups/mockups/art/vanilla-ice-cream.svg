@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Vanilla Ice Cream">
+  <ellipse cx="60" cy="98" rx="30" ry="6" fill="#e9cdb8"/>
+  <path d="M34 64h52l-8 28c-1 4-4 6-8 6H50c-4 0-7-2-8-6z" fill="#cfe3ea"/>
+  <path d="M38 64h44l-2 6H40z" fill="#b6d3dd"/>
+  <circle cx="48" cy="54" r="15" fill="#fff6dc"/><circle cx="72" cy="54" r="15" fill="#fff2cf"/>
+  <circle cx="60" cy="44" r="15" fill="#fffae9"/>
+  <g fill="#3a2a1c"><circle cx="54" cy="40" r="1.2"/><circle cx="64" cy="46" r="1.2"/><circle cx="46" cy="56" r="1.2"/><circle cx="76" cy="52" r="1.2"/><circle cx="70" cy="40" r="1.2"/></g>
+  <path d="M78 26l14 20-5 3-14-19z" fill="#e2b46a"/><path d="M80 30l8 12M76 33l8 12" stroke="#c98f45" stroke-width="1"/>
+</svg>

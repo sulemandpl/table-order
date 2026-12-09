@@ -1,5 +1,6 @@
 // Billing rules: the bill of a table's open visit, and Close table (BR1.1 to BR2.5; contract C7).
 // Every function takes the caller's transaction and uses only U1's services (C5); none opens its own.
+// v2 (U5): an order's subtotal already counts only active and changed lines (C10; BR10.1, BR3.11).
 import type { Order, Services, Tx } from '../../context.ts';
 import { AppError } from '../../errors.ts';
 
@@ -25,7 +26,10 @@ export interface CloseResult {
   closedAt: string;
 }
 
-export type BillingDeps = Pick<Services, 'tables' | 'ordering' | 'liveUpdates'>;
+export type BillingDeps = Pick<Services, 'tables' | 'ordering' | 'liveUpdates'> & {
+  /** v2 (U5): Calls, read at close time (BR7.4); absent when the Calls component is not mounted. */
+  calls?: Services['calls'];
+};
 
 const isOpen = (order: Order) => order.status === 'PENDING' || order.status === 'PREPARING';
 
@@ -84,6 +88,8 @@ export function createBillingService(services: BillingDeps) {
     // Defensive: U1 opens a visit only together with its first order.
     if (visitOrders.length === 0) throw noOrders();
 
+    // v2 (BR7.4): the visit's open calls end in the same transaction, each publishing call.done (reason closed).
+    services.calls?.endForVisit(tx, visitId);
     const { closedAt } = services.tables.closeVisit(tx, visitId);
     services.liveUpdates.publish(tx, { type: 'table.closed', tableId, data: { visitId, closedAt } });
     return { tableId, visitId, closedAt };

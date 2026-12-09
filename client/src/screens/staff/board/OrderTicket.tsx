@@ -1,5 +1,10 @@
 // One order on a table card (U3; BR1.2, BR2.1, BR2.2, BR4.1): number, time ago, "★ New", its status chip,
 // its lines, and the one forward move. Every text from the server is rendered as text, never as markup.
+// v2 (U5; BR3.8, BR3.11; C15): each line's options, removed lines struck, swapped-away lines hidden, and the
+// ticket-header and ticket-line slots.
+import { RemovedNote } from '../../../orders/LineDetails.tsx';
+import { isStruck, lineKey, optionsText, visibleLines } from '../../../orders/lineView.ts';
+import { Slot } from '../../../slots/Slot.tsx';
 import { STATUS_ICONS, STATUS_WORDS, type Order } from './boardState.ts';
 import { timeAgo } from './format.ts';
 import { MOVING_LABEL, nextMove } from './moves.ts';
@@ -46,14 +51,27 @@ export function OrderTicket({ order, compact, moving, now, onMove }: OrderTicket
           {STATUS_WORDS[order.status]}
         </span>
       </div>
+      <Slot name="ticket-header" order={order} />
       {!(compact && !open) && (
         <ul>
-          {order.lines.map((line) => (
-            <li key={line.itemId}>
-              <span className="q">{line.quantity}×</span>
-              {line.itemName}
-            </li>
-          ))}
+          {visibleLines(order.lines).map((line, index) => {
+            const options = optionsText(line);
+            return (
+              <li
+                key={lineKey(line, index)}
+                className={`${options !== '' ? 'l2' : ''}${isStruck(line) ? ' removed' : ''}`.trim() || undefined}
+                data-testid={`ticket-line-${order.number}-${lineKey(line, index)}`}
+              >
+                <span>
+                  <span className="q">{line.quantity}×</span>
+                  {line.itemName}
+                  <RemovedNote line={line} />
+                </span>
+                <Slot name="ticket-line" order={order} line={line} />
+                {options !== '' && <span className="opts">{options}</span>}
+              </li>
+            );
+          })}
         </ul>
       )}
       {move && (

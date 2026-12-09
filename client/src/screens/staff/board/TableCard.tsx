@@ -1,6 +1,8 @@
 // One table on the Kitchen board (U3; BR1.1, BR1.2): "Table <n>", its total or "○ Free", its tickets newest
 // first, and "Open bill" to the Table bill (U4 builds that screen).
+// v2 (U5, C15): the board-table slot under the card's head (U7's waiting calls).
 import { Link } from 'react-router-dom';
+import { Slot } from '../../../slots/Slot.tsx';
 import { cardView, type BoardCard, type Order } from './boardState.ts';
 import { formatMoney } from './format.ts';
 import { OrderTicket } from './OrderTicket.tsx';
@@ -39,6 +41,7 @@ export function TableCard({ card, moving, now, onMove }: TableCardProps) {
           </span>
         )}
       </div>
+      <Slot name="board-table" tableId={card.tableId} />
       {view.free ? (
         <p className="freetext">No orders this visit.</p>
       ) : (

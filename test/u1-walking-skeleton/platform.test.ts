@@ -10,6 +10,7 @@ import type { AddressInfo } from 'node:net';
 import { createApp, loadComponents } from '../../server/app.ts';
 import { startServer } from '../../server/server.ts';
 import { createTestApp, resetDb, startTestServer, testConfig, testDbFile } from '../helpers/server.ts';
+import { staffCookie } from '../helpers/staff.ts';
 import { placement } from './fixtures.ts';
 
 const scratch = resolve(projectRoot, 'test-results', 'u1-platform');
@@ -102,9 +103,11 @@ describe('Platform', () => {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(placement([['garden-soup', 2]])),
       })
     ).json();
-    await fetch(`${server.baseUrl}/api/menu/items/crispy-calamari/availability`, {
-      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ soldOut: true }),
+    // v2 (U5, C8): the sold-out mark is a staff route and needs a sign-in
+    const marked = await fetch(`${server.baseUrl}/api/menu/items/crispy-calamari/availability`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json', Cookie: await staffCookie(server.created.app) }, body: JSON.stringify({ soldOut: true }),
     });
+    expect(marked.status).toBe(200);
     await server.stop();
     server = await startTestServer({ dbFile });
     try {
@@ -161,7 +164,8 @@ describe('Platform', () => {
     await expect(loadComponents(dir)).rejects.toThrow(/"d-throws" could not be loaded: cannot load/);
     rmSync(join(dir, 'd-throws'), { recursive: true });
     expect((await loadComponents(dir)).map((c) => c.name)).toEqual(['b-ok']);
-    expect((await loadComponents()).map((c) => c.name)).toEqual(['billing', 'live-updates', 'menu', 'ordering', 'tables']);
+    // v2 (U5, C5/C14): the new calls, specials and staff-access components join v1's, still in name order
+    expect((await loadComponents()).map((c) => c.name)).toEqual(['billing', 'calls', 'live-updates', 'menu', 'ordering', 'specials', 'staff-access', 'tables']);
   });
 
   it('logs an unexpected error and answers INTERNAL_ERROR without its details', async () => {

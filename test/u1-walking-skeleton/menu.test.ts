@@ -24,7 +24,8 @@ describe('Menu', () => {
   it('gives every item its fields as plain text and whole cents', () => {
     const items = app().ctx.withReadTransaction((tx) => listMenu(tx)).flatMap((category) => category.items);
     for (const item of items) {
-      expect(Object.keys(item).sort()).toEqual(['categoryId', 'description', 'id', 'image', 'name', 'position', 'priceCents', 'soldOut']);
+      // v2 (U5, C9): allergens, prepMinutes, optionGroups, isSpecial and special are added; v1's fields are all still there
+      expect(Object.keys(item)).toEqual(expect.arrayContaining(['categoryId', 'description', 'id', 'image', 'name', 'position', 'priceCents', 'soldOut']));
       expect(item.name).not.toMatch(/[<>]/);
       expect(item.description).not.toMatch(/[<>]/);
       expect(Number.isInteger(item.priceCents)).toBe(true);

@@ -18,6 +18,11 @@ function count(app: CreatedApp, table: string): number {
   return app.ctx.withReadTransaction((tx) => tx.get<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table}`)!.n);
 }
 
+/** v1's dishes: the items that are not v2 chef's specials. */
+function regularItems(app: CreatedApp): number {
+  return app.ctx.withReadTransaction((tx) => tx.get<{ n: number }>('SELECT COUNT(*) AS n FROM items WHERE is_special = 0')!.n);
+}
+
 beforeEach(() => resetDb(dbFile));
 afterEach(() => {
   created?.close();
@@ -30,7 +35,9 @@ describe('U1 storage and seed', () => {
     const app = await open();
     expect(count(app, 'tables')).toBe(10);
     expect(count(app, 'categories')).toBe(4);
-    expect(count(app, 'items')).toBe(12);
+    // v2 (U5): the items table also holds the 3 chef's specials, hidden until launched; v1's 12 dishes are as before
+    expect(count(app, 'items')).toBe(15);
+    expect(regularItems(app)).toBe(12);
     const pizza = app.ctx.withReadTransaction((tx) => tx.get<{ price_cents: number; image: string }>("SELECT price_cents, image FROM items WHERE id = 'margherita-pizza'"));
     expect(pizza).toEqual({ price_cents: 1200, image: '🍕' });
   });
@@ -40,7 +47,8 @@ describe('U1 storage and seed', () => {
     const seededAt = app.ctx.db.getMeta('seededMenu');
     expect(seededAt).not.toBeNull();
     app = await open();
-    expect(count(app, 'items')).toBe(12);
+    expect(count(app, 'items')).toBe(15); // v2 (U5): 12 dishes and the 3 hidden specials
+    expect(regularItems(app)).toBe(12);
     expect(count(app, 'tables')).toBe(10);
     expect(app.ctx.db.getMeta('seededMenu')).toBe(seededAt);
   });

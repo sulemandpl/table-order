@@ -1,9 +1,14 @@
 // The Cart screen (U2; US1.3 to US1.6; BR2.1 to BR2.12, BR4.x; contract C6): this phone's lines for this table,
 // the stepper, sold-out lines, and Place order with every answer the server can give.
+// v2 (U5; BR3.5, BR3.8, BR11.1): lines keyed by cart line, their options, the 12-line notice and the
+// cart-add-notice gate before placing.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ApiError, apiSend } from '../../api/client.ts';
-import { cartCount, getCartStore, useCart } from '../../cart/cartStore.ts';
+import { LINE_LIMIT_TEXT, LINE_LIMIT_TITLE, cartCount, getCartStore, useCart } from '../../cart/cartStore.ts';
+import { cartAddNotice } from '../../slots/Slot.tsx';
+import type { CartAddNotice } from '../../slots/slotRegistry.ts';
+import { CartAddDialog } from './parts/CartAddDialog.tsx';
 import type { ScreenProps } from '../../shell/DinerShell.tsx';
 import { HeaderSlot } from '../../shell/ShellContext.tsx';
 import { CartLine, PlaceOrderBar, PlacedPanel, SkeletonLines } from './parts/cartParts.tsx';
@@ -34,7 +39,8 @@ export default function CartScreen({ tableId = 0 }: ScreenProps) {
   const [notice, setNotice] = useState<(NoticeData & { icon: string }) | null>(null);
   const [placedNumber, setPlacedNumber] = useState<number | null>(null);
   const [announcement, setAnnouncement] = useState('');
-  /** Where focus goes after a line is removed: an item id, "browse", or nothing. */
+  const [gate, setGate] = useState<CartAddNotice | null>(null);
+  /** Where focus goes after a line is removed: a cart line id, "browse", or nothing. */
   const [focusTarget, setFocusTarget] = useState<string | null>(null);
   const placing = useRef(false);
   const listRef = useRef<HTMLUListElement>(null);
@@ -70,21 +76,29 @@ export default function CartScreen({ tableId = 0 }: ScreenProps) {
     setFocusTarget(null);
   }, [focusTarget]);
 
-  const removeLine = (itemId: string) => {
+  const removeLine = (cartLineId: string) => {
     if (lockedNow()) return;
     const next = focusAfterRemoval(
-      view.lines.map((line) => line.itemId),
-      itemId,
+      view.lines.map((line) => line.cartLineId),
+      cartLineId,
     );
-    cart.remove(itemId);
+    cart.remove(cartLineId);
     setFocusTarget(next ?? 'browse');
   };
 
-  const step = (itemId: string, quantity: number, delta: 1 | -1) => {
+  const step = (cartLineId: string, quantity: number, delta: 1 | -1) => {
     if (lockedNow()) return;
     const next = steppedQuantity(quantity, delta);
-    if (next === 0) removeLine(itemId);
-    else cart.setQuantity(itemId, next);
+    if (next === 0) removeLine(cartLineId);
+    else cart.setQuantity(cartLineId, next);
+  };
+
+  // v2 (BR11.1): the cart-add-notice gate runs before placing too (empty in U5, so it never stops anything).
+  const requestPlace = () => {
+    if (placing.current) return;
+    const notice = cartAddNotice(getCartStore().get(tableId).lines, { tableId, action: 'place' });
+    if (notice) setGate(notice);
+    else void place();
   };
 
   // BR2.6 to BR2.11: one request per press; presses while it is out do nothing. A locked cart can always be
@@ -111,7 +125,7 @@ export default function CartScreen({ tableId = 0 }: ScreenProps) {
     }
     applyPlaceOutcome(outcome, {
       finishSubmission: (order) => cart.finishSubmission(order),
-      remove: (itemId) => cart.remove(itemId),
+      remove: (itemId) => cart.removeItem(itemId),
       resetForClosedTable: () => cart.resetForClosedTable(),
     });
     switch (outcome.kind) {
@@ -178,6 +192,17 @@ export default function CartScreen({ tableId = 0 }: ScreenProps) {
 
           {hasLines && ready && (
             <>
+              {view.atLineLimit && (
+                <div className="notice notice-info u5-limit-notice" role="status" data-testid="line-limit-notice">
+                  <span className="ico" aria-hidden="true">
+                    ℹ️
+                  </span>
+                  <div>
+                    <strong>{LINE_LIMIT_TITLE}</strong>
+                    <p>{LINE_LIMIT_TEXT}</p>
+                  </div>
+                </div>
+              )}
               {shown.hint && (
                 <p className="u2-locked-hint" role="status" data-testid="cart-locked-hint">
                   <span aria-hidden="true">⏳</span> {shown.hint}
@@ -186,11 +211,11 @@ export default function CartScreen({ tableId = 0 }: ScreenProps) {
               <ul className="u2-lines" aria-label="Cart items" ref={listRef} data-testid="cart-lines">
                 {view.lines.map((line) => (
                   <CartLine
-                    key={line.itemId}
+                    key={line.cartLineId}
                     line={line}
                     locked={locked}
-                    onStep={(delta) => step(line.itemId, line.quantity, delta)}
-                    onRemove={() => removeLine(line.itemId)}
+                    onStep={(delta) => step(line.cartLineId, line.quantity, delta)}
+                    onRemove={() => removeLine(line.cartLineId)}
                   />
                 ))}
               </ul>
@@ -221,10 +246,21 @@ export default function CartScreen({ tableId = 0 }: ScreenProps) {
             busy={shown.status === 'placing'}
             disabled={!ready || !hasLines || (!locked && !view.canPlace)}
             hint={locked ? null : ready || !hasLines ? view.hint : null}
-            onPlace={() => void place()}
+            onPlace={requestPlace}
           />
         )}
       </HeaderSlot>
+
+      {gate && (
+        <CartAddDialog
+          notice={gate}
+          onConfirm={() => {
+            setGate(null);
+            void place();
+          }}
+          onCancel={() => setGate(null)}
+        />
+      )}
     </section>
   );
 }

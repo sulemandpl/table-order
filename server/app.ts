@@ -1,4 +1,6 @@
 // Platform: opens the database, mounts every server component, serves the screens (W1; BR5.3 to BR5.8).
+// v2 (U5): resolves the staff PIN first, runs the one-time data steps in a fixed order (C14 dataSteps; BR2.1),
+// and mounts each staffRouter behind the staff check (C14; BR1.4).
 import { randomUUID } from 'node:crypto';
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -6,9 +8,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import express, { Router, type ErrorRequestHandler, type Express } from 'express';
 import type { AppConfig } from './config.ts';
 import { Database } from './db.ts';
-import type { ServerComponentModule, ServerContext, Services } from './context.ts';
+import type { DataStep, ServerComponentModule, ServerContext, Services } from './context.ts';
 import { AppError } from './errors.ts';
 import { createTestHooksRouter } from './testHooks.ts';
+import { mountStaffRouters } from './staff.ts';
+import { resolveStaffPin } from './components/staff-access/pin.ts';
 
 export const COMPONENTS_DIR = fileURLToPath(new URL('./components', import.meta.url));
 export const SCHEMA_VERSION = '1';
@@ -51,6 +55,55 @@ export async function loadComponents(dir: string = COMPONENTS_DIR): Promise<Serv
   return modules;
 }
 
+/** BR2.1 (C14): data steps run component by component in this order, then the rest by name. */
+export const STEP_COMPONENT_ORDER = ['tables', 'menu', 'specials', 'ordering'] as const;
+
+function stepNumber(component: ServerComponentModule, step: DataStep): number {
+  const match = /^([a-z0-9-]+):(\d+)$/.exec(step.id);
+  if (!match || match[1] !== component.name) {
+    throw new Error(`The data step "${step.id}" of "${component.name}" must be named "${component.name}:<n>".`);
+  }
+  return Number(match[2]);
+}
+
+/** The components in step order: tables, menu, specials, ordering, then every other one by name. */
+export function stepOrder(components: ServerComponentModule[]): ServerComponentModule[] {
+  const rank = (name: string) => {
+    const index = (STEP_COMPONENT_ORDER as readonly string[]).indexOf(name);
+    return index < 0 ? STEP_COMPONENT_ORDER.length : index;
+  };
+  return [...components].sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
+}
+
+/**
+ * BR2.1, BR2.2: each step not yet in AppMeta runs in its own write transaction, with step:<id> recorded in the
+ * same transaction. A failing step is rolled back and stops start-up naming it; the steps before it stay done.
+ * Answers the ids that ran.
+ */
+export function runDataSteps(db: Database, components: ServerComponentModule[]): string[] {
+  const ran: string[] = [];
+  for (const component of stepOrder(components)) {
+    const steps = (component.dataSteps ?? [])
+      .map((step) => ({ step, n: stepNumber(component, step) }))
+      .sort((a, b) => a.n - b.n);
+    for (const { step } of steps) {
+      const key = `step:${step.id}`;
+      if (db.getMeta(key)) continue;
+      try {
+        db.withWriteTransaction((tx) => {
+          step.run(tx);
+          db.setMeta(tx, key, new Date().toISOString());
+        });
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        throw new Error(`The data step "${step.id}" failed and was rolled back: ${reason}`);
+      }
+      ran.push(step.id);
+    }
+  }
+  return ran;
+}
+
 /** BR4.5: one random stream id per database, created with it. */
 export function ensureStreamId(db: Database): string {
   const existing = db.getMeta('streamId');
@@ -81,11 +134,26 @@ function prepareStorage(db: Database, components: ServerComponentModule[]): void
     });
   }
   ensureStreamId(db);
+  // v2 (W1 step 4): after v1's storage and seed, the one-time data steps (BR2.1, BR2.5).
+  runDataSteps(db, components);
 }
 
-const SCREEN_ROUTES = ['/table/:tableId', '/table/:tableId/cart', '/table/:tableId/orders', '/staff', '/staff/tables/:tableId'];
+// v2 (C15): the staff tabs found in client/src/screens/staff/tabs/ live under /staff/<screen>[/<detail>], so
+// a later Unit adds a tab without touching the server.
+const SCREEN_ROUTES = [
+  '/table/:tableId',
+  '/table/:tableId/cart',
+  '/table/:tableId/orders',
+  '/staff',
+  '/staff/tables/:tableId',
+  '/staff/:screen',
+  '/staff/:screen/:detail',
+];
 
-export async function createApp(config: AppConfig, options: { componentsDir?: string } = {}): Promise<CreatedApp> {
+export async function createApp(givenConfig: AppConfig, options: { componentsDir?: string } = {}): Promise<CreatedApp> {
+  // W1 step 2 (BR1.1): the staff PIN is resolved before anything touches the database. main.ts resolves it
+  // first, so this only prints when createApp is called on its own without a PIN.
+  const config: AppConfig = { ...givenConfig, staffPin: resolveStaffPin(givenConfig.staffPin).pin };
   const components = await loadComponents(options.componentsDir);
   const db = new Database(config.dbFile);
   const closers: Array<() => void> = [];
@@ -123,6 +191,9 @@ export async function createApp(config: AppConfig, options: { componentsDir?: st
   for (const component of components) {
     if (component.router) api.use(component.router(ctx));
   }
+  // C14: every staffRouter behind the staff check (BR1.4).
+  const staffRouters = components.filter((component) => component.staffRouter).map((component) => component.staffRouter!(ctx));
+  mountStaffRouters(api, ctx, staffRouters, () => Router());
   if (config.enableTestHooks) api.use('/test', createTestHooksRouter(ctx));
   api.use((_req, _res, next) => next(new AppError('NOT_FOUND', 'There is no such API route.', 404)));
   app.use('/api', api);

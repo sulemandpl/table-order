@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Spiced Lamb Flatbread">
+  <ellipse cx="60" cy="96" rx="46" ry="7" fill="#e9cdb8"/>
+  <path d="M16 70c0-18 20-30 44-30s44 12 44 30-20 22-44 22-44-4-44-22z" fill="#e6b46b"/>
+  <path d="M22 68c0-14 18-24 38-24s38 10 38 24-18 18-38 18-38-4-38-18z" fill="#f3d6a0"/>
+  <g fill="#8a4a2c"><ellipse cx="44" cy="60" rx="7" ry="4"/><ellipse cx="62" cy="56" rx="7" ry="4"/><ellipse cx="78" cy="64" rx="7" ry="4"/><ellipse cx="54" cy="72" rx="7" ry="4"/><ellipse cx="72" cy="76" rx="6" ry="3.5"/></g>
+  <g fill="#fffaf2"><circle cx="50" cy="66" r="3"/><circle cx="68" cy="66" r="3"/><circle cx="40" cy="72" r="2.5"/></g>
+  <g fill="#c22b4b"><path d="M58 64l6-2-3 4z"/><path d="M80 72l6-2-3 4z"/><path d="M36 64l6-2-3 4z"/></g>
+  <g fill="#4f8a3a"><circle cx="48" cy="56" r="1.8"/><circle cx="70" cy="60" r="1.8"/><circle cx="62" cy="78" r="1.8"/></g>
+  <path d="M90 32l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#b8892e"/>
+</svg>

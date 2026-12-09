@@ -1,9 +1,18 @@
 // The Menu screen's rules as plain functions (BR1.1 to BR1.6), so they are tested without a browser.
+// v2 (U5): the C9 fields; a dish with options opens the options sheet instead of adding at once (BR3.4).
 import type { CartLine } from '../../../cart/cartStore.ts';
 import { MAX_QUANTITY, cartCount, cartTotalCents } from '../../../cart/cartStore.ts';
+import type { OptionGroup } from '../../../menu/optionsView.ts';
 import { itemsLabel, money } from './format.ts';
 
-/** Contract C1: one menu item. */
+/** C9: a running special as the Menu sees it. */
+export interface RunningSpecial {
+  runId: string;
+  endsAt: string;
+  left: number;
+}
+
+/** Contract C1, with v2's C9 fields (optional, so v1-shaped data still reads). */
 export interface MenuItem {
   id: string;
   categoryId: string;
@@ -13,6 +22,11 @@ export interface MenuItem {
   image: string;
   soldOut: boolean;
   position: number;
+  allergens?: string[];
+  prepMinutes?: number;
+  optionGroups?: OptionGroup[];
+  isSpecial?: boolean;
+  special?: RunningSpecial | null;
 }
 
 /** Contract C1: one category with its items. */
@@ -62,8 +76,22 @@ export interface AddPillState {
   note: string | null;
 }
 
-/** BR1.4, BR1.5: what the "+ Add" pill shows for an item with `inCart` of it already in the cart. */
-export function addPillState(item: Pick<MenuItem, 'name' | 'soldOut'>, inCart: number, locked = false): AddPillState {
+/**
+ * BR1.4, BR1.5: what the "+ Add" pill shows for an item with `inCart` of it already in the cart. v2 (BR3.4): a
+ * dish with options opens the options sheet, so its pill says so and is never held back by the 20-per-line limit
+ * (each sheet adds its own line).
+ */
+export function addPillState(item: Pick<MenuItem, 'name' | 'soldOut' | 'optionGroups'>, inCart: number, locked = false): AddPillState {
+  const withOptions = (item.optionGroups ?? []).length > 0;
+  if (withOptions && !item.soldOut && !locked) {
+    return {
+      disabled: false,
+      soldOut: false,
+      text: '+ Add',
+      ariaLabel: `Add ${item.name}, choose options${inCart > 0 ? `, ${inCart} in cart` : ''}`,
+      note: inCart > 0 ? `✓ ${inCart} in cart` : null,
+    };
+  }
   if (item.soldOut) {
     return { disabled: true, soldOut: true, text: 'Sold out', ariaLabel: `${item.name} is sold out`, note: null };
   }
@@ -86,9 +114,11 @@ export function addPillState(item: Pick<MenuItem, 'name' | 'soldOut'>, inCart: n
   return { disabled: false, soldOut: false, text: '+ Add', ariaLabel: `Add ${item.name}`, note: null };
 }
 
-/** How many of each item the cart holds. */
-export function quantities(lines: CartLine[]): Map<string, number> {
-  return new Map(lines.map((line) => [line.itemId, line.quantity]));
+/** How many of each item the cart holds, over all its lines (v2: one dish may be on several lines, BR3.6). */
+export function quantities(lines: Array<Pick<CartLine, 'itemId' | 'quantity'>>): Map<string, number> {
+  const map = new Map<string, number>();
+  for (const line of lines) map.set(line.itemId, (map.get(line.itemId) ?? 0) + line.quantity);
+  return map;
 }
 
 /** BR1.5: the polite announcement after "+ Add". */
@@ -105,7 +135,7 @@ export interface SummaryBar {
 }
 
 /** BR1.6: the "View cart" bar: every item counted, sold-out lines left out of the amount; hidden when empty. */
-export function summaryBar(lines: CartLine[], items: ReadonlyMap<string, MenuItem>): SummaryBar {
+export function summaryBar(lines: Array<Pick<CartLine, 'itemId' | 'quantity'> & Partial<Pick<CartLine, 'choiceIds'>>>, items: ReadonlyMap<string, MenuItem>): SummaryBar {
   const count = cartCount(lines);
   const totalCents = cartTotalCents(lines, items);
   return { visible: count > 0, count, totalCents, meta: `${itemsLabel(count)} · ${money(totalCents)}` };

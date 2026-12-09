@@ -1,10 +1,17 @@
 // API contracts C1 to C3 over HTTP (Supertest): every operation's shape, every listed error code, and the races.
-import request from 'supertest';
-import { describe, expect, it } from 'vitest';
+// v2 (U5): staff routes now need a sign-in (C8), so every call goes through a signed-in agent; diner routes
+// answer it as before.
+import type request from 'supertest';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { staffAgent } from '../helpers/staff.ts';
 import { placement, useFreshApp } from './fixtures.ts';
 
 const app = useFreshApp('u1-api');
-const http = () => request(app().app);
+let agent: Awaited<ReturnType<typeof staffAgent>>;
+beforeEach(async () => {
+  agent = await staffAgent(app().app);
+});
+const http = () => agent;
 
 function expectError(res: request.Response, status: number, code: string) {
   expect(res.status, JSON.stringify(res.body)).toBe(status);
@@ -17,7 +24,8 @@ describe('API', () => {
     const menu = await http().get('/api/menu');
     expect(menu.status).toBe(200);
     expect(menu.body.categories).toHaveLength(4);
-    expect(menu.body.categories[1].items[0]).toEqual({
+    // v2 (C9) adds allergens, prepMinutes, optionGroups, isSpecial and special; v1's fields are unchanged
+    expect(menu.body.categories[1].items[0]).toMatchObject({
       id: 'margherita-pizza', categoryId: 'mains', name: 'Margherita Pizza', description: 'Tomato, mozzarella and fresh basil on a thin crust.', priceCents: 1200, image: '🍕', soldOut: false, position: 1,
     });
     const marked = await http().put('/api/menu/items/garden-soup/availability').send({ soldOut: true });

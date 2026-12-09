@@ -7,6 +7,7 @@ import CartScreen from './screens/diner/CartScreen.tsx';
 import MyOrdersScreen from './screens/diner/MyOrdersScreen.tsx';
 import KitchenBoardScreen from './screens/staff/KitchenBoardScreen.tsx';
 import TableBillScreen from './screens/staff/TableBillScreen.tsx';
+import { staffTabs } from './staff/staffTabs.ts';
 
 function NotFoundPage() {
   return (
@@ -31,6 +32,12 @@ export default function App() {
         <Route path="/table/:tableId/orders" element={<DinerShell screen="orders" Screen={MyOrdersScreen} />} />
         <Route path="/staff" element={<StaffShell screen="board" Screen={KitchenBoardScreen} />} />
         <Route path="/staff/tables/:tableId" element={<StaffShell screen="bill" Screen={TableBillScreen} />} />
+        {/* v2 (C15): every other staff tab, found in screens/staff/tabs/ (U6's Specials, U9's Sales and Ratings). */}
+        {staffTabs()
+          .filter((tab) => tab.path !== '/staff')
+          .map((tab) => (
+            <Route key={tab.path} path={tab.path} element={<StaffShell screen="tab" Screen={tab.Screen} title={tab.label} />} />
+          ))}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

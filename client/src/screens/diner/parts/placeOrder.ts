@@ -37,12 +37,19 @@ export function lockedView(status: CartStatus, locked: boolean): { status: CartS
 export interface PlaceOrderBody {
   visitId: string | null;
   idempotencyKey: string;
-  lines: Array<{ itemId: string; quantity: number }>;
+  lines: Array<{ itemId: string; quantity: number; choiceIds?: string[] }>;
 }
 
-/** BR2.6: the whole cart, with the visit the phone saw and the submission's key. */
-export function placeOrderBody(cart: { visitId: string | null; lines: CartLine[] }, key: string): PlaceOrderBody {
-  return { visitId: cart.visitId, idempotencyKey: key, lines: cart.lines.map(({ itemId, quantity }) => ({ itemId, quantity })) };
+/**
+ * BR2.6: the whole cart, with the visit the phone saw and the submission's key. v2 (C11; BR3.1): a line from the
+ * options sheet sends its choiceIds; a plain line sends none, so the server fills the defaults.
+ */
+export function placeOrderBody(cart: { visitId: string | null; lines: Array<Pick<CartLine, 'itemId' | 'quantity' | 'choiceIds'>> }, key: string): PlaceOrderBody {
+  return {
+    visitId: cart.visitId,
+    idempotencyKey: key,
+    lines: cart.lines.map(({ itemId, quantity, choiceIds }) => (choiceIds === undefined ? { itemId, quantity } : { itemId, quantity, choiceIds: [...choiceIds] })),
+  };
 }
 
 export type PlaceOutcome =
@@ -90,6 +97,7 @@ export function placeOutcome(result: { ok: true; order: Order } | { ok: false; e
 /** The cart store actions an outcome needs (U1's useCart / CartStore, bound to one table). */
 export interface CartActions {
   finishSubmission(order?: { visitId: string }): unknown;
+  /** Takes every line of the dish out (v2: the Cart binds it to removeItem, as a dish may be on several lines). */
   remove(itemId: string): unknown;
   resetForClosedTable(): unknown;
 }

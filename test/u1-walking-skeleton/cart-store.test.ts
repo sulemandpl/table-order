@@ -1,3 +1,5 @@
+// v2 (U5, C2): every line now carries its cartLineId (the item id for a dish without options); the expected lines
+// include it. Nothing else in these checks changed.
 // The cart store (BR6.2, BR6.3, BR6.5, BR6.8; US1.3, US1.4, US4.3), with in-memory storage.
 import { describe, expect, it, vi } from 'vitest';
 import {
@@ -21,11 +23,11 @@ describe('Cart store', () => {
     store.add(5, 'garden-soup');
     store.add(5, 'garden-soup');
     store.add(5, 'iced-coffee');
-    expect(store.get(5).lines).toEqual([{ itemId: 'garden-soup', quantity: 2 }, { itemId: 'iced-coffee', quantity: 1 }]);
+    expect(store.get(5).lines).toEqual([{ cartLineId: 'garden-soup', itemId: 'garden-soup', quantity: 2 }, { cartLineId: 'iced-coffee', itemId: 'iced-coffee', quantity: 1 }]);
     expect(cartCount(store.get(5).lines)).toBe(3);
     store.setQuantity(5, 'garden-soup', 1);
     store.setQuantity(5, 'iced-coffee', 0);
-    expect(store.get(5).lines).toEqual([{ itemId: 'garden-soup', quantity: 1 }]);
+    expect(store.get(5).lines).toEqual([{ cartLineId: 'garden-soup', itemId: 'garden-soup', quantity: 1 }]);
     store.remove(5, 'garden-soup');
     expect(store.get(5).lines).toEqual([]);
     expect(store.setQuantity(5, 'x', Number.NaN).lines).toEqual([]);
@@ -36,7 +38,7 @@ describe('Cart store', () => {
     store.setQuantity(2, 'fresh-lemonade', 5);
     store.add(2, 'fresh-lemonade');
     store.setQuantity(2, 'fresh-lemonade', 25);
-    expect(store.get(2).lines).toEqual([{ itemId: 'fresh-lemonade', quantity: 20 }]);
+    expect(store.get(2).lines).toEqual([{ cartLineId: 'fresh-lemonade', itemId: 'fresh-lemonade', quantity: 20 }]);
     store.add(2, 'fresh-lemonade');
     expect(store.get(2).lines[0].quantity).toBe(20);
   });
@@ -125,7 +127,7 @@ describe('Cart store', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const store = new CartStore(broken);
     store.add(1, 'garden-soup');
-    expect(store.get(1).lines).toEqual([{ itemId: 'garden-soup', quantity: 1 }]);
+    expect(store.get(1).lines).toEqual([{ cartLineId: 'garden-soup', itemId: 'garden-soup', quantity: 1 }]);
     expect(warn).toHaveBeenCalled();
     warn.mockRestore();
   });

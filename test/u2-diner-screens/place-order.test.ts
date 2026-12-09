@@ -121,7 +121,8 @@ describe('Placing an order', () => {
       notice: { kind: 'error', title: "Your order wasn't placed", text: 'One of the items is no longer on the menu.' },
     });
     applyPlaceOutcome(outcome, cart.actions);
-    expect(cart.state().lines).toEqual([{ itemId: 'garden-soup', quantity: 1 }]);
+    // v2 (U5, C2): a cart line carries its cartLineId (the item id for a dish without options)
+    expect(cart.state().lines).toEqual([{ cartLineId: 'garden-soup', itemId: 'garden-soup', quantity: 1 }]);
     expect(cart.state().submissionKey).toBeNull(); // a definite refusal settles the send, so the cart unlocks
   });
 

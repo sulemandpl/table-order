@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Chicken Burger">
+  <ellipse cx="60" cy="98" rx="42" ry="7" fill="#e9cdb8"/>
+  <path d="M24 52c0-20 16-30 36-30s36 10 36 30z" fill="#e0a148"/>
+  <g fill="#fff2d1"><ellipse cx="44" cy="36" rx="2.4" ry="1.4"/><ellipse cx="58" cy="30" rx="2.4" ry="1.4"/><ellipse cx="72" cy="36" rx="2.4" ry="1.4"/><ellipse cx="62" cy="42" rx="2.4" ry="1.4"/></g>
+  <path d="M20 56c6-4 12 2 18-2s12 2 18-2 12 2 18-2 12 2 18-2 8 0 8 2v4H20z" fill="#6cae45"/>
+  <rect x="22" y="58" width="76" height="14" rx="7" fill="#c47a37"/>
+  <path d="M24 70l8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 6v2H24z" fill="#f3c845"/>
+  <rect x="26" y="78" width="68" height="6" rx="3" fill="#d2453a"/>
+  <path d="M24 84h72c0 8-6 12-14 12H38c-8 0-14-4-14-12z" fill="#d99a4e"/>
+</svg>
