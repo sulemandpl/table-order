@@ -8,14 +8,13 @@ test commands write test-results/unit.json and test-results/e2e.json.
 Issues need history, which one test-results file cannot give: a background poller
 remembers every test's last result, and counts a test that fails as an issue found and
 the same test passing later as that issue fixed. It also notes each Unit's line counts
-when its Code Generation starts and ends. That history lives in the user's cache folder
-(history_dir()), never in the workspace, so the dashboard stays read-only there. Runs made
+when its Code Generation starts and ends. That history lives beside this file in
+.history/, never in the workspace, so the dashboard stays read-only there. Runs made
 while the dashboard is closed are not seen; their final results still are.
 """
 import json
 import os
 import re
-import shutil
 import subprocess
 import threading
 import time
@@ -128,39 +127,10 @@ def _project_files(ws):
     return out
 
 
-def history_dir():
-    """Where this machine keeps the dashboard's history: in the user's cache folder, outside every project,
-    so the history the dashboard writes every few seconds never shows up as a change in the project (AI-DLC
-    counts any changed file in the project, which kept a waiting code-plan question from being answered).
-    AIDLC_DASHBOARD_HISTORY overrides the folder."""
-    env = os.environ.get("AIDLC_DASHBOARD_HISTORY")
-    if env:
-        return env
-    if os.name == "nt":
-        base = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~")
-    else:
-        base = os.environ.get("XDG_CACHE_HOME") or os.path.join(os.path.expanduser("~"), ".cache")
-    return os.path.join(base, "aidlc-dashboard", "history")
-
-
-def _history_path(name):
-    """The history file `name`, brought over once from the old .history/ beside the dashboard if only
-    that one exists (a dashboard that kept its history there before)."""
-    new = os.path.join(history_dir(), name)
-    old = os.path.join(HERE, ".history", name)
-    if not os.path.exists(new) and os.path.exists(old):
-        try:
-            os.makedirs(os.path.dirname(new), exist_ok=True)
-            shutil.copy2(old, new)
-        except OSError:
-            return old
-    return new
-
-
 def history_file(ws, suffix):
-    """A file of this machine's dashboard history for a project: <history dir>/<project path>.<suffix>."""
+    """A file of this machine's dashboard history for a project: .history/<project path>.<suffix>."""
     safe = re.sub(r"[^A-Za-z0-9]+", "-", os.path.abspath(ws)).strip("-")[-120:]
-    return _history_path(f"{safe}.{suffix}")
+    return os.path.join(HERE, ".history", f"{safe}.{suffix}")
 
 
 def save_json(path, data):
@@ -271,21 +241,11 @@ def bolt_plan(intent_dir):
     return sorted(out, key=lambda b: b["n"])
 
 
-def _unit_test_results(ws, data, owners=None):
-    """(id, unit prefix, title, status) for each Vitest/Jest assertion in unit.json.
-    owners: test file -> unit prefix, from the Units' source-manifest.json, for a test file kept
-    outside a folder named after its Unit (a walking skeleton's tests beside its shared code)."""
-    owners = owners or {}
+def _unit_test_results(ws, data):
+    """(id, unit prefix, title, status) for each Vitest/Jest assertion in unit.json."""
     for f in data.get("testResults") or []:
         path = os.path.relpath(f.get("name") or "", ws).replace(os.sep, "/")
         m = re.search(r"(?:^|/)(u\d+)(?:-[a-z0-9-]*)?/", path)
-        if not m and path in owners:
-            for a in f.get("assertionResults") or []:
-                status = a.get("status")
-                if status in ("passed", "failed"):
-                    title = a.get("fullName") or a.get("title") or "?"
-                    yield f"{path} > {title}", owners[path], title, status
-            continue
         for a in f.get("assertionResults") or []:
             status = a.get("status")
             if status not in ("passed", "failed"):
@@ -348,7 +308,7 @@ class Tracker:
         self.ws, self.find_intent, self.parse_events, self.every = ws, find_intent, parse_events, every
         self.on_poll = on_poll  # called after each poll, outside the lock (the server files test results)
         safe = re.sub(r"[^A-Za-z0-9]+", "-", os.path.abspath(ws)).strip("-")[-120:]
-        self.path = _history_path(safe + ".json")
+        self.path = os.path.join(HERE, ".history", safe + ".json")
         self.lock = threading.Lock()
         # results: record name -> the last test results of that piece of work (the files hold only the newest run)
         # fileRuns: test file -> when it last ran in full (no test skipped); a test older than that run
@@ -393,9 +353,8 @@ class Tracker:
         changed = False
         with self.lock:
             seen = self.state["seen"]
-            owners = _manifest_owners(self.ws, self.find_intent(self.ws))
             for kind, rel_path, reader, whole in (
-                    ("unit", "test-results/unit.json", lambda d: _unit_test_results(self.ws, d, owners), lambda d: _unit_whole_files(self.ws, d)),
+                    ("unit", "test-results/unit.json", lambda d: _unit_test_results(self.ws, d), lambda d: _unit_whole_files(self.ws, d)),
                     ("e2e", "test-results/e2e.json", _e2e_results, _e2e_whole_files)):
                 data, mt = _load_json(os.path.join(self.ws, *rel_path.split("/")))
                 if isinstance(data, dict) and mt and mt != seen.get(kind):
@@ -405,13 +364,6 @@ class Tracker:
                         self.state["fileRuns"][f] = at
                     seen[kind] = mt
                     changed = True
-            # Tests filed with no Unit by an older dashboard (a walking skeleton's tests beside its
-            # shared code) get their Unit as soon as a Bolt's source-manifest.json claims the file.
-            for tid, t in self.state["tests"].items():
-                if t.get("unit") is None and t.get("kind") == "unit":
-                    owner = owners.get(tid.split(" > ", 1)[0])
-                    if owner:
-                        t["unit"], changed = owner, True
 
             found = self.find_intent(self.ws)
             if found:
@@ -630,7 +582,7 @@ ZERO = "0" * 40  # git's commit for lines not committed yet
 
 def _blame_store(ws):
     """{file key: {"commits": {commit: its lines in the file}, "times": {commit: its time}}}, kept in
-    the dashboard's history folder (this machine only), so each file is blamed once: a restart or the
+    .history/ beside the dashboard (this machine only), so each file is blamed once: a restart or the
     next self-check blames only what changed."""
     path = history_file(ws, "git-lines.json")
     if _BLAMES["path"] != path:
@@ -980,29 +932,6 @@ def _manifest_paths(intent_dir, ws, slug):
     return out
 
 
-def _manifest_owners(ws, found):
-    """Code file -> unit prefix ("u1") for every file a Bolt's source-manifest.json claims, across
-    every piece of work in the live one's intents folder (v1's Bolts too, once v2 is live), the
-    earliest piece and Bolt first. found: find_intent's result (its second item is the intent dir),
-    or None."""
-    if not found:
-        return {}
-    intents_root = os.path.dirname(found[1])
-    try:
-        names = sorted(os.listdir(intents_root))  # record names start with their date: oldest first
-    except OSError:
-        names = []
-    owners = {}
-    for name in names:
-        intent_dir = os.path.join(intents_root, name)
-        if not os.path.isfile(os.path.join(intent_dir, "aidlc-state.md")):
-            continue
-        for b in bolt_plan(intent_dir):
-            for rel_path in _manifest_paths(intent_dir, ws, b["unit"]):
-                owners.setdefault(rel_path, _prefix(b["unit"]))
-    return owners
-
-
 def _line_hashes(ws, paths):
     """file -> {short hash of a non-blank line: count}, so kept lines can be counted later."""
     import hashlib
@@ -1295,8 +1224,6 @@ def delivery(ws, intent_dir, events, tracker, pauses=(), now=None, tracks=None, 
         "bolts": tally([r["status"] for r in rows]),
         "lines": {"total": sum(current.values()), "tests": test_lines, "app": sum(current.values()) - test_lines,
                   "fromBolts": sum(r["lines"] or 0 for r in rows if r["linesExact"]),
-                  # The lines of the Bolts AI acceptance measured, so they compare with its lines written.
-                  "fromMeasured": sum(r["lines"] or 0 for r in rows if r["accepted"]["kept"] is not None),
                   "fromGit": git_lines is not None},
         "issues": {"found": sum(r["issues"]["found"] for r in rows), "fixed": sum(r["issues"]["fixed"] for r in rows)},
         "boltCycle": {"avg": round(sum(done_bolts) / len(done_bolts), 1) if done_bolts else None, "done": len(done_bolts),

@@ -245,6 +245,13 @@
     color: #fff; padding: 6px 14px; border-radius: 6px; display: none; }
   /* v3: the piece of work's name, and the banner when an earlier one is opened by its link. */
   .worktitle { font-size: 14px; font-weight: 600; color: var(--muted); }
+  /* The facilitator's switch to the master dashboard, shown only when one runs on this laptop. */
+  .views { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex: none; }
+  .views[hidden] { display: none; }
+  .views a { padding: 5px 12px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; background: var(--panel); }
+  .views a + a { border-left: 1px solid var(--line); }
+  .views a.on { color: #0d1117; background: var(--accent); }
+  .views a:not(.on):hover { color: var(--text); }
   .viewing { margin: 8px 0; padding: 8px 14px; border-radius: 8px; background: rgba(210,153,34,.12);
     border: 1px solid rgba(210,153,34,.4); font-size: 14px; }
   .viewing a { color: var(--accent); margin-left: 6px; }
@@ -305,7 +312,8 @@
 <div class="app">
   <header>
     <h1><span class="brand">AI-DLC</span> Dashboard</h1>
-    <nav class="works" id="works" hidden title="Each piece of work, in the order it started: v1, v2. Live: the one under way."></nav>
+    <div class="views" id="views" hidden><a class="on" href="#">My dashboard</a><a id="allteams" href="#" title="Every team in the workshop, live">All teams</a></div>
+    <nav class="works" id="works" hidden></nav>
     <span class="worktitle" id="worktitle" title="The AI-DLC piece of work this dashboard shows"></span>
     <div class="day">
       <span class="label" id="runlabel" title="This piece of work's AI-DLC run time: it starts again from zero with every new feature or bug fix; paused time and breaks never count">Run</span>
@@ -602,15 +610,11 @@ function renderNow(d) {
     : (d.started ? "Last stage" : "");
 }
 
-// The v1 / v2 switch: one link per piece of work, in the order it started; the live one is marked.
-// Each opens that piece of work with its own Units, Bolts and figures (v1 as it ended). The header
-// also names the piece of work, and an earlier one shows a banner with the way back to the live one.
+// v3: no v1 / v2 switcher and no board of pieces of work (a project runs /aidlc once and loops inside it):
+// the header names the piece of work. An earlier one can still be opened with ?intent=<name>, and then
+// shows a banner with the way back to the current one.
 function renderWorks(d) {
-  const list = d.intents || [];
-  $("works").hidden = list.length < 2;
-  const href = x => { const q = new URLSearchParams(location.search); if (x.live) q.delete("intent"); else q.set("intent", x.name); const s = q.toString(); return s ? "?" + s : location.pathname; };
-  $("works").innerHTML = list.map(x => `<a href="${esc(href(x))}" class="${x.name === d.intent ? "sel" : ""}" title="${esc(x.name)}">` +
-    `${esc(x.label)}${x.live ? ' <span class="lv">● live</span>' : ""}</a>`).join("");
+  $("works").hidden = true;
   const title = d.title || d.intent || "";
   $("worktitle").textContent = title.length > 60 ? title.slice(0, 58) + "…" : title;
   $("viewing").hidden = d.live;
@@ -810,13 +814,12 @@ function fitBolts() {
 
 function renderDelivery(d) {
   const v = d.delivery;
-  // Each piece of work shows its own Bolts and figures only: earlier ones open with the v1 / v2 switch.
-  const earlier = [], work = (v && v.work) || [];
+  const earlier = (v && v.earlier) || [], work = (v && v.work) || [];
   if (!v || (!v.rows.length && !earlier.length && !work.length)) { $("delivery").hidden = true; return; }
   $("delivery").hidden = false;
   const split = t => `${t.done} done · ${t.running} in progress · ${t.todo} to do`;
   // The boxes: this piece of work's figures, or the whole project's while it has no Bolts of its own (a bug fix).
-  const p = v;
+  const p = v.project || v;
   // Tests are counted once: each Bolt's, plus those a bug fix or other work with no Bolts added.
   const sumTests = key => p.rows.concat(work.filter(w => w[key])).reduce((a, r) => ({ added: a.added + r[key].added, ran: a.ran + r[key].ran, passed: a.passed + r[key].passed,
     firstTime: a.firstTime + (r[key].firstTime || 0) }), { added: 0, ran: 0, passed: 0, firstTime: 0 });
@@ -824,8 +827,8 @@ function renderDelivery(d) {
   const firstPct = s => s.ran ? Math.round(100 * s.firstTime / s.ran) : null;
   const ut = sumTests("unitTests"), et = sumTests("e2eTests");
   const kpi = (label, value, sub) => `<div class="kpi"><div class="label">${label}</div><div class="v">${value}</div>${sub ? `<div class="s">${sub}</div>` : ""}</div>`;
-  $("kpinote").textContent = "";
-  $("kpinote").hidden = true;
+  $("kpinote").textContent = v.project ? `Project so far: ${v.project.labels.join(" + ")}` : "";
+  $("kpinote").hidden = !v.project;
   { const v = p;
   $("kpis").innerHTML = [
     kpi("User stories", v.stories.total, split(v.stories)),
@@ -977,6 +980,8 @@ async function tick() {
     const d = await r.json();
     if (!d.stages || !d.day) throw new Error(d.error || "no data");
     lastGood = d;
+    $("views").hidden = !d.masterHere;
+    if (d.masterHere) $("allteams").href = d.masterHere;
     showLink(!d.stale && !d.updating, d.stale ? d.error : d.updating ? "showing the last run's figures while they update" : "");
     renderAll(d);
     try { flashChanges(); } catch (e) { console.error("dashboard: flash", e); }

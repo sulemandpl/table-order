@@ -13,8 +13,7 @@ workspace folder beside tools/. --open opens it in a new browser window.
 Serves the dashboard page on http://127.0.0.1:<port>/ and a JSON snapshot on
 /api/state, built from the workspace's AI-DLC files (state, audit trail) and
 Claude Code session logs (token use and its API price). Read-only: it never writes to the workspace; the
-test and line-count history behind the Delivery strip is kept in the user's cache folder
-(delivery.history_dir()), outside the project.
+test and line-count history behind the Delivery strip is kept in tools/dashboard/.history/.
 """
 import glob
 import json
@@ -33,6 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from session_tokens import run_sessions, run_tokens  # noqa: E402
 import reports  # noqa: E402
 import changes  # noqa: E402
+import master_link  # noqa: E402
 import numbers_hook  # noqa: E402
 from delivery import (NUMBERED_UNIT, Tracker, bolt_plan, covered_sec, delivery, expand_swarm,  # noqa: E402
                       _manifest_paths, bolt_tracks, current_tests, git_line_owners, history_file, is_code, loc_snapshot, merge_commits, outside_bolt_lines, save_json,
@@ -833,6 +833,22 @@ def dashboard_setting(ws, key, default):
         return default
 
 
+MASTER_HERE = {"at": 0.0, "url": None}
+
+
+def master_here(ws):
+    """The master dashboard's address when one runs on this laptop (the facilitator's), for the page's
+    My dashboard | All teams switch; looked for every 20 seconds."""
+    if time.time() - MASTER_HERE["at"] > 20:
+        m = dashboard_setting(ws, "master", None)
+        port = int((m or {}).get("port") or 8800) if isinstance(m, dict) else 8800
+        with socket.socket() as s:
+            s.settimeout(0.3)
+            up = s.connect_ex(("127.0.0.1", port)) == 0
+        MASTER_HERE.update(at=time.time(), url=f"http://127.0.0.1:{port}/" if up else None)
+    return MASTER_HERE["url"]
+
+
 def workshop_targets(ws):
     """The workshop's target times in minutes, from "workshopTargets" in aidlc-dashboard/settings.json:
     one fixed plan, the same on every team's machine, never read from what the AI wrote (bolt-plan.md
@@ -983,8 +999,7 @@ def project_totals(parts):
     return {
         "labels": [label for label, _ in parts],
         "stories": tally("stories"), "units": tally("units"), "bolts": tally("bolts"),
-        "lines": {**parts[-1][1]["lines"], "fromBolts": sum(d["lines"].get("fromBolts", 0) for _, d in parts),
-                  "fromMeasured": sum(d["lines"].get("fromMeasured", 0) for _, d in parts)},
+        "lines": {**parts[-1][1]["lines"], "fromBolts": sum(d["lines"].get("fromBolts", 0) for _, d in parts)},
         "issues": {f: sum(d["issues"][f] for _, d in parts) for f in ("found", "fixed")},
         "review": {f: sum(d["review"][f] for _, d in parts) for f in ("found", "major")},
         "boltCycle": {"avg": round(sum(done_bolts) / len(done_bolts), 1) if done_bolts else None, "done": len(done_bolts),
@@ -1071,15 +1086,14 @@ def verify_delivery(ws, dl):
         checked += 1
         if owned > lines["total"]:
             problems.append(f"Lines: the Bolts' lines and the bug fixes' add up to {owned}, more than Lines of code ({lines['total']})")
-    # AI lines accepted: kept within written, and written never under the measured Bolts' lines still in
-    # the code. A Bolt still being built has lines but no acceptance yet, so it is left out of both sides.
+    # AI lines accepted: kept within written, and written never under the Bolts' lines still in the code.
     # Lines from git (some Bolts were built before the dashboard was there) are not the measured Bolts' own.
     acc = p.get("aiAcceptance") or {}
     if acc.get("written"):
         checked += 1
-        bolt_lines = acc["kept"] if lines.get("fromGit") else lines.get("fromMeasured", lines.get("fromBolts", acc["kept"]))
+        bolt_lines = acc["kept"] if lines.get("fromGit") else lines.get("fromBolts", acc["kept"])
         if not acc["kept"] <= bolt_lines <= acc["written"]:
-            problems.append(f"AI lines accepted: kept {acc['kept']}, Bolt lines in the code {bolt_lines}, "
+            problems.append(f"AI lines accepted: kept {acc['kept']}, Bolt lines in the code {lines.get('fromBolts')}, "
                             f"written {acc['written']} (each should be at most the next)")
     return {"ok": not problems, "problems": problems, "checked": checked, "at": datetime.now(timezone.utc).isoformat()}
 
@@ -1752,15 +1766,15 @@ def snapshot(ws, want=None):
                   git_lines=(from_git or {}).get(intent_name, {}) if from_git is not None else None)
     row = next((r for r in (dl or {}).get("rows", []) if bolt and r["unit"] == bolt["unit"]), None)
     if dl is not None:
-        # The Bolts of earlier pieces of work, as they ended. The page shows each piece of work's own
-        # Bolts and figures only (its v1 / v2 switch opens the others); these stay for the number check,
-        # whose latest full test report still holds the earlier pieces' tests.
+        # The Bolts of earlier pieces of work stay in the table, as they ended, above this one's.
         mine = next((x for x in intents if x["name"] == intent_name), None)
         ended = [(x, e) for x in intents if mine and x["start"] < mine["start"]
                  for e in [ended_delivery(ws, x["dir"], claimed,
                                           from_git.get(x["name"], {}) if from_git is not None else None)]
                  if e and e["rows"]]
         dl["earlier"] = [{"label": x["label"], "name": x["name"], "rows": e["rows"], "bolts": e["bolts"]} for x, e in ended]
+        # The boxes show the whole project so far: every earlier piece of work's Bolts and this one's,
+        # so the boxes always add up to every row in the table (and never show zeros for a bug fix).
         if ended:
             dl["project"] = project_totals([(x["label"], e) for x, e in ended] + [(mine["label"], dl)])
 
@@ -1875,6 +1889,7 @@ def snapshot(ws, want=None):
                 "activeSec": round((run_min + KICKOFF_MIN) * 60) if run_start else 0,
                 "runStart": run_start.isoformat() if run_start else None},
         "output": latest_output(ws, intent_dir, record_only=not is_live),
+        "masterHere": master_here(ws),
     }
 
 
@@ -2107,6 +2122,8 @@ def main(argv):
             argv = argv[:i] + argv[i + 2:]
     want_open = "--open" in argv
     argv = [a for a in argv if a != "--open"]
+    find_master = "--find-master" in argv
+    argv = [a for a in argv if a != "--find-master"]
     check_only = "--check" in argv
     profile_only = "--profile" in argv
     argv = [a for a in argv if a not in ("--check", "--profile")]
@@ -2144,6 +2161,11 @@ def main(argv):
             print(f"{cum:8.1f} s {calls:8d} x  {name}")
         print(f"Code files: {len(loc_snapshot(ws))}. Send this output to the kit's owner.")
         sys.exit(0)
+    if find_master:
+        # Can this team's dashboard reach the workshop's master? One try, in words.
+        TRACKER = Tracker(ws, find_intent, lambda d: expand_swarm(parse_events(d)))
+        TRACKER.poll()
+        sys.exit(master_link.check(sys.modules[__name__], ws))
     if check_only:
         GIT_LINES_WAIT = True  # the check adds up the lines from git too, however long that takes
         # The Delivery self-check on its own, for a person or an AI agent once an item is finished:
@@ -2191,6 +2213,7 @@ def main(argv):
                  f"http://127.0.0.1:{port}/ (or pass --port <other>).")
     threading.Thread(target=backfill_logs, args=(ws,), daemon=True).start()
     threading.Thread(target=team_poll, args=(ws, team_remote_arg), daemon=True).start()
+    master_link.start(sys.modules[__name__], ws)  # the workshop's master, when the settings turn it on
     url = f"http://127.0.0.1:{port}/"
     print(f"Dashboard for {ws}" + (f" (only {LOCKED})" if LOCKED else "") + f"\nOpen {url}   (Ctrl+C to stop)")
     if want_open:
