@@ -1,4 +1,4 @@
-# Our AI-DLC journey: Team <name>
+# Our AI-DLC journey: Team The Deployables
 
 **Team members:** Muhammad Suleman, Malik Maaz, Taimur Zahid, Humna Khan, Zarafshan
 
