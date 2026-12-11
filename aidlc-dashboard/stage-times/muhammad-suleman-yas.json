@@ -472,6 +472,18 @@
     },
     {
       "work": "261208-table-order-v2",
+      "stage": "functional-design",
+      "stageName": "Functional Design",
+      "unit": null,
+      "bolt": null,
+      "pass": 1,
+      "start": "2026-12-09T10:01:32+00:00",
+      "end": "2026-12-10T06:14:50+00:00",
+      "minutes": 354.2,
+      "outcome": "approved"
+    },
+    {
+      "work": "261208-table-order-v2",
       "stage": "bolt",
       "stageName": "Bolt 5: Foundation (walking skeleton)",
       "unit": "u5-foundation",
@@ -501,6 +513,150 @@
       "start": "2026-12-09T16:05:33+00:00",
       "end": "2026-12-09T16:05:41+00:00",
       "minutes": 0.1,
+      "outcome": "completed"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "bolt",
+      "stageName": "Bolt 6: Diner extras",
+      "unit": "u6-diner-extras",
+      "bolt": 6,
+      "start": "2026-12-10T04:52:43+00:00",
+      "end": "2026-12-10T10:33:59+00:00",
+      "minutes": 255.6,
+      "outcome": "done"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "functional-design",
+      "stageName": "Functional Design",
+      "unit": "u6-diner-extras",
+      "bolt": 6,
+      "start": "2026-12-10T04:52:43+00:00",
+      "end": "2026-12-10T05:13:20+00:00",
+      "minutes": 20.6,
+      "outcome": "completed"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "bolt",
+      "stageName": "Bolt 7: Kitchen extras",
+      "unit": "u7-kitchen-extras",
+      "bolt": 7,
+      "start": "2026-12-10T05:15:24+00:00",
+      "end": "2026-12-10T11:34:04+00:00",
+      "minutes": 293.0,
+      "outcome": "done"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "functional-design",
+      "stageName": "Functional Design",
+      "unit": "u7-kitchen-extras",
+      "bolt": 7,
+      "start": "2026-12-10T05:15:24+00:00",
+      "end": "2026-12-10T05:28:45+00:00",
+      "minutes": 13.3,
+      "outcome": "completed"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "bolt",
+      "stageName": "Bolt 8: Order recovery",
+      "unit": "u8-order-recovery",
+      "bolt": 8,
+      "start": "2026-12-10T05:30:28+00:00",
+      "end": "2026-12-10T15:20:20+00:00",
+      "minutes": 415.2,
+      "outcome": "done"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "functional-design",
+      "stageName": "Functional Design",
+      "unit": "u8-order-recovery",
+      "bolt": 8,
+      "start": "2026-12-10T05:30:28+00:00",
+      "end": "2026-12-10T05:54:07+00:00",
+      "minutes": 23.6,
+      "outcome": "completed"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "bolt",
+      "stageName": "Bolt 9: Ratings and sales",
+      "unit": "u9-ratings-and-sales",
+      "bolt": 9,
+      "start": "2026-12-10T05:55:30+00:00",
+      "end": "2026-12-10T17:49:48+00:00",
+      "minutes": 539.6,
+      "outcome": "done"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "functional-design",
+      "stageName": "Functional Design",
+      "unit": "u9-ratings-and-sales",
+      "bolt": 9,
+      "start": "2026-12-10T05:55:30+00:00",
+      "end": "2026-12-10T06:09:50+00:00",
+      "minutes": 14.3,
+      "outcome": "completed"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "code-generation",
+      "stageName": "Code Generation",
+      "unit": null,
+      "bolt": null,
+      "pass": 1,
+      "start": "2026-12-10T06:14:50+00:00",
+      "end": "2026-12-10T18:19:14+00:00",
+      "minutes": 549.7,
+      "outcome": "approved"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "code-generation",
+      "stageName": "Code Generation",
+      "unit": "u6-diner-extras",
+      "bolt": 6,
+      "start": "2026-12-10T10:33:47+00:00",
+      "end": "2026-12-10T10:33:59+00:00",
+      "minutes": 0.2,
+      "outcome": "completed"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "code-generation",
+      "stageName": "Code Generation",
+      "unit": "u7-kitchen-extras",
+      "bolt": 7,
+      "start": "2026-12-10T11:33:52+00:00",
+      "end": "2026-12-10T11:34:04+00:00",
+      "minutes": 0.2,
+      "outcome": "completed"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "code-generation",
+      "stageName": "Code Generation",
+      "unit": "u8-order-recovery",
+      "bolt": 8,
+      "start": "2026-12-10T15:20:05+00:00",
+      "end": "2026-12-10T15:20:20+00:00",
+      "minutes": 0.2,
+      "outcome": "completed"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "code-generation",
+      "stageName": "Code Generation",
+      "unit": "u9-ratings-and-sales",
+      "bolt": 9,
+      "start": "2026-12-10T15:52:03+00:00",
+      "end": "2026-12-10T17:49:48+00:00",
+      "minutes": 117.8,
       "outcome": "completed"
     }
   ]
