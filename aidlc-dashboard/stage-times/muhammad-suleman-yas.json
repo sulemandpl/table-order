@@ -658,6 +658,18 @@
       "end": "2026-12-10T17:49:48+00:00",
       "minutes": 117.8,
       "outcome": "completed"
+    },
+    {
+      "work": "261208-table-order-v2",
+      "stage": "build-and-test",
+      "stageName": "Build and Test",
+      "unit": null,
+      "bolt": null,
+      "pass": 1,
+      "start": "2026-12-10T18:19:28+00:00",
+      "end": "2026-12-11T05:28:52+00:00",
+      "minutes": 61.6,
+      "outcome": "approved"
     }
   ]
 }

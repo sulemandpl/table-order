@@ -1,0 +1,85 @@
+/* U7 kitchen board extras (US7.2, US8.2, US9.1; BR17.2, BR18.2, BR18.5, BR19.2, BR20.3), from the approved
+   mockup's staff-additions.css (kitchen-board.html). Imported by U7's board-top and board-table fillers. Uses only
+   v1's staff tokens (styles/tokens.css) plus the mockup's two timer colours. Words carry every meaning; colour,
+   the outline and the ring only add to them. All motion stops under reduced motion; the outline and ring stay. */
+
+.kb-screen {
+  --late: #a3302a; --late-bg: #fbe9e7;     /* "Late" (red, 20 min) */
+  --long: #8a5300; --long-bg: #fdf1dc;     /* "Waiting long" (amber, 10 min) */
+}
+
+/* ---------- Ticket timers (BR17.2): word + colour + left edge ---------- */
+.kb-screen .chip-long { background: var(--long-bg); color: var(--long); }
+.kb-screen .chip-late { background: var(--late-bg); color: var(--late); }
+.kb-screen .tick.long { box-shadow: inset 4px 0 0 var(--long); }
+.kb-screen .tick.late { box-shadow: inset 4px 0 0 var(--late); background: #fdf5f4; }
+.kb-screen .tick .wait-chip { font-variant-numeric: tabular-nums; }
+
+/* ---------- New-order outline (BR18.1, BR18.2): 10 seconds, drawn on its own layer so v1's "★ New" glow on the
+   ticket itself is untouched ---------- */
+.kb-screen .tick.arrived { position: relative; }
+.kb-screen .tick.arrived::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 3px solid var(--accent);
+  border-radius: calc(var(--radius-m) + 4px);
+  pointer-events: none;
+  animation: u7-arrived 1.2s var(--ease) infinite;
+}
+@keyframes u7-arrived {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(180, 83, 42, .45); }
+  50% { box-shadow: 0 0 0 6px rgba(180, 83, 42, 0); }
+}
+
+/* ---------- Calls on the table card (BR19.2) ---------- */
+.kb-screen .calls { display: flex; flex-direction: column; gap: 6px; }
+.kb-screen .call {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 6px 6px 12px; border-radius: 12px; background: var(--text); color: #fff; font-weight: 700; font-size: 14px;
+}
+.kb-screen .call .done {
+  min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: #fff; color: var(--text);
+  font: inherit; font-weight: 700; cursor: pointer; position: relative;
+  transition: background .2s var(--ease), opacity .2s var(--ease);
+}
+/* the button looks 36 px tall but keeps a 44 px touch area (BR20.3) */
+.kb-screen .call .done::before { content: ""; position: absolute; inset: -4px; }
+.kb-screen .call .done:hover { background: var(--surface-2); }
+.kb-screen .call .done:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.kb-screen .call .done[disabled] { cursor: progress; opacity: .7; }
+
+/* The calling ring: pulses while the table has an open call (BR19.2) */
+.kb-screen .tcard.calling { box-shadow: 0 0 0 3px var(--text), var(--shadow-2); animation: u7-callpulse 1.4s var(--ease) infinite; }
+@keyframes u7-callpulse {
+  0%, 100% { box-shadow: 0 0 0 3px var(--text), var(--shadow-2); }
+  50% { box-shadow: 0 0 0 9px rgba(43, 38, 34, .18), var(--shadow-2); }
+}
+
+/* ---------- The chime switch in the board header (BR18.4, BR18.5) ---------- */
+.u7-chime-wrap { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.u7-chime {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px;
+  border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--text);
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.u7-chime .track { width: 46px; height: 28px; border-radius: 999px; background: #d9d1c6; position: relative; transition: background .2s var(--ease); }
+.u7-chime .track::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; box-shadow: var(--shadow-1); transition: transform .2s var(--ease);
+}
+/* muted (switch off) shows the dark track with the knob moved, as the mockup's muted state */
+.u7-chime[aria-checked="false"] .track { background: var(--text); }
+.u7-chime[aria-checked="false"] .track::after { transform: translateX(18px); }
+.u7-chime:focus-visible { outline: none; }
+.u7-chime:focus-visible .track { outline: 3px solid var(--accent); outline-offset: 2px; }
+.u7-chime-hint { font-size: 12px; font-weight: 600; color: var(--muted); padding: 0 4px; }
+
+/* ---------- Reduced motion (BR18.2, BR19.2, BR20.3): the outline and the ring stay, still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .kb-screen .tick.arrived::after, .kb-screen .tcard.calling, .kb-screen .call .done,
+  .u7-chime .track, .u7-chime .track::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

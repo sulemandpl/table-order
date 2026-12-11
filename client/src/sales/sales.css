@@ -1,0 +1,52 @@
+/* U9 staff screens, Sales and Ratings (BR30.1 to BR30.4, BR31.2), from the approved v2 refined mockup
+   staff-additions.css (.page-head, .panel, .chart, .data, .rank). v1's staff tokens (tokens.css) only; scoped under
+   .u9-staff, so no other staff screen changes. Links and buttons keep a 44 px touch area; today's bar and every
+   figure are also written in words in the table, never shown by colour alone. */
+
+.u9-staff .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.u9-staff .page-head h2 { font-size: 26px; margin: 0; }
+.u9-staff .page-head p { margin: 4px 0 0; color: var(--muted); }
+.u9-staff .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; text-decoration: none; margin-bottom: 4px; }
+
+.u9-staff .panel { background: var(--surface); border-radius: var(--radius-l); box-shadow: var(--shadow-1); padding: 20px 24px; margin-bottom: 20px; }
+.u9-staff .panel h3 { font-size: 16px; margin: 0 0 4px; }
+.u9-staff .panel .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+
+.u9-staff .chart svg { width: 100%; height: 200px; display: block; }
+.u9-staff .chart .bar { fill: #e7c3b1; transition: height .3s var(--ease), y .3s var(--ease); }
+.u9-staff .chart .bar.today { fill: var(--accent); }
+.u9-staff .chart .axis { stroke: var(--line); }
+.u9-staff .chart text { font-size: 11px; fill: var(--muted); font-family: var(--font); }
+
+.u9-staff .data { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+.u9-staff .data th[scope="col"] { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.u9-staff .data td, .u9-staff .data th[scope="row"] { padding: 0 10px; height: 52px; border-bottom: 1px solid #f3eee7; text-align: left; font-weight: 400; }
+.u9-staff .data th.r, .u9-staff .data td.r { text-align: right; }
+.u9-staff .data tr.row-link th[scope="row"] a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; }
+.u9-staff .data tr.row-link th[scope="row"] a:hover { text-decoration: underline; }
+.u9-staff .data tr.row-link:hover td, .u9-staff .data tr.row-link:hover th { background: #fcfaf7; }
+.u9-staff .data .na, .u9-staff .sellers, .u9-staff .age { color: var(--muted); }
+
+.u9-staff .notice { margin-bottom: 20px; }
+.u9-staff .notice .btn { margin-top: 10px; min-height: 44px; }
+.u9-staff .empty .btn { min-height: 44px; }
+
+.u9-staff .rank-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.u9-staff .rank-wrap .panel { margin-bottom: 0; }
+.u9-staff .rank { list-style: none; margin: 0; padding: 0; }
+.u9-staff .rank li { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #f3eee7; }
+.u9-staff .rank li:last-child { border-bottom: 0; }
+.u9-staff .rank .pos { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: var(--surface-2); }
+.u9-staff .rank.best .pos { background: var(--completed-bg); color: var(--completed); }
+.u9-staff .rank.worst .pos { background: var(--danger-soft); color: var(--danger); }
+.u9-staff .rank .age { font-size: 12px; font-weight: 600; }
+.u9-staff .score { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  .u9-staff .rank-wrap { grid-template-columns: 1fr; }
+  .u9-staff .panel { padding: 16px; overflow-x: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u9-staff .chart .bar { transition: none; }
+}

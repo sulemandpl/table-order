@@ -1,0 +1,27 @@
+{
+  "stage": "functional-design",
+  "unit": "u7-kitchen-extras",
+  "upstream_ids": [
+    "AC7.2.1", "AC7.2.2", "AC7.2.3",
+    "AC8.2.1", "AC8.2.2", "AC8.2.3", "AC8.2.4",
+    "AC9.1.1", "AC9.1.2", "AC9.1.3", "AC9.1.4", "AC9.1.5"
+  ],
+  "coverage": [
+    { "id": "AC7.2.1", "status": "OK", "target": "BR18.1, BR18.2, BR18.3, BR18.4" },
+    { "id": "AC7.2.2", "status": "OK", "target": "BR18.3, BR18.5" },
+    { "id": "AC7.2.3", "status": "OK", "target": "BR18.2, BR20.3" },
+    { "id": "AC8.2.1", "status": "OK", "target": "BR19.2, BR19.3, BR20.4" },
+    { "id": "AC8.2.2", "status": "OK", "target": "BR19.2, BR19.3" },
+    { "id": "AC8.2.3", "status": "OK", "target": "BR19.1, BR19.4" },
+    { "id": "AC8.2.4", "status": "OK", "target": "BR19.2, BR20.3" },
+    { "id": "AC9.1.1", "status": "OK", "target": "BR17.1, BR17.2" },
+    { "id": "AC9.1.2", "status": "OK", "target": "BR17.2" },
+    { "id": "AC9.1.3", "status": "OK", "target": "BR17.2" },
+    { "id": "AC9.1.4", "status": "OK", "target": "BR17.2" },
+    { "id": "AC9.1.5", "status": "OK", "target": "BR20.1, BR20.2" }
+  ],
+  "reverse": [
+    { "id": "BR17.3", "status": "N/A", "target": "screen-reader quiet for timers, from the team's answer to Q7 and NFR3; no acceptance criterion of its own" },
+    { "id": "BR18.6", "status": "N/A", "target": "screen-reader announcements, from the team's answer to Q7 and NFR3; no acceptance criterion of its own" }
+  ]
+}

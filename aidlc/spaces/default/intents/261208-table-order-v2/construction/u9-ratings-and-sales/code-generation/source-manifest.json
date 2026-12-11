@@ -1,0 +1,25 @@
+{
+  "stage": "code-generation",
+  "unit": "u9-ratings-and-sales",
+  "version": 1,
+  "writes": [
+    { "path": "server/components/ratings/" },
+    { "path": "server/components/sales-report/" },
+    { "path": "server/components/tables/closedVisits.ts" },
+    { "path": "server/components/tables/index.ts" },
+    { "path": "server/components/billing/visitBill.ts" },
+    { "path": "server/components/billing/index.ts" },
+    { "path": "client/src/App.tsx" },
+    { "path": "client/src/ratings/" },
+    { "path": "client/src/sales/" },
+    { "path": "client/src/screens/staff/sales/" },
+    { "path": "client/src/screens/staff/ratings/" },
+    { "path": "client/src/screens/staff/tabs/03-sales.ts" },
+    { "path": "client/src/screens/staff/tabs/04-ratings.ts" },
+    { "path": "client/src/slots/after-close/10-u9-rating-smileys.tsx" },
+    { "path": "test/u9-ratings-and-sales/" },
+    { "path": "test/u1-walking-skeleton/platform.test.ts" },
+    { "path": "test/u5-foundation/upgrade.test.ts" },
+    { "path": "e2e/u9-ratings-and-sales/" }
+  ]
+}

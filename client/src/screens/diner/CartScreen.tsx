@@ -2,7 +2,7 @@
 // the stepper, sold-out lines, and Place order with every answer the server can give.
 // v2 (U5; BR3.5, BR3.8, BR11.1): lines keyed by cart line, their options, the 12-line notice and the
 // cart-add-notice gate before placing.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ApiError, apiSend } from '../../api/client.ts';
 import { LINE_LIMIT_TEXT, LINE_LIMIT_TITLE, cartCount, getCartStore, useCart } from '../../cart/cartStore.ts';
@@ -10,7 +10,7 @@ import { cartAddNotice } from '../../slots/Slot.tsx';
 import type { CartAddNotice } from '../../slots/slotRegistry.ts';
 import { CartAddDialog } from './parts/CartAddDialog.tsx';
 import type { ScreenProps } from '../../shell/DinerShell.tsx';
-import { HeaderSlot } from '../../shell/ShellContext.tsx';
+import { HeaderSlot, useShellEvents } from '../../shell/ShellContext.tsx';
 import { CartLine, PlaceOrderBar, PlacedPanel, SkeletonLines } from './parts/cartParts.tsx';
 import { buildCartView, focusAfterRemoval, steppedQuantity } from './parts/cartView.ts';
 import { Announcer, EmptyState, Notice } from './parts/common.tsx';
@@ -26,6 +26,9 @@ import {
   type PlaceOutcome,
 } from './parts/placeOrder.ts';
 import { useMenu } from './parts/useMenu.tsx';
+import { ENDED_HINT, endedSummary, specialRefusalNotice } from '../../specials/cartLineState.ts';
+import { money } from './parts/format.ts';
+import { knownDishes, rememberMenu } from '../../specials/menuMemory.ts';
 import './CartScreen.css';
 
 type Status = CartStatus;
@@ -48,7 +51,21 @@ export default function CartScreen({ tableId = 0 }: ScreenProps) {
   const placedHeading = useRef<HTMLHeadingElement>(null);
 
   const ready = load.state === 'ok';
-  const view = buildCartView(cart.lines, items);
+  // U6 (BR12.4, BR13.9): the loaded menu for the Place-order allergy check; a line whose special ended is named
+  // from the dishes seen earlier on this page and reads "No longer available". A layout effect, so the menu is
+  // recorded in the same commit that enables "Place order", before any press can reach the check.
+  useLayoutEffect(() => {
+    if (load.state === 'ok') rememberMenu(items);
+  }, [load, items]);
+  // U6 (BR13.3): live portions of the running special, for the "★ N left" chip on its Cart line.
+  const [liveLeft, setLiveLeft] = useState<{ runId: string; left: number } | null>(null);
+  useShellEvents((message) => {
+    if (!('data' in message) || message.type !== 'special.portions_changed') return;
+    const { runId, left } = message.data as { runId?: unknown; left?: unknown };
+    if (typeof runId === 'string' && typeof left === 'number') setLiveLeft({ runId, left });
+  });
+  const view = buildCartView(cart.lines, items, { menuLoaded: ready, known: knownDishes(), liveLeft });
+  const ended = endedSummary(view.lines, view.totalCents);
   // BR2.8 (review fix): no edits while a send is unsettled; the lock is the cart store's submission key.
   const locked = cartLocked(cart);
   const shown = lockedView(status, locked);
@@ -111,11 +128,14 @@ export default function CartScreen({ tableId = 0 }: ScreenProps) {
     const key = cart.beginSubmission();
     const body = placeOrderBody(getCartStore().get(tableId), key);
     let outcome: PlaceOutcome;
+    /** U6 (BR13.8): the words for an order refused because of the special. */
+    let specialRefusal: { title: string; text: string } | null = null;
     try {
       const order = await apiSend<Order>('POST', `/api/tables/${tableId}/orders`, body);
       outcome = placeOutcome({ ok: true, order });
     } catch (error) {
       if (!(error instanceof ApiError)) console.error('Placing the order failed:', error);
+      else specialRefusal = specialRefusalNotice(error, knownDishes());
       outcome = placeOutcome({
         ok: false,
         error: error instanceof ApiError ? error : { status: 0, code: 'UNKNOWN', message: 'Something went wrong. Please try again.' },
@@ -140,7 +160,7 @@ export default function CartScreen({ tableId = 0 }: ScreenProps) {
         return;
       case 'sold-out':
       case 'refused':
-        setNotice({ ...outcome.notice, icon: NOTICE_ICON[outcome.kind] });
+        setNotice({ ...outcome.notice, ...(specialRefusal ?? {}), icon: NOTICE_ICON[outcome.kind] });
         setStatus('idle');
         return;
       case 'table-closed':
@@ -219,6 +239,21 @@ export default function CartScreen({ tableId = 0 }: ScreenProps) {
                   />
                 ))}
               </ul>
+              {/* U6 (BR13.9): the ended special, named and left out of the total, as the cart.html mockup. */}
+              {ended && (
+                <div className="totals u6-ended-totals" data-testid="ended-summary">
+                  {ended.rows.map((row) => (
+                    <div key={row.id} className="r excl">
+                      <span>{row.label}</span>
+                      <span className="num">−{money(row.cents)}</span>
+                    </div>
+                  ))}
+                  <div className="r grand">
+                    <span>Total</span>
+                    <span className="num">{money(ended.totalCents)}</span>
+                  </div>
+                </div>
+              )}
               <p className="u2-add-more">
                 {locked ? (
                   <span className="u2-add-more-off" aria-disabled="true" data-testid="add-more">
@@ -245,7 +280,7 @@ export default function CartScreen({ tableId = 0 }: ScreenProps) {
             label={placeButtonText(shown.status)}
             busy={shown.status === 'placing'}
             disabled={!ready || !hasLines || (!locked && !view.canPlace)}
-            hint={locked ? null : ready || !hasLines ? view.hint : null}
+            hint={locked ? null : ready || !hasLines ? (view.hint ?? (ended ? ENDED_HINT : null)) : null}
             onPlace={requestPlace}
           />
         )}
@@ -258,7 +293,11 @@ export default function CartScreen({ tableId = 0 }: ScreenProps) {
             setGate(null);
             void place();
           }}
-          onCancel={() => setGate(null)}
+          onCancel={() => {
+            setGate(null);
+            // U6 (BR12.5): "Go back" sends nothing and returns focus to "Place order".
+            requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-testid="place-order"]')?.focus());
+          }}
         />
       )}
     </section>

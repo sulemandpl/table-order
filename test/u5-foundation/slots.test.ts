@@ -53,7 +53,14 @@ describe('Slots and staff tabs', () => {
     expect(firstNotice([{ file: '10-broken.tsx', module: broken }], [], { tableId: 1, action: 'place' })).toBeNull();
     expect(error).toHaveBeenCalled();
     error.mockRestore();
-    for (const name of SLOT_NAMES) expect(slotFillers(name)).toEqual([]);
+    // U5 itself installs no filler; every installed one belongs to a later Unit (U6 onward), named NN-u<n>-…
+    for (const name of SLOT_NAMES) for (const filler of slotFillers(name)) expect(filler.file).toMatch(/^\d+-u([6-9]|\d{2,})-/);
+    // U6's own fillers, each in its slot
+    const files = (name: (typeof SLOT_NAMES)[number]) => slotFillers(name).map((filler) => filler.file);
+    expect(files('menu-card')).toContain('10-u6-allergy-mark.tsx');
+    expect(files('cart-add-notice')).toContain('10-u6-allergy-warning.tsx');
+    expect(files('menu-top')).toContain('10-u6-special-card.tsx');
+    expect(files('app-overlay')).toContain('10-u6-ready-banner.tsx');
     expect(cartAddNotice([{ itemId: 'x', quantity: 1 }], { tableId: 1, action: 'add' })).toBeNull();
   });
 
@@ -74,6 +81,10 @@ describe('Slots and staff tabs', () => {
     expect(currentTab(tabs, '/staff/specials')?.label).toBe('★ Specials');
     expect(currentTab(tabs, '/table/5')).toBeNull();
     const real = staffTabs();
-    expect(real.map((t) => [t.label, t.path, t.order])).toEqual([['Kitchen board', '/staff', 1]]);
+    // Kitchen board is U5's tab and comes first; later Units add theirs after it (U6: "★ Specials", order 2)
+    expect([real[0].label, real[0].path, real[0].order]).toEqual(['Kitchen board', '/staff', 1]);
+    for (const tab of real.slice(1)) expect(tab.order).toBeGreaterThan(1);
+    expect(real.map((t) => [t.label, t.path, t.order])).toContainEqual(['★ Specials', '/staff/specials', 2]);
+    expect(real[1]?.label).toBe('★ Specials');
   });
 });

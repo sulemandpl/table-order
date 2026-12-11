@@ -61,7 +61,8 @@ test.describe('U3 plain text (BR4.1)', () => {
     await openBoard(page);
 
     const ticket = page.getByTestId('ticket-901');
-    await expect(ticket.locator('li')).toHaveText(`1×${MARKUP}`);
+    // v2 (U8, US6.1): a Pending line also holds the "Unavailable" and "Delayed" marks, so the name is read from its own span.
+    await expect(ticket.locator('li > span').first()).toHaveText(`1×${MARKUP}`);
     await expect(ticket.locator('img, b, script')).toHaveCount(0);
 
     await page.getByTestId('menu-availability-button').click();

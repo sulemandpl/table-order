@@ -8,6 +8,7 @@ import { validationFailed } from '../../errors.ts';
 import { staffOnly } from '../../staff.ts';
 import { isPlainObject, parseTableId } from '../../validation.ts';
 import { createBillingService, type BillingService } from './service.ts';
+import { createVisitBill } from './visitBill.ts';
 
 /** BR2.3: the close body needs a non-empty string visitId. */
 export function readCloseBody(body: unknown): { visitId: string } {
@@ -21,7 +22,7 @@ const services = (ctx: ServerContext) => createBillingService(ctx.services);
 
 const billing: ServerComponentModule = {
   name: 'billing',
-  services: (ctx) => services(ctx) as unknown as Record<string, unknown>,
+  services: (ctx) => ({ ...services(ctx), ...createVisitBill(ctx.services) }) as unknown as Record<string, unknown>,
   router: (ctx) => {
     const service = (ctx.services.billing as unknown as BillingService | undefined) ?? services(ctx);
     const router = Router();

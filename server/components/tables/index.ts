@@ -5,6 +5,7 @@ import type { Database, Tx } from '../../db.ts';
 import type { ServerComponentModule, ServerContext, Table } from '../../context.ts';
 import { AppError } from '../../errors.ts';
 import { TABLE_COUNT, parseTableId } from '../../validation.ts';
+import { isLatestVisit, listClosedVisits } from './closedVisits.ts';
 
 export function createTablesStorage(db: Database): void {
   db.exec(`
@@ -80,7 +81,7 @@ const tables: ServerComponentModule = {
   name: 'tables',
   createTables: createTablesStorage,
   seed: seedTables,
-  services: () => ({ getTable, listTables, getCurrentVisitId, getOrOpenVisit, isVisitOpen, closeVisit }),
+  services: () => ({ getTable, listTables, getCurrentVisitId, getOrOpenVisit, isVisitOpen, closeVisit, listClosedVisits, isLatestVisit }),
   router: (ctx: ServerContext) => {
     const router = Router();
     router.get('/tables', (_req, res) => {

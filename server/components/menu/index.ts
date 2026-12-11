@@ -9,6 +9,7 @@ import { AppError, validationFailed } from '../../errors.ts';
 import { staffOnly } from '../../staff.ts';
 import { isPlainObject } from '../../validation.ts';
 import { priceFor } from './pricing.ts';
+import { listCategoryItemIds } from './categoryItems.ts';
 import {
   createMenuTables,
   getItem,
@@ -70,6 +71,7 @@ const menu: ServerComponentModule = {
     },
     getMenuItem: (tx: Tx, itemId: string) => getMenuItemV2(tx, itemId, runningFor(ctx, tx)),
     listSpecialDishes: (tx: Tx) => listSpecialDishes(tx, runningFor(ctx, tx)),
+    listCategoryItemIds: (tx: Tx, itemId: string) => listCategoryItemIds(tx, itemId),
   }),
   router: (ctx) => {
     const router = Router();

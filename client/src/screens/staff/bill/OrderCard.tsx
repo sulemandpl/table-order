@@ -43,7 +43,10 @@ export function OrderCard({ order }: { order: BillView['orders'][number] }) {
               <td>
                 {row.name}
                 {row.removed && <span className="sr-only"> (removed)</span>}
+                {row.label && !row.removed && <span className="chip chip-changed u8-bill-label">{row.label}</span>}
                 {row.options && <div className="opts">{row.options}</div>}
+                {row.note && <div className="opts u8-bill-note">{row.note}</div>}
+                {row.label && row.removed && <div className="opts u8-bill-label">{row.label}</div>}
               </td>
               <td className="r">{row.quantity}</td>
               <td className="r">{row.price}</td>

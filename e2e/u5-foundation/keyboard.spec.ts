@@ -30,7 +30,10 @@ test.describe('diner', () => {
     await freeTable(request, TABLE);
   });
 
-  test('order a burger with options and follow it on My orders, keyboard only', async ({ page }) => {
+  test('order a burger with options and follow it on My orders, keyboard only', async ({ page, browserName }) => {
+    // Build and Test: as in the whole-journey tests, WebKit moves Tab to links (the tab bar) only when Safari's
+    // "Press Tab to highlight each item" is on, which a test cannot set. Checked in Chromium and Google Chrome.
+    test.skip(browserName === 'webkit', 'WebKit Tab skips links unless the Safari setting is on');
     await page.goto(`/table/${TABLE}`);
     await tabTo(page, page.getByTestId('add-chicken-burger'));
     await page.keyboard.press('Enter');

@@ -3,6 +3,7 @@
 // still hold), and a line shows its options under the name (BR3.8).
 import { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
+import AllergyMark from '../../../slots/menu-card/10-u6-allergy-mark.tsx';
 import type { CartLineView } from './cartView.ts';
 import { itemsLabel, money } from './format.ts';
 
@@ -54,7 +55,14 @@ export function CartLine({
   onRemove: () => void;
 }) {
   return (
-    <li className={`line${line.soldOut ? ' soldout' : ''}`} data-testid={`line-${line.cartLineId}`} data-line={line.cartLineId} data-item={line.itemId} data-sold-out={line.soldOut ? 'true' : 'false'}>
+    <li
+      className={`line${line.soldOut ? ' soldout' : ''}${line.gone ? ' gone' : ''}`}
+      data-testid={`line-${line.cartLineId}`}
+      data-line={line.cartLineId}
+      data-item={line.itemId}
+      data-sold-out={line.soldOut ? 'true' : 'false'}
+      data-gone={line.gone ? 'true' : 'false'}
+    >
       <div className={`art ${line.categoryId}${line.soldOut ? ' u2-thumb-off' : ''}`} aria-hidden="true">
         {line.image}
       </div>
@@ -67,16 +75,25 @@ export function CartLine({
         )}
         {line.soldOut ? (
           <>
-            <span className="chip chip-soldout">
+            <span className="chip chip-soldout" data-testid={`line-state-${line.cartLineId}`}>
               <span className="ico" aria-hidden="true">
                 ⊘
               </span>
-              Sold out
+              {/* U6 (BR13.9): a dish missing from the loaded menu is a special that ended. */}
+              {line.gone ? 'No longer available' : 'Sold out'}
             </span>
             <div className="limit-note">Not in your total</div>
           </>
         ) : (
           <>
+            {/* U6 (BR13.3): portions left of the running special, as the cart.html mockup. */}
+            {line.specialLeft !== null && (
+              <span className="chip chip-special u6-line-left" data-testid={`line-left-${line.cartLineId}`}>
+                <span aria-hidden="true">★</span> {line.specialLeft} left
+              </span>
+            )}
+            {/* U6 (BR12.1): "🛡 Contains …" on a line holding one of this phone's allergens. */}
+            <AllergyMark item={{ id: line.cartLineId, allergens: line.allergens }} />
             <div className="each num">{money(line.priceCents)} each</div>
             {line.limitNote && (
               <div className="limit-note" id={`limit-${line.cartLineId}`}>

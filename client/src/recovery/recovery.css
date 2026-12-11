@@ -1,0 +1,70 @@
+/* Smart Order Recovery (U8; BR24, BR25, BR26.2), from the approved refined mockups: staff-additions.css lines 34-41
+   (the ticket marks and chips) and design-system.css lines 87-88, 222-223 and 264-274 (the diner sheet, the fold bar
+   and the line chips). Loaded once with the slot fillers. Every control keeps a 44 px touch area; words carry the
+   meaning, colour only adds to it; all motion stops under reduced motion. */
+
+/* ---- Kitchen board (staff tokens) ---- */
+.tick li:has(> .u8-marks) { display: flex; flex-direction: column; padding: 6px 0; }
+.tick li .u8-marks { order: 3; display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 2px 20px; }
+.mark-btn { position: relative; height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--text); transition: background-color .15s ease, border-color .15s ease; }
+.mark-btn::before { content: ""; position: absolute; inset: -8px -4px; }
+.mark-btn:hover { background: var(--surface-2); }
+.mark-btn:focus-visible { outline: 3px solid var(--focus, #1f5fad); outline-offset: 2px; }
+.mark-btn.on { background: var(--danger-soft); border-color: #f0c9c4; color: var(--danger); cursor: default; }
+.mark-btn.on-delay { background: var(--pending-bg); border-color: #f1d9ad; color: var(--pending); cursor: default; }
+.mark-btn[aria-busy="true"] { opacity: .7; cursor: progress; }
+.tick .u8-line-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0 20px; align-self: flex-start; }
+.tick .chip-changed { background: var(--preparing-bg); color: var(--preparing); font-size: 11px; padding: 2px 8px; }
+.tick .chip-waiting { background: var(--pending-bg); color: var(--pending); font-size: 11px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.tick .chip-removed { background: var(--cancelled-bg); color: var(--cancelled); font-size: 11px; padding: 2px 8px; }
+.tick li.removed .u8-line-chips, .tick li.removed .u8-was { display: inline-flex; text-decoration: none; }
+.tick li .u8-was { font-size: 12px; color: var(--muted); padding-left: 20px; }
+.u8-toast { position: fixed; right: 24px; bottom: 96px; z-index: 71; max-width: 380px; box-shadow: var(--shadow-2); animation: pop .2s ease; }
+.u8-toast strong { color: var(--text); }
+
+/* ---- Table bill (staff tokens) ---- */
+.bill-order .chip-changed { margin-left: 6px; background: var(--preparing-bg); color: var(--preparing); font-size: 11px; padding: 2px 8px; }
+/* inline-block, so the removed row's line-through does not run through its label */
+.bill-order .u8-bill-label, .bill-order .u8-bill-note { display: inline-block; font-weight: 600; }
+.bill-order div.u8-bill-label, .bill-order div.u8-bill-note { width: 100%; }
+
+/* ---- Diner (the diner design system, scoped under .d-app) ---- */
+.d-app {
+  & .chip-removed { background: var(--cancelled-bg); color: var(--cancelled); }
+  /* Inline flow, so "in place of …" follows the "⇄ Changed" chip on its line and wraps as text (mockup my-orders). */
+  & .u8-orders-row { display: block; }
+  & .u8-orders-row .u8-orders-label { margin-right: 6px; vertical-align: baseline; }
+  & .u8-line-chips { display: inline-flex; gap: 6px; margin-left: 4px; vertical-align: middle; }
+  & li.removed .u8-orders-label { display: inline-block; text-decoration: none; }
+  & .u8-choose { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; margin-top: 4px; border: 1px solid var(--warn); border-radius: 999px; background: var(--warn-soft); color: var(--warn); font: inherit; font-weight: 700; font-size: var(--fs-14); font-variant-numeric: tabular-nums; cursor: pointer; }
+  & .recover-head { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: var(--r-l); background: var(--warn-soft); color: var(--warn); margin-bottom: 14px; }
+  & .recover-head .ico { font-size: 24px; }
+  & .recover-head strong { display: block; color: var(--ink); }
+  & .timer { margin-left: auto; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & .alt { display: flex; gap: 12px; align-items: center; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--surface); margin-bottom: 10px; text-align: left; cursor: pointer; min-height: 72px; font: inherit; color: var(--ink); transition: background-color var(--t-base, .15s) var(--ease, ease), border-color var(--t-base, .15s) var(--ease, ease); }
+  & .alt:hover { background: var(--surface-2); }
+  & .alt:disabled { opacity: .6; cursor: progress; }
+  & .alt .art { width: 56px; height: 56px; border-radius: 12px; font-size: 28px; }
+  & .alt .info { flex: 1; min-width: 0; }
+  & .alt .info strong { display: block; }
+  & .alt .info span { font-size: var(--fs-12); color: var(--muted); }
+  & .alt .go { font-weight: 700; color: var(--accent); white-space: nowrap; }
+  & .filtered-note { font-size: var(--fs-12); color: var(--muted); margin: 0 0 12px; }
+  & .u8-ifnobody { text-align: center; margin-top: 10px; }
+  & .u8-choices { display: flex; flex-direction: column; gap: 10px; }
+  & .u8-swap-title { font-weight: 700; margin: 0 0 8px; }
+  & .u8-position { font-size: var(--fs-12); color: var(--muted); font-weight: 700; margin: 0 0 6px; }
+  & .u8-sheet-notice { margin-bottom: 12px; }
+  & .fold-bar { margin: 0 12px 10px; display: flex; align-items: center; gap: 10px; width: calc(100% - 24px); min-height: 52px; padding: 8px 14px; border: 0; border-radius: var(--r-l); background: var(--warn); color: #fff; font: inherit; font-weight: 700; text-align: left; cursor: pointer; box-shadow: var(--sh-2); }
+  & .fold-bar .t { margin-left: auto; font-variant-numeric: tabular-nums; background: rgba(255,255,255,.2); padding: 2px 8px; border-radius: 999px; font-size: var(--fs-12); }
+  & .u8-chose-notice { position: fixed; left: 16px; right: 16px; max-width: 448px; margin: 0 auto; top: 84px; z-index: 24; }
+  & .u8-chose-notice .close-x { width: 44px; height: 44px; margin-left: auto; }
+  & .u8-orders-note { margin-bottom: 14px; }
+}
+
+/* The "already chose" notice pushes the tab's content down while it shows; U6's ready-banner space is kept. */
+body .d-app main.d-main { padding-top: calc(16px + var(--u6-banner-space, 0px) + var(--u8-notice-space, 0px)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-btn, .u8-toast, .d-app .alt, .d-app .fold-bar { transition: none !important; animation: none !important; }
+}

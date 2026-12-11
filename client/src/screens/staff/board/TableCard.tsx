@@ -1,7 +1,9 @@
 // One table on the Kitchen board (U3; BR1.1, BR1.2): "Table <n>", its total or "○ Free", its tickets newest
 // first, and "Open bill" to the Table bill (U4 builds that screen).
 // v2 (U5, C15): the board-table slot under the card's head (U7's waiting calls).
+// v2 (U7; BR19.2, BR19.4, BR20.1 [Q1]): the calling ring while the table has an open call.
 import { Link } from 'react-router-dom';
+import { useBoardExtras } from '../../../kitchen/boardExtras.ts';
 import { Slot } from '../../../slots/Slot.tsx';
 import { cardView, type BoardCard, type Order } from './boardState.ts';
 import { formatMoney } from './format.ts';
@@ -20,6 +22,8 @@ export function TableCard({ card, moving, now, onMove }: TableCardProps) {
   const classes = ['tcard'];
   if (view.free) classes.push('free');
   if (view.hasNew) classes.push('has-new');
+  const calling = useBoardExtras().isCalling(card.tableId);
+  if (calling) classes.push('calling');
 
   return (
     <article
@@ -28,6 +32,7 @@ export function TableCard({ card, moving, now, onMove }: TableCardProps) {
       data-testid={`table-card-${card.tableId}`}
       data-free={view.free ? 'true' : 'false'}
       data-has-new={view.hasNew ? 'true' : 'false'}
+      data-calling={calling ? 'true' : 'false'}
     >
       <div className="head">
         <h2 id={headingId}>{card.label}</h2>

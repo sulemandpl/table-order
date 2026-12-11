@@ -157,7 +157,9 @@ describe('U5 data upgrade', () => {
         lines: tx.get<{ n: number }>('SELECT COUNT(*) AS n FROM order_lines_v2')!.n,
       }));
     const steps = meta();
-    expect(steps.map((row) => (row as { key: string }).key)).toEqual(['step:live-updates:1', 'step:menu:1', 'step:ordering:1']);
+    // U8 adds its own one-time step, recovery:1 (a new table only); U5's three are unchanged.
+    // U9 adds ratings:1 (a new table only) the same way.
+    expect(steps.map((row) => (row as { key: string }).key)).toEqual(['step:live-updates:1', 'step:menu:1', 'step:ordering:1', 'step:ratings:1', 'step:recovery:1']);
     const before = counts(first);
     first.close();
     opened.pop();

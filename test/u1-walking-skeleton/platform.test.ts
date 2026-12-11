@@ -165,7 +165,9 @@ describe('Platform', () => {
     rmSync(join(dir, 'd-throws'), { recursive: true });
     expect((await loadComponents(dir)).map((c) => c.name)).toEqual(['b-ok']);
     // v2 (U5, C5/C14): the new calls, specials and staff-access components join v1's, still in name order
-    expect((await loadComponents()).map((c) => c.name)).toEqual(['billing', 'calls', 'live-updates', 'menu', 'ordering', 'specials', 'staff-access', 'tables']);
+    // v2 (U8, C14): the new recovery component joins them, found by the same folder discovery, still in name order
+    // v2 (U9, C14): the new ratings and sales-report components join them the same way
+    expect((await loadComponents()).map((c) => c.name)).toEqual(['billing', 'calls', 'live-updates', 'menu', 'ordering', 'ratings', 'recovery', 'sales-report', 'specials', 'staff-access', 'tables']);
   });
 
   it('logs an unexpected error and answers INTERNAL_ERROR without its details', async () => {

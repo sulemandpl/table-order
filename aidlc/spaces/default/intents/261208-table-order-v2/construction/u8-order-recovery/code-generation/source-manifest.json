@@ -1,0 +1,23 @@
+{
+  "stage": "code-generation",
+  "unit": "u8-order-recovery",
+  "version": 1,
+  "writes": [
+    { "path": "server/components/recovery/" },
+    { "path": "server/components/menu/categoryItems.ts" },
+    { "path": "server/components/menu/index.ts" },
+    { "path": "client/src/recovery/" },
+    { "path": "client/src/slots/ticket-line/10-u8-recovery-marks.tsx" },
+    { "path": "client/src/slots/board-top/20-u8-recovery-toasts.tsx" },
+    { "path": "client/src/slots/app-overlay/20-u8-recovery-sheet.tsx" },
+    { "path": "client/src/slots/my-orders-line/10-u8-line-words.tsx" },
+    { "path": "client/src/screens/staff/bill/billView.ts" },
+    { "path": "client/src/screens/staff/bill/OrderCard.tsx" },
+    { "path": "test/u8-order-recovery/" },
+    { "path": "test/u1-walking-skeleton/platform.test.ts" },
+    { "path": "test/u5-foundation/lines-view.test.ts" },
+    { "path": "test/u5-foundation/upgrade.test.ts" },
+    { "path": "e2e/u3-kitchen-board/plain-text-and-motion.spec.ts" },
+    { "path": "e2e/u8-order-recovery/" }
+  ]
+}

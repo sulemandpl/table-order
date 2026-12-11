@@ -32,11 +32,13 @@ export default function App() {
         <Route path="/table/:tableId/orders" element={<DinerShell screen="orders" Screen={MyOrdersScreen} />} />
         <Route path="/staff" element={<StaffShell screen="board" Screen={KitchenBoardScreen} />} />
         <Route path="/staff/tables/:tableId" element={<StaffShell screen="bill" Screen={TableBillScreen} />} />
-        {/* v2 (C15): every other staff tab, found in screens/staff/tabs/ (U6's Specials, U9's Sales and Ratings). */}
+        {/* v2 (C15): every other staff tab, found in screens/staff/tabs/ (U6's Specials, U9's Sales and Ratings).
+            U9 [Q1]: "<path>/*" matches the tab's own path and the paths under it (/staff/sales/2026-12-08), as one
+            route, so moving between them keeps the shell; the Kitchen board keeps its exact route above. */}
         {staffTabs()
           .filter((tab) => tab.path !== '/staff')
           .map((tab) => (
-            <Route key={tab.path} path={tab.path} element={<StaffShell screen="tab" Screen={tab.Screen} title={tab.label} />} />
+            <Route key={tab.path} path={`${tab.path}/*`} element={<StaffShell screen="tab" Screen={tab.Screen} title={tab.label} />} />
           ))}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

@@ -1,0 +1,54 @@
+/* U6 Specials screen (BR15.2 to BR15.6, BR16.2), from the approved v2 refined mockup staff-additions.css: the dish
+   cards, the launch form with its ranges and errors, and the running view. v1's staff tokens (tokens.css) only,
+   with the mockup's gold for the special. Scoped under .u6-specials. */
+
+.u6-specials { --gold: #b8892e; --gold-ink: #6f5110; --gold-soft: #fbf1da; }
+.u6-specials .page-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
+.u6-specials .page-head h2 { font-size: 26px; margin: 0; }
+.u6-specials .page-head p { margin: 4px 0 0; color: var(--muted); }
+
+.u6-specials .sp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.u6-specials .sp-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: var(--radius-l); background: var(--surface); box-shadow: var(--shadow-1); border: 2px solid transparent; cursor: pointer; text-align: left; font: inherit; color: var(--text); min-height: 44px; transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
+.u6-specials .sp-card:hover { box-shadow: var(--shadow-2); }
+.u6-specials .sp-card.picked { border-color: var(--accent); box-shadow: var(--shadow-2); }
+/* words, not colour alone: the picked card also carries a check mark */
+.u6-specials .sp-card.picked::after { content: "✓ Picked"; position: absolute; top: 12px; right: 12px; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; }
+.u6-specials .sp-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.u6-specials .sp-card .art { width: 100%; height: 140px; border-radius: 14px; background: var(--gold-soft); display: grid; place-items: center; overflow: hidden; font-size: 72px; }
+.u6-specials .sp-card h3 { font-size: 18px; margin: 0; }
+.u6-specials .sp-card .desc { color: var(--muted); font-size: 14px; margin: 0; }
+.u6-specials .sp-card .facts { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.u6-specials .fact { padding: 3px 8px; border-radius: 8px; background: var(--surface-2); color: var(--muted); font-weight: 600; }
+
+.u6-specials .launch { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 16px; align-items: end; padding: 20px; border-radius: var(--radius-l); background: var(--surface); box-shadow: var(--shadow-1); }
+.u6-specials .field label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.u6-specials .field .hint { font-size: 12px; color: var(--muted); margin-top: 4px; min-height: 16px; }
+.u6-specials .field input { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); font: inherit; font-variant-numeric: tabular-nums; background: #fff; box-sizing: border-box; }
+.u6-specials .field input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.u6-specials .field.err input { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+.u6-specials .field.err .hint { color: var(--danger); font-weight: 600; }
+.u6-specials .launch .btn { min-height: 48px; }
+
+.u6-specials .running { display: grid; grid-template-columns: 200px 1fr auto; gap: 24px; align-items: center; padding: 20px; border-radius: var(--radius-l); background: linear-gradient(135deg, #fffaf0, var(--gold-soft)); box-shadow: 0 0 0 2px var(--gold), var(--shadow-2); margin-bottom: 24px; }
+.u6-specials .running .art { height: 140px; border-radius: 14px; background: #fff7e3; display: grid; place-items: center; overflow: hidden; font-size: 72px; }
+.u6-specials .running .ribbon { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
+.u6-specials .running h3 { font-size: 24px; margin: 4px 0 10px; }
+.u6-specials .big-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+.u6-specials .big-stats .stat strong { display: block; font-size: 32px; font-variant-numeric: tabular-nums; }
+.u6-specials .big-stats .stat span { color: var(--muted); font-size: 13px; font-weight: 600; }
+.u6-specials .u6-sp-end-btn { min-height: 44px; color: var(--danger); }
+.u6-specials .u6-sp-note { color: var(--muted); }
+.u6-specials .u6-sp-notice { margin-bottom: 20px; }
+.u6-specials .u6-sp-retry { margin-top: 10px; min-height: 44px; }
+.u6-specials .u6-sp-loading { color: var(--muted); }
+.u6-specials .dialog h2 { margin-bottom: 20px; }
+
+@media (max-width: 900px) {
+  .u6-specials .sp-grid { grid-template-columns: 1fr; }
+  .u6-specials .launch { grid-template-columns: 1fr; }
+  .u6-specials .running { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u6-specials *, .u6-specials *::before, .u6-specials *::after { transition: none !important; animation: none !important; }
+}

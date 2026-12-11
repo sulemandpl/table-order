@@ -1,0 +1,28 @@
+## Review
+
+**Verdict:** READY
+**Reviewer:** aidlc-architecture-reviewer-agent
+**Date:** 2026-12-10T05:49:59Z
+**Iteration:** 1
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261208-table-order-v2/construction/u8-order-recovery/functional-design/rules.md > BR23.2, BR23.4 (and BR23.3 timeout) | Removing an order's last line makes U5's `removeLine` cancel the order and call the status listeners inside that same call (verified in `server/components/ordering/service.ts`). BR23.4's listener then closes every open offer of the order, including the offer being answered, as `closed` / `order-finished`. BR23.2 then sets the same offer to `removed` / `diner` (AC6.4.2) or `removed` / `timeout` (AC6.5.1). The design does not say which result stands, and it publishes `recovery.settled` twice with different outcomes. The `status` / `settledBy` constraint is also briefly broken. A developer would have to guess. | State the order of events. For example, the answer and timeout paths mark the offer settled first and then call `removeLine`, and the listener only touches offers that are still open. Or the listener skips the offer being answered. Add a test: removing the only line yields one `recovery.settled` with outcome `removed`. | New |
+| R-02 | Major | aidlc/spaces/default/intents/261208-table-order-v2/construction/u8-order-recovery/functional-design/rules.md > BR25.5, BR26.1; functional-spec.md > Scope of this Unit ("Bill line labels") | The design says the bill needs one additive edit to `OrderCard.tsx`. But `OrderCard` only draws a pre-built row `{ name, quantity, price, amount, options?, removed? }`, and `billView.ts` (line ~134) builds those rows from the order lines. A row has no line `state` and no `removedReason`, so `OrderCard` cannot tell "Changed" from an active line, and it cannot tell "unavailable" from "diner" removals. The label cannot be produced without also editing `billView.ts`, or extending the row model. BR26.1 says no other U5 file changes and lists only `OrderCard.tsx`, so the file list and the "v1 tests changed" note are wrong. Q1 approved a change to one file. | Name every U5 bill file that must change (at least `billView.ts` and its tests), or specify how `OrderCard` gets the raw line without touching `billView.ts`. Take the extra file back to the team under Q1, and update BR26.1 and the merge-check note. | New |
+| R-03 | Minor | aidlc/spaces/default/intents/261208-table-order-v2/construction/u8-order-recovery/functional-design/functional-spec.md > Error and Edge Cases "Delayed marked, then unavailable"; rules.md > BR21.1 | A line that already has an open delayed offer gets no new offer when the dish is then marked unavailable. The dish becomes sold out, but that diner still sees "running late" with "Keep waiting". At the 5 minutes the line is kept. This conflicts with AC6.1.1, because the line is not removed or offered alternatives, and the diner keeps waiting for a dish that will not come. | Decide the behaviour. For example, an unavailable mark closes or upgrades the open delayed offer to an unavailable one with fresh alternatives and a new 5 minutes. Write the rule, or record the team's acceptance. | New |
+| R-04 | Minor | aidlc/spaces/default/intents/261208-table-order-v2/construction/u8-order-recovery/functional-design/rules.md > BR23.3 | The settle check retries a failed offer every second without limit. A removal that fails permanently, for example `LINE_NOT_FOUND` after a line vanished, or `STATUS_CONFLICT` for a finished order whose listener did not run (the order was finished while the server was down), will log every second forever. BR23.2 maps those two errors to `closed` / `order-finished`, but BR23.3 does not. | Apply BR23.2's mapping in the timeout path as well: `STATUS_CONFLICT` or `LINE_NOT_FOUND` settles the offer as `closed` / `order-finished`. Retry only unexpected errors. | New |
+| R-05 | Minor | aidlc/spaces/default/intents/261208-table-order-v2/construction/u8-order-recovery/functional-design/rules.md > BR21.4 | `listCategoryItemIds` is a new Menu service that C14 does not list. The pattern is sound, since Menu has no category listing service today and `server/components/menu/index.ts` has a single `services` list. But C14 (U5 owns it) names additions only for U9, and the new file plus index line is a one-line merge risk with the other Units built in parallel. | Record the new service as a C14 addition in U8's `code-summary.md`, and confirm at merge that no other Unit edits that line of `menu/index.ts`. | New |
+
+### Validation Tool Results
+
+| Tool | Result | Interpretation |
+|---|---|---|
+| traceability.json checked by hand against rules.md and stories.md | PASS | All 22 acceptance criteria of US6.1 to US6.5 are listed. Every target rule id exists in rules.md. Rules with no AC are listed under `reverse`. |
+| Source check against U5 (`ordering/service.ts`, `menu/index.ts`, `billView.ts`, `OrderCard.tsx`, `lineView.ts`) | 2 issues | `removeLine` fires the status listeners itself. Bill rows carry no line state or removal reason. `swapLine` and `removeLine` otherwise behave as C14 states. A swap creates a new line, which the design handles. |
+
+### Summary
+
+The design is well traced and implementable. The unit follows C14, ADR-011 and the C16 settle table. The two Majors are an unspecified race between the answer path and the order-finished listener on a last-line removal, and a bill label that needs more U5 files than the one file the team approved. Both should be fixed before code planning.

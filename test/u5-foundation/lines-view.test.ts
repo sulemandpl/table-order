@@ -50,7 +50,8 @@ describe('Order lines', () => {
     const rows = buildBillView(bill).orders[0].rows;
     expect(rows).toHaveLength(4);
     expect(rows[0]).toEqual({ name: 'Chicken Burger', quantity: 1, price: '$13.50', amount: '$13.50', options: 'Hot · No onions' });
-    expect(rows[2]).toEqual({ name: 'Iced Coffee', quantity: '—', price: '—', amount: '$0.00', removed: true });
+    // U8 (BR25.5): a dish removed as unavailable also carries its bill label.
+    expect(rows[2]).toEqual({ name: 'Iced Coffee', quantity: '—', price: '—', amount: '$0.00', removed: true, label: '✕ Removed: unavailable · not charged' });
     expect(rows[3]).toEqual({ name: 'Garden Soup', quantity: 2, price: '$6.50', amount: '$13.00' });
   });
 

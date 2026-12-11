@@ -2,6 +2,7 @@
 // Text is returned as plain strings and rendered as text, never as markup (BR4.2).
 import { formatUsd } from '../../../api/client.ts';
 import { isStruck, optionsText, shownTotalCents, visibleLines, type LineLike } from '../../../orders/lineView.ts';
+import { billWasText, lineLabel } from '../../../recovery/lineWords.ts';
 
 export type OrderStatus = 'PENDING' | 'PREPARING' | 'COMPLETED' | 'CANCELLED';
 
@@ -104,7 +105,7 @@ export interface BillView {
     BillOrder & {
       chip: StatusChip;
       subtotal: string;
-      rows: Array<{ name: string; quantity: number | string; price: string; amount: string; options?: string; removed?: boolean }>;
+      rows: Array<{ name: string; quantity: number | string; price: string; amount: string; options?: string; removed?: boolean; label?: string; note?: string }>;
     }
   >;
   /** The total card's rows: "Order #11" and "$16.50". */
@@ -133,9 +134,13 @@ export function buildBillView(bill: Bill): BillView {
       // show under the name. The extra fields appear only when they apply, so a v1 line's row is as before.
       rows: visibleLines(order.lines).map((line) => {
         const options = optionsText(line);
+        // v2 (U8; BR25.5): "⇄ Changed" with "was <dish> ($14.00)", or "✕ Removed: unavailable · not charged".
+        const label = lineLabel(line, 'bill')?.text;
+        const note = billWasText(order.lines, line);
+        const recovery = { ...(label ? { label } : {}), ...(note ? { note } : {}) };
         // A removed row is not charged: "—" for its quantity and price, $0.00 for its amount (mockup table-bill).
         if (isStruck(line)) {
-          return { name: line.itemName, quantity: '—', price: '—', amount: money(shownTotalCents(line)), ...(options !== '' ? { options } : {}), removed: true };
+          return { name: line.itemName, quantity: '—', price: '—', amount: money(shownTotalCents(line)), ...(options !== '' ? { options } : {}), removed: true, ...recovery };
         }
         return {
           name: line.itemName,
@@ -143,6 +148,7 @@ export function buildBillView(bill: Bill): BillView {
           price: money(line.unitPriceCents),
           amount: money(shownTotalCents(line)),
           ...(options !== '' ? { options } : {}),
+          ...recovery,
         };
       }),
     })),

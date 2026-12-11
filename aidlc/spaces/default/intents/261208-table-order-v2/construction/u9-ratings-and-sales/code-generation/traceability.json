@@ -1,0 +1,206 @@
+{
+  "stage": "code-generation",
+  "unit": "u9-ratings-and-sales",
+  "upstream_ids": [
+    "AC10.1.1",
+    "AC10.1.2",
+    "AC10.1.3",
+    "AC10.1.4",
+    "AC10.1.5",
+    "AC10.2.1",
+    "AC10.2.2",
+    "AC10.2.3",
+    "AC10.2.4",
+    "AC11.1.1",
+    "AC11.1.2",
+    "AC11.1.3",
+    "AC11.1.4",
+    "AC11.2.1",
+    "AC11.2.2",
+    "BR27.1",
+    "BR27.2",
+    "BR27.3",
+    "BR27.4",
+    "BR27.5",
+    "BR28.1",
+    "BR31.3",
+    "BR28.2",
+    "BR29.1",
+    "BR29.2",
+    "BR29.3",
+    "BR29.4",
+    "BR30.1",
+    "BR30.2",
+    "BR30.3",
+    "BR30.4",
+    "BR31.1",
+    "BR31.2"
+  ],
+  "coverage": [
+    {
+      "id": "AC10.1.1",
+      "status": "OK",
+      "target": "client/src/slots/after-close/10-u9-rating-smileys.tsx"
+    },
+    {
+      "id": "AC10.1.2",
+      "status": "OK",
+      "target": "client/src/ratings/ratingCard.ts"
+    },
+    {
+      "id": "AC10.1.3",
+      "status": "OK",
+      "target": "e2e/u9-ratings-and-sales/rate.spec.ts"
+    },
+    {
+      "id": "AC10.1.4",
+      "status": "OK",
+      "target": "server/components/ratings/service.ts"
+    },
+    {
+      "id": "AC10.1.5",
+      "status": "OK",
+      "target": "test/u9-ratings-and-sales/ratings-api.test.ts"
+    },
+    {
+      "id": "AC10.2.1",
+      "status": "OK",
+      "target": "client/src/screens/staff/ratings/RatingsScreen.tsx"
+    },
+    {
+      "id": "AC10.2.2",
+      "status": "OK",
+      "target": "server/components/ratings/ranking.ts"
+    },
+    {
+      "id": "AC10.2.3",
+      "status": "OK",
+      "target": "test/u9-ratings-and-sales/ranking.test.ts"
+    },
+    {
+      "id": "AC10.2.4",
+      "status": "OK",
+      "target": "server/components/ratings/repository.ts"
+    },
+    {
+      "id": "AC11.1.1",
+      "status": "OK",
+      "target": "server/components/sales-report/service.ts"
+    },
+    {
+      "id": "AC11.1.2",
+      "status": "OK",
+      "target": "server/components/sales-report/figures.ts"
+    },
+    {
+      "id": "AC11.1.3",
+      "status": "OK",
+      "target": "client/src/sales/salesView.ts"
+    },
+    {
+      "id": "AC11.1.4",
+      "status": "OK",
+      "target": "server/components/tables/closedVisits.ts"
+    },
+    {
+      "id": "AC11.2.1",
+      "status": "OK",
+      "target": "client/src/screens/staff/sales/SalesScreen.tsx"
+    },
+    {
+      "id": "AC11.2.2",
+      "status": "OK",
+      "target": "e2e/u9-ratings-and-sales/sales-day.spec.ts"
+    },
+    {
+      "id": "BR27.1",
+      "status": "OK",
+      "target": "server/components/ratings/service.ts"
+    },
+    {
+      "id": "BR27.2",
+      "status": "OK",
+      "target": "server/components/billing/visitBill.ts"
+    },
+    {
+      "id": "BR27.3",
+      "status": "OK",
+      "target": "server/components/ratings/repository.ts"
+    },
+    {
+      "id": "BR27.4",
+      "status": "OK",
+      "target": "client/src/ratings/ratingCard.ts"
+    },
+    {
+      "id": "BR27.5",
+      "status": "OK",
+      "target": "client/src/ratings/phoneId.ts"
+    },
+    {
+      "id": "BR28.1",
+      "status": "OK",
+      "target": "server/components/ratings/ranking.ts"
+    },
+    {
+      "id": "BR31.3",
+      "status": "OK",
+      "target": "server/components/sales-report/localDay.ts"
+    },
+    {
+      "id": "BR28.2",
+      "status": "OK",
+      "target": "test/u9-ratings-and-sales/ranking.test.ts"
+    },
+    {
+      "id": "BR29.1",
+      "status": "OK",
+      "target": "server/components/tables/closedVisits.ts"
+    },
+    {
+      "id": "BR29.2",
+      "status": "OK",
+      "target": "server/components/sales-report/figures.ts"
+    },
+    {
+      "id": "BR29.3",
+      "status": "OK",
+      "target": "server/components/sales-report/service.ts"
+    },
+    {
+      "id": "BR29.4",
+      "status": "OK",
+      "target": "server/components/sales-report/index.ts"
+    },
+    {
+      "id": "BR30.1",
+      "status": "OK",
+      "target": "client/src/screens/staff/tabs/03-sales.ts"
+    },
+    {
+      "id": "BR30.2",
+      "status": "OK",
+      "target": "client/src/App.tsx"
+    },
+    {
+      "id": "BR30.3",
+      "status": "OK",
+      "target": "client/src/sales/salesView.ts"
+    },
+    {
+      "id": "BR30.4",
+      "status": "OK",
+      "target": "client/src/screens/staff/ratings/RatingsScreen.tsx"
+    },
+    {
+      "id": "BR31.1",
+      "status": "OK",
+      "target": "test/u9-ratings-and-sales/ratings-repo.test.ts"
+    },
+    {
+      "id": "BR31.2",
+      "status": "OK",
+      "target": "e2e/u9-ratings-and-sales/keyboard.spec.ts"
+    }
+  ]
+}

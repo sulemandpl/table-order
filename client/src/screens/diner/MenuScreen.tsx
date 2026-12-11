@@ -2,7 +2,7 @@
 // the sticky category pills in the shell's header, "+ Add", live sold-out marks and the "View cart" bar in the dock.
 // v2 (U5; US3.1, US3.2; BR3.4, BR3.5, BR11.1): the options sheet, the 12-line limit, the menu-top slot and the
 // cart-add-notice gate.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { LINE_LIMIT_TEXT, LINE_LIMIT_TITLE, cartCount, getCartStore, useCart } from '../../cart/cartStore.ts';
 import { hasOptions } from '../../menu/optionsView.ts';
 import { Slot, cartAddNotice } from '../../slots/Slot.tsx';
@@ -16,7 +16,12 @@ import { CartSummaryBar, CategoryPills, MenuItemCard, SkeletonCards, SkeletonPil
 import { activeCategoryIndex, addedAnnouncement, groupMenu, quantities, summaryBar, type MenuItem } from './parts/menuView.ts';
 import { cartLocked } from './parts/placeOrder.ts';
 import { useMenu } from './parts/useMenu.tsx';
+import { useRunningSpecial } from '../../specials/useRunningSpecial.ts';
+import { shiftForSpecialPill } from '../../specials/specialView.ts';
 import './MenuScreen.css';
+
+/** U6 (BR13.6): the "★ Special" pill that leads the category pills while a special runs. */
+const SPECIAL_PILL = { id: 'special', name: '★ Special' };
 
 /** How long after a pill press the pressed pill stays filled while the page scrolls to it. */
 const PILL_LOCK_MS = 1200;
@@ -41,6 +46,40 @@ export default function MenuScreen({ tableId = 0 }: ScreenProps) {
   const inCart = useMemo(() => quantities(cart.lines), [cart.lines]);
   const bar = summaryBar(cart.lines, items);
 
+  // U6 (BR13.1, BR13.6): one owner for the running special: the card and the "★ Special" pill share this answer.
+  const special = useRunningSpecial(load.state === 'ok' ? load.menu : null);
+  const hasSpecial = special !== null;
+  const offset = hasSpecial ? 1 : 0;
+  const pills = useMemo(() => (hasSpecial ? [SPECIAL_PILL, ...categories] : categories), [hasSpecial, categories]);
+  const specialFocus = useRef(false);
+  const shownSpecial = useRef<{ runId: string; name: string } | null>(null);
+  useEffect(() => {
+    const before = shownSpecial.current;
+    if (special && before?.runId !== special.runId) {
+      setAnnouncement(`Chef's special: ${special.item.name}. ${special.left} left.`);
+    } else if (!special && before) {
+      // BR13.4: the end is announced once; focus that was inside the card moves to the first category pill.
+      setAnnouncement(`The chef's special ${before.name} has ended.`);
+      const active = document.activeElement;
+      if (specialFocus.current && (!active || active === document.body)) {
+        document.querySelector<HTMLElement>('[data-testid="category-pills"] .pill')?.focus();
+      }
+      specialFocus.current = false;
+    }
+    shownSpecial.current = special ? { runId: special.runId, name: special.item.name } : null;
+  }, [special]);
+  // BR13.6: when the "★ Special" pill comes or goes in front of the categories already shown, the highlight
+  // moves with them, so the same category stays filled.
+  const pillsHadSpecial = useRef<boolean | null>(null);
+  useLayoutEffect(() => {
+    if (categories.length === 0) return;
+    const had = pillsHadSpecial.current;
+    pillsHadSpecial.current = hasSpecial;
+    if (had === null || had === hasSpecial) return;
+    setActiveIndex((index) => shiftForSpecialPill(index, had, hasSpecial));
+    if (pillLock.current) pillLock.current = { ...pillLock.current, index: shiftForSpecialPill(pillLock.current.index, had, hasSpecial) };
+  }, [hasSpecial, categories.length]);
+
   // BR1.2: the filled pill follows the scroll position.
   const updateActive = useCallback(() => {
     const lock = pillLock.current;
@@ -49,15 +88,15 @@ export default function MenuScreen({ tableId = 0 }: ScreenProps) {
       return;
     }
     pillLock.current = null;
-    const tops = sections.current.slice(0, categories.length).map((section) => section?.getBoundingClientRect().top ?? Infinity);
+    const tops = sections.current.slice(0, pills.length).map((section) => section?.getBoundingClientRect().top ?? Infinity);
     const root = document.documentElement;
     const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= root.scrollHeight - 4;
     const index = activeCategoryIndex(tops, headerBottom() + 4, atEnd);
     if (index >= 0) setActiveIndex(index);
-  }, [categories.length]);
+  }, [pills.length]);
 
   useEffect(() => {
-    if (categories.length === 0) return undefined;
+    if (pills.length === 0) return undefined;
     updateActive();
     const release = () => {
       pillLock.current = null;
@@ -72,7 +111,7 @@ export default function MenuScreen({ tableId = 0 }: ScreenProps) {
       window.removeEventListener('wheel', release);
       window.removeEventListener('touchstart', release);
     };
-  }, [categories.length, updateActive]);
+  }, [pills.length, updateActive]);
 
   const selectCategory = (index: number) => {
     const section = sections.current[index];
@@ -81,7 +120,7 @@ export default function MenuScreen({ tableId = 0 }: ScreenProps) {
     setActiveIndex(index);
     const top = window.scrollY + section.getBoundingClientRect().top - headerBottom();
     window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
-    section.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+    (section.querySelector<HTMLElement>('h2') ?? section).focus({ preventScroll: true });
   };
 
   // BR2.8: while an order is being sent from this table's cart, "+ Add" does nothing.
@@ -117,7 +156,7 @@ export default function MenuScreen({ tableId = 0 }: ScreenProps) {
     <section className="u2-menu" data-testid="screen-menu" aria-label="Menu" aria-busy={load.state === 'loading' ? 'true' : undefined}>
       <HeaderSlot name="below">
         {load.state === 'ok' ? (
-          <CategoryPills categories={categories} activeIndex={activeIndex} onSelect={selectCategory} />
+          <CategoryPills categories={pills} activeIndex={Math.min(activeIndex, Math.max(0, pills.length - 1))} onSelect={selectCategory} />
         ) : load.state === 'loading' ? (
           <SkeletonPills />
         ) : null}
@@ -152,7 +191,29 @@ export default function MenuScreen({ tableId = 0 }: ScreenProps) {
         </div>
       )}
 
-      {load.state === 'ok' && <Slot name="menu-top" tableId={tableId} />}
+      {load.state === 'ok' && (
+        <div
+          className="u6-menu-top"
+          id="cat-special"
+          tabIndex={-1}
+          ref={
+            hasSpecial
+              ? (element) => {
+                  sections.current[0] = element;
+                }
+              : undefined
+          }
+          onFocus={() => {
+            specialFocus.current = true;
+          }}
+          onBlur={(event) => {
+            const next = event.relatedTarget as Node | null;
+            if (next && !event.currentTarget.contains(next)) specialFocus.current = false;
+          }}
+        >
+          <Slot name="menu-top" tableId={tableId} special={special} onAdd={onAdd} />
+        </div>
+      )}
 
       {load.state === 'ok' &&
         categories.map((category, index) => (
@@ -163,7 +224,7 @@ export default function MenuScreen({ tableId = 0 }: ScreenProps) {
             aria-labelledby={`h-${category.id}`}
             data-testid={`category-${category.id}`}
             ref={(element) => {
-              sections.current[index] = element;
+              sections.current[index + offset] = element;
             }}
           >
             <h2 id={`h-${category.id}`} tabIndex={-1}>

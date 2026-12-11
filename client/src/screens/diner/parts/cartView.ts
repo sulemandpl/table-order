@@ -3,6 +3,7 @@
 // under the name; the 12-line limit.
 import { MAX_LINES, MAX_QUANTITY, type CartLine } from '../../../cart/cartStore.ts';
 import { choiceNames, unitPriceCents } from '../../../menu/optionsView.ts';
+import { missingFromMenu, specialLeftFor } from '../../../specials/cartLineState.ts';
 import type { MenuItem } from './menuView.ts';
 
 export const EMPTY_HINT = 'Add an item to place an order.';
@@ -27,6 +28,12 @@ export interface CartLineView {
   lineTotalCents: number;
   /** The item is sold out, or no longer on the menu: the line can only be removed and is not in the total. */
   soldOut: boolean;
+  /** U6 (BR13.9): the dish is missing from a loaded menu (a special that ended): "No longer available". */
+  gone: boolean;
+  /** U6 (BR12.1): the dish's allergens, for the Cart line's allergy mark. */
+  allergens: string[];
+  /** U6 (BR13.3): portions left when the dish is the running special, otherwise null. */
+  specialLeft: number | null;
   canIncrease: boolean;
   /** "20 is the most per item" at the limit, otherwise null. */
   limitNote: string | null;
@@ -44,23 +51,37 @@ export interface CartView {
   atLineLimit: boolean;
 }
 
-/** BR2.1 to BR2.5: the cart lines joined to the menu, with the count, the total and whether it can be placed. */
-export function buildCartView(lines: CartLineInput[], items: ReadonlyMap<string, MenuItem>): CartView {
+/**
+ * BR2.1 to BR2.5: the cart lines joined to the menu, with the count, the total and whether it can be placed.
+ * U6 (BR13.9): `menuLoaded` says whether `items` is a loaded menu (default true, as v1 called it); a line whose dish
+ * is missing from it is `gone`, and `known` (the dishes seen earlier on this page) still names and pictures it.
+ */
+export function buildCartView(
+  lines: CartLineInput[],
+  items: ReadonlyMap<string, MenuItem>,
+  options: { menuLoaded?: boolean; known?: ReadonlyMap<string, MenuItem>; liveLeft?: { runId: string; left: number } | null } = {},
+): CartView {
+  const menuLoaded = options.menuLoaded ?? true;
   const views: CartLineView[] = lines.map((line) => {
     const item = items.get(line.itemId);
     const soldOut = !item || item.soldOut;
-    const priceCents = item ? unitPriceCents(item, line.choiceIds) : 0;
+    const gone = missingFromMenu(line, menuLoaded ? { state: 'ok', items } : { state: 'loading' });
+    const shown = item ?? (gone ? options.known?.get(line.itemId) : undefined);
+    const priceCents = shown ? unitPriceCents(shown, line.choiceIds) : 0;
     return {
       cartLineId: line.cartLineId ?? line.itemId,
       itemId: line.itemId,
       quantity: line.quantity,
-      name: item?.name ?? 'An item no longer on the menu',
-      image: item?.image ?? '🍽️',
-      categoryId: item?.categoryId ?? '',
-      options: item ? choiceNames(item.optionGroups, line.choiceIds) : '',
+      name: shown?.name ?? 'An item no longer on the menu',
+      image: shown?.image ?? '🍽️',
+      categoryId: shown?.categoryId ?? '',
+      options: shown ? choiceNames(shown.optionGroups, line.choiceIds) : '',
       priceCents,
       lineTotalCents: priceCents * line.quantity,
       soldOut,
+      gone,
+      allergens: shown?.allergens ?? [],
+      specialLeft: soldOut ? null : specialLeftFor(item?.special, options.liveLeft ?? null),
       canIncrease: !soldOut && line.quantity < MAX_QUANTITY,
       limitNote: !soldOut && line.quantity >= MAX_QUANTITY ? LIMIT_NOTE : null,
     };

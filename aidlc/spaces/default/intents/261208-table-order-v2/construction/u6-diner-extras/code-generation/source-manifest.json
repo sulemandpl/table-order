@@ -1,0 +1,23 @@
+{
+  "stage": "code-generation",
+  "unit": "u6-diner-extras",
+  "version": 1,
+  "writes": [
+    { "path": "client/src/allergies/allergyMatch.ts" },
+    { "path": "client/src/specials/" },
+    { "path": "client/src/banners/" },
+    { "path": "client/src/slots/menu-card/10-u6-allergy-mark.tsx" },
+    { "path": "client/src/slots/cart-add-notice/10-u6-allergy-warning.tsx" },
+    { "path": "client/src/slots/menu-top/10-u6-special-card.tsx" },
+    { "path": "client/src/slots/app-overlay/10-u6-ready-banner.tsx" },
+    { "path": "client/src/screens/staff/tabs/02-specials.ts" },
+    { "path": "client/src/screens/staff/specials/" },
+    { "path": "client/src/screens/diner/MenuScreen.tsx" },
+    { "path": "client/src/screens/diner/CartScreen.tsx" },
+    { "path": "client/src/screens/diner/parts/cartView.ts" },
+    { "path": "client/src/screens/diner/parts/cartParts.tsx" },
+    { "path": "test/u6-diner-extras/" },
+    { "path": "test/u5-foundation/slots.test.ts" },
+    { "path": "e2e/u6-diner-extras/" }
+  ]
+}

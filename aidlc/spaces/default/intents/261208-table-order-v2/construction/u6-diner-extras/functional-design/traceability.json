@@ -1,0 +1,45 @@
+{
+  "stage": "functional-design",
+  "unit": "u6-diner-extras",
+  "upstream_ids": [
+    "AC4.2.1", "AC4.2.2", "AC4.2.3", "AC4.2.4",
+    "AC4.3.1", "AC4.3.2", "AC4.3.3", "AC4.3.4",
+    "AC5.1.1", "AC5.1.2", "AC5.1.3", "AC5.1.4",
+    "AC5.2.1", "AC5.2.2", "AC5.2.3", "AC5.2.4",
+    "AC5.3.1", "AC5.3.2", "AC5.3.3", "AC5.3.4", "AC5.3.5",
+    "AC5.4.1", "AC5.4.2", "AC5.4.3",
+    "AC7.1.1", "AC7.1.2", "AC7.1.3"
+  ],
+  "coverage": [
+    { "id": "AC4.2.1", "status": "OK", "target": "BR12.1, BR12.3, BR12.6" },
+    { "id": "AC4.2.2", "status": "OK", "target": "BR12.2" },
+    { "id": "AC4.2.3", "status": "OK", "target": "BR12.1" },
+    { "id": "AC4.2.4", "status": "OK", "target": "BR12.2, BR16.2" },
+    { "id": "AC4.3.1", "status": "OK", "target": "BR12.4" },
+    { "id": "AC4.3.2", "status": "OK", "target": "BR12.5" },
+    { "id": "AC4.3.3", "status": "OK", "target": "BR12.5" },
+    { "id": "AC4.3.4", "status": "OK", "target": "BR12.4" },
+    { "id": "AC5.1.1", "status": "OK", "target": "BR15.1, BR15.2" },
+    { "id": "AC5.1.2", "status": "OK", "target": "BR15.4, BR15.5" },
+    { "id": "AC5.1.3", "status": "OK", "target": "BR15.3" },
+    { "id": "AC5.1.4", "status": "OK", "target": "BR15.4" },
+    { "id": "AC5.2.1", "status": "OK", "target": "BR13.1, BR16.3" },
+    { "id": "AC5.2.2", "status": "OK", "target": "BR13.5, BR13.6" },
+    { "id": "AC5.2.3", "status": "OK", "target": "BR13.2" },
+    { "id": "AC5.2.4", "status": "OK", "target": "BR13.7" },
+    { "id": "AC5.3.1", "status": "OK", "target": "BR13.3, BR15.5" },
+    { "id": "AC5.3.2", "status": "OK", "target": "BR13.8, BR15.7" },
+    { "id": "AC5.3.3", "status": "OK", "target": "BR13.4" },
+    { "id": "AC5.3.4", "status": "OK", "target": "BR13.8" },
+    { "id": "AC5.3.5", "status": "OK", "target": "BR13.8" },
+    { "id": "AC5.4.1", "status": "OK", "target": "BR13.4, BR15.6" },
+    { "id": "AC5.4.2", "status": "OK", "target": "BR13.4" },
+    { "id": "AC5.4.3", "status": "OK", "target": "BR13.9" },
+    { "id": "AC7.1.1", "status": "OK", "target": "BR14.1, BR14.3" },
+    { "id": "AC7.1.2", "status": "OK", "target": "BR14.2" },
+    { "id": "AC7.1.3", "status": "OK", "target": "BR14.1, BR14.4, BR14.5" }
+  ],
+  "reverse": [
+    { "id": "BR16.1", "status": "N/A", "target": "constraint on which files U6 may change, from the team's answer to Q2 and FR2.3, FR6.4; no acceptance criterion of its own" }
+  ]
+}
